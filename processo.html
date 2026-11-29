@@ -1072,6 +1072,59 @@
   .rasc-bts .rasc-env{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .rasc-bts .rasc-des.conf{border-color:var(--danger);color:var(--danger)}
   .rasc-bts button:disabled{opacity:.6;cursor:default}
+  /* relatório do turno + justificativa por parâmetro (28/11/2026) */
+  .rel-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .rel-cab .page-title{margin:0}
+  .mm-fld input[type=date]{border:1px solid var(--border);background:var(--surface-2);color:var(--fg);border-radius:9px;padding:7px 11px;width:100%;font:inherit;font-size:13.5px;min-height:38px}
+  .rel-bt{white-space:nowrap}
+  .rel-modal{width:min(720px,100%) !important}
+  .rel-grid{display:grid;grid-template-columns:1fr 200px;gap:10px}
+  .rel-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rel-seg3{grid-template-columns:repeat(3,1fr)}
+  .rel-op{border:1px solid var(--border);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start;cursor:pointer;background:var(--surface-2);font-size:13px}
+  .rel-op b{display:block;font-weight:650}.rel-op small{display:block;color:var(--fg-dim);font-size:11.5px}
+  .rel-op.on{border-color:var(--accent);background:var(--accent-soft)}
+  .rel-op input{margin-top:2px;accent-color:var(--accent)}
+  .rel-maqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+  .rel-maq{border:1px solid var(--border);border-radius:9px;padding:7px 9px;display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13px;background:var(--surface)}
+  .rel-maq b{display:block}.rel-maq small{color:var(--fg-dim);font-size:11.5px}.rel-maq.vazia{opacity:.7}
+  .rel-maq input{margin-top:2px;accent-color:var(--accent)}
+  .rel-maqac{grid-column:1/-1;font-size:12px;color:var(--fg-faint)}
+  .rel-pronto{border:1px solid var(--accent-border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
+  .rel-pronto .pdf-linha{display:flex;gap:8px;flex-wrap:wrap}
+  .op-relbtn{width:100%;margin-top:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:12px;padding:11px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  #opApp .rel-modal .btn.pdf-wa{background:#1fa855;border-color:#1fa855;color:#fff}
+  .lm-just{margin:-2px 0 10px;padding:8px 10px;border-left:3px solid var(--danger);background:var(--danger-bg);border-radius:0 9px 9px 0;display:flex;flex-direction:column;gap:4px}
+  .lm-just label{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--danger);font-weight:650}
+  .lm-just textarea,.lmc-jit textarea{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:14px;padding:7px 9px;resize:vertical;min-height:44px}
+  .lm-just textarea:focus,.lmc-jit textarea:focus{outline:none;border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-bg)}
+  .lmc-justs{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .lmc-jdica{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--danger);font-weight:650}
+  .lmc-jit{display:flex;flex-direction:column;gap:4px}
+  .lmc-jit textarea{min-height:40px}
+  .dm-justs{display:flex;flex-direction:column;gap:3px}
+  .dm-justs .dm-just-tit{display:block;margin-bottom:2px}
+  .dm-just{white-space:pre-line}
+  @media (max-width:640px){ .rel-grid{grid-template-columns:1fr} .rel-seg3{grid-template-columns:1fr} .rel-seg{grid-template-columns:1fr} }
+  /* máquina parada + só números (28/11/2026) */
+  :root{--parada:#546e8a}
+  .lm-parada{display:flex;gap:10px;align-items:center;border:1.5px solid var(--border);border-radius:12px;padding:11px 12px;margin:0 0 14px;cursor:pointer;background:var(--surface-2)}
+  .lm-parada input{width:20px;height:20px;margin:0;accent-color:var(--parada)}
+  .lm-parada b{font-size:14.5px;color:var(--fg)}
+  .lm-modo-parada .lm-parada{border-style:solid;border-color:var(--parada);background:rgba(84,110,138,.12)}
+  .lm-parada-box{margin:0 0 14px}.lm-opc{text-transform:none;letter-spacing:0;color:var(--fg-faint);font-weight:400}
+  .lm-modo-parada .legend,.lm-modo-parada .lm-sec-param,.lm-modo-parada #lmParamsInjecao,.lm-modo-parada #lmParamsSopro,
+  .lm-modo-parada .field:has(#lmGramaturaI),.lm-modo-parada .field:has(#lmCorI),.lm-modo-parada .field:has(#lmResinaI),.lm-modo-parada .field:has(#lmFrascoS){display:none}
+  .lm-parada-conf{border-left:4px solid var(--parada);background:rgba(84,110,138,.12);border-radius:0 10px 10px 0;padding:10px 12px;display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+  .lm-parada-conf b{color:var(--parada)}
+  .dm-paradabox{border:1px solid var(--parada);border-radius:10px;padding:10px 12px;background:rgba(84,110,138,.10);display:flex;flex-direction:column;gap:4px}
+  .dm-paradabox h4{margin:0;color:var(--parada);font-size:13.5px}
+  .dm-parada-tag{color:var(--parada);font-weight:700}
+  .wt-parada{color:var(--parada);font-weight:650;white-space:nowrap}
+  .op-dot.parada{background:var(--parada);color:#fff;font-size:10px}
+  .op-pausa{display:inline-block;width:9px;height:10px;border-left:3px solid #fff;border-right:3px solid #fff;box-sizing:border-box}
+  .lm-parada b::before,.lm-parada-conf b::before,.dm-paradabox h4::before{content:'';display:inline-block;width:9px;height:11px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box;margin-right:7px;vertical-align:-1px}
+  .num-aviso{grid-column:1/-1;color:var(--danger);font-size:12px;font-weight:600;margin-top:4px}
+  .prow input.num-erro{border-color:var(--danger) !important;box-shadow:0 0 0 3px var(--danger-bg)}
 </style>
 </head>
 <body>
@@ -1095,13 +1148,14 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 27/11/2026 18:02</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 29/11/2026 14:06</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
       <div class="op-body">
         <button type="button" class="op-cta" onclick="opNovoRegistro()">＋ Registro do Check List</button>
-        <div class="op-legend"><span><i style="background:var(--ok)"></i>Tudo dentro</span><span><i style="background:var(--danger)"></i>Com parâmetro fora (nº)</span><span><i style="background:var(--text-dim)"></i>Sem critério</span></div>
+        <button type="button" class="op-relbtn" onclick="relAbrir({ processo: OP.proc === 'inj' ? 'injecao' : 'sopro' })">📄 Relatório do turno (todas as máquinas)</button>
+        <div class="op-legend"><span><i style="background:var(--ok)"></i>Tudo dentro</span><span><i style="background:var(--danger)"></i>Com parâmetro fora (nº)</span><span><i style="background:var(--text-dim)"></i>Sem critério</span><span><i style="background:var(--parada)"></i>Parada</span></div>
         <div id="opCards" class="op-cards"></div>
         <p class="note" style="margin:0">Toque numa bolinha para ver o que foi registrado naquele horário.</p>
       </div>
@@ -1152,7 +1206,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>27/11/2026 18:02</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>29/11/2026 14:06</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1172,7 +1226,7 @@
 
     <!-- ===== PÁGINA: DASHBOARD ===== -->
     <div id="pageDashboard">
-    <h1 class="page-title">Dashboard</h1>
+    <div class="rel-cab"><h1 class="page-title">Dashboard</h1><button type="button" class="btn btn-accent rel-bt" onclick="relAbrir({ processo: 'injecao' })">📄 Relatório do turno</button></div>
 
     <div id="dashLoading" class="loading-row" hidden><div class="spinner"></div> Carregando os registros…</div>
 
@@ -1197,6 +1251,7 @@
         <span><i style="background:var(--danger)"></i>Com parâmetro fora (número = quantos)</span>
         <span><i style="background:var(--text-dim)"></i>Sem critério gravado</span>
         <span><i class="vazada"></i>Horário do checklist sem lançamento</span>
+        <span><i style="background:var(--parada)"></i>Máquina parada</span>
         <span><i class="banda"></i>Fundo = produto rodando</span>
       </div>
       <div class="dm-lanes">
@@ -1563,7 +1618,7 @@
        Essas 4 ficam como placeholder, mas já no menu (igual à amostra aprovada com o Cleber),
        pra não dar a impressão de menu quebrado/faltando item enquanto elas não ficam prontas. -->
   <div id="pageDashboardSopro" hidden>
-    <h1 class="page-title">Dashboard — Sopro</h1>
+    <div class="rel-cab"><h1 class="page-title">Dashboard — Sopro</h1><button type="button" class="btn btn-accent rel-bt" onclick="relAbrir({ processo: 'sopro' })">📄 Relatório do turno</button></div>
     <div class="card" style="max-width:560px;">
       <h3>Ainda em construção</h3>
       <p class="desc" style="margin-bottom:0;">O Dashboard do Sopro (gráficos por parâmetro, igual ao da Injeção) ainda não foi construído. Por enquanto, use o <strong>Registro do Check List</strong> do Sopro, no menu ao lado, pra cadastrar os dados.</p>
@@ -1751,7 +1806,6 @@
       <!-- INJEÇÃO -->
       <div id="lmFormInjecao" hidden>
         <div class="card">
-          <p class="desc" style="margin-bottom:14px;">Preencha os campos abaixo direto pelo sistema, sem precisar montar uma planilha à parte. Os valores são comparados com a tolerância cadastrada (Máquina + Gramatura + Cor + Resina) assim que você digita.</p>
 
           <div class="sectiontitle" style="margin-top:0;">Identificação</div>
           <div class="grid-2" style="margin-bottom:14px;">
@@ -1762,15 +1816,15 @@
             <div class="field"><label>Cor</label><select id="lmCorI" onchange="LM.corInjecao=this.value;lmRenderInjecao();"></select></div>
             <div class="field"><label>Resina</label><select id="lmResinaI" onchange="LM.resinaInjecao=this.value;lmRenderInjecao();"></select></div>
           </div>
-          <p class="note" style="margin:-6px 0 14px;">Máquina, Gramatura, Cor e Resina vêm das listas cadastradas em Critérios → Listas de apoio. Responsável é digitado (sugere os operadores cadastrados). Data e hora são preenchidas automaticamente no momento do cadastro.</p>
 
+          <div class="lm-parada-wrap" id="lmParadaWrap_injecao"></div>
           <div class="legend">
             <span class="ok"><i></i>Dentro do limite</span>
             <span class="bad"><i></i>Fora do limite</span>
             <span class="none"><i></i>Sem tolerância cadastrada / vazio</span>
           </div>
 
-          <div class="sectiontitle" style="margin-top:0;">Parâmetros</div>
+          <div class="sectiontitle lm-sec-param" style="margin-top:0;">Parâmetros</div>
           <div id="lmParamsInjecao"></div>
 
           <p class="note" id="lmErroInjecao" style="color:var(--danger);display:none;margin-top:12px;"></p>
@@ -1778,14 +1832,12 @@
             <button class="btn btn-outline" onclick="fecharLancamentoManual()">Cancelar</button>
             <button class="btn btn-accent" id="lmBtnSalvarInjecao" onclick="lmConferir('injecao')">Confirmar e salvar ✓</button>
           </div>
-          <p class="note">Grava uma sessão nova (um <code>id_sessao</code>) na mesma tabela Registros_Injecao, igual a um horário lido da planilha — o valor medido e o limite mín/máx aplicado no momento são salvos juntos.</p>
         </div>
       </div>
 
       <!-- SOPRO -->
       <div id="lmFormSopro" hidden>
         <div class="card">
-          <p class="desc" style="margin-bottom:14px;">Mesma ideia, pro lado do Sopro: lançar os parâmetros direto pelo sistema, sem Excel. Os parâmetros mudam conforme a máquina escolhida (Sopradora / Rotuladora / Ensacadeira).</p>
 
           <div class="sectiontitle" style="margin-top:0;">Identificação</div>
           <div class="grid-2" style="margin-bottom:14px;">
@@ -1794,8 +1846,8 @@
             <div class="field"><label>Frasco</label><select id="lmFrascoS" onchange="lmRenderSopro()"></select></div>
             <div class="field"><label>Lançado em</label><input id="lmAgoraS" readonly></div>
           </div>
-          <p class="note" style="margin:-6px 0 14px;">Responsável e Frasco vêm das listas cadastradas em Sistema → Critérios - Sopro (separadas das listas da Injeção). Gramatura e Cor aparecem logo abaixo, junto com os parâmetros. Data e hora são preenchidas automaticamente no momento do cadastro.</p>
 
+          <div class="lm-parada-wrap" id="lmParadaWrap_sopro"></div>
           <div class="legend">
             <span class="ok"><i></i>Dentro do limite</span>
             <span class="bad"><i></i>Fora do limite</span>
@@ -1809,7 +1861,6 @@
             <button class="btn btn-outline" onclick="fecharLancamentoManual()">Cancelar</button>
             <button class="btn btn-accent" id="lmBtnSalvarSopro" onclick="lmConferir('sopro')">Confirmar e salvar ✓</button>
           </div>
-          <p class="note">Grava uma sessão nova (um <code>id_sessao</code>) na tabela Registros_Sopro, igual a um horário lido da planilha — o valor medido e o limite mín/máx aplicado no momento são salvos juntos.</p>
         </div>
       </div>
 
@@ -2172,6 +2223,7 @@ async function lstAdicionar(tabela, linhas) {
   const itens = lstLinhasParaItens(t, linhas);
   let c = await lstColunas(tabela);
   const faltam = {}; itens.forEach(function(it) { it.params.forEach(function(p) { if (!c.interno[p]) faltam[p] = 1; }); });
+  t.cols().forEach(function(cp) { if (LST_CAMPOS_PARAM.indexOf(cp) === -1 && !c.interno[cp] && itens.some(function(it) { return it.campos[cp]; })) faltam[cp] = 1; });   // campo fixo novo (ex.: justificativa do Sopro)
   for (const p of Object.keys(faltam)) await lstAdicionarColuna(tabela, p);   // parâmetro novo: ganha a sua coluna
   c = await lstColunas(tabela);
   return lstIncluirCampos(tabela, itens.map(function(it) { return lstCamposItem(c, it.campos, it.campos.id_sessao || it.campos.data); }));
@@ -2651,7 +2703,7 @@ PARAMETROS_SOPRO['Multipet 2'] = PARAMETROS_SOPRO['Multipet 1'];
 // verdade (identificação do Sopro passou a ser Máquina + Gramatura + Cor + Frasco, igual à
 // Injeção) — bastam dois cabeçalhos novos, "gramatura" e depois "cor", nas células seguintes
 // (M e N) pra tabela TabelaRegistrosSopro se estender sozinha, sem reordenar nada que já existe.
-const COLS_SOPRO = ['id_sessao','data','hora','maquina','responsavel','parametro','valor_medido','tolerancia_min_aplicada','tolerancia_max_aplicada','dentro_criterio','criado_em','frasco','gramatura','cor'];
+const COLS_SOPRO = ['id_sessao','data','hora','maquina','responsavel','parametro','valor_medido','tolerancia_min_aplicada','tolerancia_max_aplicada','dentro_criterio','criado_em','frasco','gramatura','cor','justificativa'];
 
 function norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' '); }
 function colLetterFromIndex(i){ return String.fromCharCode(65+i); }
@@ -3434,6 +3486,7 @@ function iqrRecalcular(){
   var grupos = {}, ordemGrupos = [];
   var excluidas = 0;
   registrosCarregados.forEach(function(r){
+    if (r.parametro === PARADA_PARAM) return;   // máquina parada não é medição
     var m = iqrNormMaquinaId(r.maquina), g = iqrNormId(r.gramatura), res = iqrNormId(r.resina);
     if (!m || !g || !res){ excluidas++; return; }
     var key = m + '|' + g + '|' + res;
@@ -4293,7 +4346,7 @@ function renderDashMaquinas(){
     var comFora = ses.filter(function(s){ return s.nFora > 0; }).length;
     var leit = 0, leitOk = 0;
     ses.forEach(function(s){ leit += s.nCrit; leitOk += s.nSim; });
-    var ult = m.sessoes[m.sessoes.length - 1];
+    var ult = m.sessoes.filter(function(x){ return !x.parada; }).pop(), ultTudo = m.sessoes[m.sessoes.length - 1];
 
     // horários esperados já passados e sem lançamento (±90 min)
     var esperados = [], faltando = [];
@@ -4312,7 +4365,7 @@ function renderDashMaquinas(){
 
     heads += '<div class="dm-lh">' +
       '<div class="dm-mname">' + escHtml(m.nome) + (ses.length ? (comFora ? ' <span class="critpill nao" title="lançamentos com algum parâmetro fora">' + comFora + ' c/ fora</span>' : ' <span class="critpill sim">ok</span>') : '') + '</div>' +
-      '<div class="dm-prod">' + (ult ? escHtml(dmProduto(ult)) + ' · último ' + dmFmtData(ult.t) + ' ' + dmFmtHora(ult.t) : 'sem lançamentos') + '</div>' +
+      '<div class="dm-prod">' + (ultTudo && ultTudo.parada ? '<span class="dm-parada-tag">parada</span> ' : '') + (ult ? escHtml(dmProduto(ult)) + ' · último ' + dmFmtData(ult.t) + ' ' + dmFmtHora(ult.t) : (ultTudo ? 'último ' + dmFmtData(ultTudo.t) + ' ' + dmFmtHora(ultTudo.t) : 'sem lançamentos')) + '</div>' +
       '<div class="dm-kpis"><span><b class="' + (pct === null ? '' : pct >= 98 ? 'dm-ok' : 'dm-warn') + '">' + (pct === null ? '—' : String(pct).replace('.', ',') + '%') + '</b> dentro</span>' +
       '<span><b>' + preench + '</b>/' + esperados.length + ' horários</span></div></div>';
 
@@ -4320,6 +4373,7 @@ function renderDashMaquinas(){
     // faixas de produto
     var segs = [];
     ses.forEach(function(s){
+      if (s.parada) return;   // parada não muda a faixa de produto
       var k = dmChaveProduto(s), u = segs[segs.length - 1];
       if (u && u.k === k){ u.fim = s.t; } else segs.push({ k: k, ini: s.t, fim: s.t, rot: dmProduto(s) });
     });
@@ -4336,14 +4390,14 @@ function renderDashMaquinas(){
     });
     ses.forEach(function(s){
       var idx = m.sessoes.indexOf(s), cx = X(s.t);
-      var st = s.nFora > 0 ? 'bad' : s.nCrit > 0 ? 'ok' : 'none';
+      var st = s.parada ? 'parada' : s.nFora > 0 ? 'bad' : s.nCrit > 0 ? 'ok' : 'none';
       var isSel = DASH.sel && DASH.sel.m === mi && DASH.sel.i === idx;
-      var cor = st === 'bad' ? 'var(--danger)' : st === 'ok' ? 'var(--ok)' : 'var(--text-dim)';
-      var desc = escHtml(m.nome) + ' · ' + dmFmtData(s.t) + ' ' + s.hora + ' · ' + escHtml(s.responsavel || '') + (st === 'bad' ? ' · ' + s.nFora + ' parâmetro(s) fora' : st === 'ok' ? ' · tudo dentro' : ' · sem critério gravado');
+      var cor = st === 'parada' ? 'var(--parada)' : st === 'bad' ? 'var(--danger)' : st === 'ok' ? 'var(--ok)' : 'var(--text-dim)';
+      var desc = escHtml(m.nome) + ' · ' + dmFmtData(s.t) + ' ' + s.hora + ' · ' + escHtml(s.responsavel || '') + (st === 'parada' ? ' · máquina parada' : st === 'bad' ? ' · ' + s.nFora + ' parâmetro(s) fora' : st === 'ok' ? ' · tudo dentro' : ' · sem critério gravado');
       svg += '<g class="dm-dot' + (isSel ? ' sel' : '') + '" tabindex="0" role="button" data-m="' + mi + '" data-i="' + idx + '" aria-label="' + desc + '">' +
         '<circle class="c" cx="' + cx + '" cy="' + cy + '" r="' + ((st === 'bad' ? 10 : 7.5) * r) + '" fill="' + cor + '" stroke="var(--surface)" stroke-width="2"/>' +
         (st === 'bad' && r === 1 ? '<text x="' + cx + '" y="' + (cy + 3.8) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" pointer-events="none">' + s.nFora + '</text>' : '') +
-        '<title>' + desc + '</title></g>';
+        (st === 'parada' ? paradaSvg(cx, cy, r) : '') + '<title>' + desc + '</title></g>';
     });
     svg += '</svg>';
     rows += svg;
@@ -4403,18 +4457,20 @@ function dmAbrirLancamento(mi, i){
     '<div class="note" style="margin:2px 0 0">' + escHtml(dmProduto(s)) + (s.cor ? ' · ' + escHtml(s.cor) : '') + (cav ? ' · ' + escHtml(cav) + ' cavidades ativas' : '') + '</div></div>' +
     '<button class="btn btn-outline dm-x" type="button" onclick="dmFecharPainel()" aria-label="Fechar">×</button></div><div class="dm-dbody">';
   html += '<div class="dm-meta"><div><span>Responsável</span>' + escHtml(s.responsavel || '—') + '</div><div><span>Parâmetros com critério</span>' + s.nCrit + ' de ' + PARAMETROS_INJECAO.length + '</div></div>';
-  if (foras.length){
+  if (s.parada){
+    html += paradaBox(s);
+  } else if (foras.length){
     html += '<div class="dm-forabox"><h4>' + foras.length + ' fora do critério</h4>' + foras.map(function(p){
       var v = s.valores[p];
       return '<div class="dm-frow"><span>' + escHtml(p) + '</span><span class="v">' + escHtml(v.valor) + '</span><span class="f">' + escHtml(textoLimite(v.min, v.max)) + '</span></div>';
-    }).join('') + (s.justificativa ? '<div class="dm-just"><b>Justificativa:</b> ' + escHtml(s.justificativa) + '</div>' : '<div class="dm-just">Sem justificativa registrada (lançamento anterior a essa exigência).</div>') + '</div>';
+    }).join('') + (s.justificativa ? justHtmlSalva(s) : '<div class="dm-just">Sem justificativa registrada (lançamento anterior a essa exigência).</div>') + '</div>';
   } else if (s.nCrit){
     html += '<div class="dm-okbox"><h4>Todos os parâmetros com critério estão dentro</h4></div>';
   } else {
     html += '<div class="dm-nonebox">Este lançamento foi gravado sem critério cadastrado para a combinação — por isso não tem verde/vermelho.</div>';
   }
-  html += '<button class="btn btn-accent" type="button" onclick="dmAbrirTendencia(' + mi + ',' + i + ')">Ver tendência da ' + escHtml(m.nome) + ' →</button>';
-  GRUPOS_PARAMETROS_INJECAO.forEach(function(g){
+  if (!s.parada) html += '<button class="btn btn-accent" type="button" onclick="dmAbrirTendencia(' + mi + ',' + i + ')">Ver tendência da ' + escHtml(m.nome) + ' →</button>';
+  (s.parada ? [] : GRUPOS_PARAMETROS_INJECAO).forEach(function(g){
     var nf = g[1].filter(function(p){ return dmFora(s.valores[p]); }).length;
     html += '<details class="dm-grp"' + (nf ? ' open' : '') + '><summary>' + g[0] + '<span class="dm-cnt">' + (nf ? '<span class="critpill nao">' + nf + ' fora</span>' : '<span class="critpill vazio">' + g[1].length + '</span>') + '</span></summary>';
     g[1].forEach(function(p){
@@ -4543,6 +4599,7 @@ function agruparPorSessao(lista){
       ordem.push(id);
     }
     porId[id].valores[r.parametro] = { valor: r.valor_medido, dentro: r.dentro_criterio, min: r.tolerancia_min_aplicada, max: r.tolerancia_max_aplicada };
+    if (r.parametro === PARADA_PARAM) porId[id].parada = r.valor_medido || 'parada';
     if (r.justificativa && !porId[id].justificativa) porId[id].justificativa = String(r.justificativa);
   });
   var sessoes = ordem.map(function(id){ return porId[id]; });
@@ -4616,6 +4673,7 @@ function renderTabelaLarga(sessoes){
   body.innerHTML = mostrar.map(function(s, si){
     var fixas = [s.data, s.hora, s.maquina, s.responsavel, s.gramatura, s.cor, s.resina];
     var tds = (typeof regEhAdmin === 'function' && regEhAdmin() ? '<td class="wt-adm"><button type="button" class="wt-admbt" title="Editar registro" aria-label="Editar registro" onclick="regEditar(\'injecao\', TABELA_LARGA_ATUAL[' + si + '])">✎</button><button type="button" class="wt-admbt ex" title="Excluir registro" aria-label="Excluir registro" onclick="regExcluir(\'injecao\', TABELA_LARGA_ATUAL[' + si + '])">🗑</button></td>' : '') + fixas.map(function(v){ return '<td class="wt-fixo">' + (v || '—') + '</td>'; }).join('');
+    if (s.parada) tds += '<td class="wt-just"><span class="wt-parada">Máquina parada</span></td>'; else
     tds += '<td class="wt-just">' + (s.justificativa ? '<button type="button" class="jbtn" onclick="verJustificativaTabela(' + si + ')">Ver</button><span class="jtxt">' + escHtml(s.justificativa.length > 34 ? s.justificativa.slice(0, 34) + '…' : s.justificativa) + '</span>' : '') + '</td>';
     tds += PARAMETROS_INJECAO.map(function(p){
       var info = s.valores[p];
@@ -4791,6 +4849,8 @@ function confirmarLancamentoSim(){
 }
 
 function abrirLancamentoManual(processo){
+  ['injecao', 'sopro'].forEach(function(p){ var w = document.getElementById('lmParadaWrap_' + p); if (w && !w.firstChild) w.innerHTML = paradaHtmlForm(p); });
+  paradaReset();
   document.getElementById('lmFullscreen').hidden = false;
   document.body.style.overflow = 'hidden';
   var ehInjecao = processo === 'injecao';
@@ -4811,6 +4871,7 @@ function abrirLancamentoManual(processo){
     lmPopularSelect('lmResinaI', lmOpcoesLista('resinas'), 'Selecione a resina');
     document.getElementById('lmAgoraI').value = lmAgora().exibicao;
     LM.valoresInjecao = PARAMETROS_INJECAO.map(function(p){ return { parametro:p, valor:'' }; });
+    LM.just = {};
     LM.corInjecao = ''; LM.resinaInjecao = '';
     lmRenderInjecao();
   } else {
@@ -4838,7 +4899,7 @@ function lmLinhaParam(nome, valor, status, idx, funcaoOnInput){
   var label = status==='ok'?'OK':status==='bad'?'Fora':'—';
   return '<div class="prow prow-param">' +
     '<div><div class="pname">'+escHtml(nome)+'</div></div>' +
-    '<input class="'+(status==='none'?'':status)+'" value="'+escHtml(valor)+'" placeholder="—" oninput="'+funcaoOnInput+'('+idx+',this.value)">' +
+    '<input class="'+(status==='none'?'':status)+'" value="'+escHtml(valor)+'" placeholder="—"'+(funcaoOnInput==='lmAtualizarValorInjecao'?' inputmode="decimal"':'')+' autocomplete="off" oninput="'+(funcaoOnInput==='lmAtualizarValorInjecao'?'numFiltrar(this);':'')+funcaoOnInput+'('+idx+',this.value)">' +
     '<div class="statuswrap"><span class="flagpill '+status+'">'+label+'</span></div>' +
   '</div>';
 }
@@ -4862,7 +4923,7 @@ function lmRenderInjecao(){
   var paramsHtml = LM.valoresInjecao.map(function(item, idx){
     var tol = lmBuscarTolerancia(maquina, gramatura, item.parametro);
     var status = lmStatus(item.valor, tol);
-    return lmLinhaParam(item.parametro, item.valor, status, idx, 'lmAtualizarValorInjecao');
+    return lmLinhaParam(item.parametro, item.valor, status, idx, 'lmAtualizarValorInjecao') + (status === 'bad' ? justHtml('injecao', item.parametro) : '');
   }).join('');
 
   document.getElementById('lmParamsInjecao').innerHTML = paramsHtml;
@@ -4879,6 +4940,7 @@ function lmAtualizarValorInjecao(idx, novoValor){
   inputEl.className = (status==='none'?'':status);
   var pill = row.querySelector('.flagpill');
   if (pill){ pill.className = 'flagpill ' + status; pill.textContent = status==='ok'?'OK':status==='bad'?'Fora':'—'; }
+  justSync('injecao', row, LM.valoresInjecao[idx].parametro, status);
 }
 
 // =============================================================================
@@ -4987,6 +5049,7 @@ function opSessoesPorMaquina(regs){
     }
     var s = porId[id];
     s.valores[r.parametro] = { valor: r.valor_medido, dentro: r.dentro_criterio, min: r.tolerancia_min_aplicada, max: r.tolerancia_max_aplicada };
+    if (r.parametro === PARADA_PARAM) s.parada = r.valor_medido || 'parada';
     if (r.dentro_criterio === 'NÃO'){ s.nFora++; s.nCrit++; } else if (r.dentro_criterio === 'SIM') s.nCrit++;
     if (r.justificativa && !s.justificativa) s.justificativa = String(r.justificativa);
   });
@@ -5046,17 +5109,18 @@ function opRenderDash(){
     var ult = c.sessoes[c.sessoes.length - 1];
     var nf = c.sessoes.filter(function(s){ return s.nFora > 0; }).length;
     var temCrit = c.sessoes.some(function(s){ return s.nCrit > 0; });
-    var produto = ult ? (p === 'inj' ? (ult.gramatura || '—') + ' · ' + (ult.resina || '—') : (ult.frasco || '—') + ' · ' + (ult.gramatura || '—')) : '';
+    var ultP = c.sessoes.filter(function(x){ return !x.parada; }).pop();
+    var produto = ult && ult.parada ? 'parada' : ultP ? (p === 'inj' ? (ultP.gramatura || '—') + ' · ' + (ultP.resina || '—') : (ultP.frasco || '—') + ' · ' + (ultP.gramatura || '—')) : '';
     var selo = !c.sessoes.length ? '' : !temCrit ? '<span class="critpill vazio">sem critério</span>' : nf ? '<span class="critpill nao">' + nf + ' c/ fora</span>' : '<span class="critpill sim">ok</span>';
     var dots = c.slots.map(function(sl){
       var hh = String(sl.h).padStart(2, '0') + 'h';
       if (!sl.s) return '<span class="op-dbtn vazio' + (sl.futuro ? ' futuro' : '') + '" title="' + hh + (sl.futuro ? ' — ainda não chegou' : ' — não feito') + '"><span class="op-dot vazio"></span>' + hh + '</span>';
-      var s = sl.s, st = s.nFora > 0 ? 'bad' : s.nCrit > 0 ? 'ok' : 'none';
-      return '<button type="button" class="op-dbtn" onclick="opAbrirRegistro(' + ci + ',' + sl.idx + ')" aria-label="' + escHtml(c.nome + ' ' + s.data + ' ' + s.hora) + '"><span class="op-dot ' + st + '">' + (s.nFora || '') + '</span>' + hh + '</button>';
+      var s = sl.s, st = s.parada ? 'parada' : s.nFora > 0 ? 'bad' : s.nCrit > 0 ? 'ok' : 'none';
+      return '<button type="button" class="op-dbtn" onclick="opAbrirRegistro(' + ci + ',' + sl.idx + ')" aria-label="' + escHtml(c.nome + ' ' + s.data + ' ' + s.hora + (s.parada ? ' máquina parada' : '')) + '"><span class="op-dot ' + st + '">' + (s.parada ? '<i class="op-pausa"></i>' : (s.nFora || '')) + '</span>' + hh + '</button>';
     }).join('');
     return '<div class="op-card"><div class="op-mrow"><span class="op-mname">' + escHtml(c.nome) + '</span>' + selo + '<span class="op-mprod">' + escHtml(produto) + '</span></div>' +
       '<div class="op-dots op-dots-turno">' + dots + '</div>' +
-      '<div class="op-mfoot" style="align-items:center"><span>' + (ult ? 'último do turno: ' + escHtml(ult.hora) + ' · ' + escHtml(ult.responsavel || '') : 'nenhum registro neste turno') + '</span><button type="button" class="op-pdfbtn" onclick="opPdfDia(' + ci + ')">📄 PDF do dia</button></div></div>';
+      '<div class="op-mfoot" style="align-items:center"><span>' + (ult ? 'último do turno: ' + escHtml(ult.hora) + ' · ' + escHtml(ult.responsavel || '') : 'nenhum registro neste turno') + '</span><button type="button" class="op-pdfbtn" onclick="opPdfDia(' + ci + ')">📄 PDF do turno</button></div></div>';
   }).join('');
 }
 
@@ -5071,12 +5135,14 @@ function opAbrirRegistro(ci, i){
   var foras = Object.keys(s.valores).filter(function(p){ return s.valores[p].dentro === 'NÃO'; });
   var produto = OP.proc === 'inj' ? (s.gramatura || '—') + ' · ' + (s.resina || '—') + (s.cor ? ' · ' + s.cor : '') : (s.frasco || '—') + ' · ' + (s.gramatura || '—') + (s.cor ? ' · ' + s.cor : '');
   var html = '<div class="op-grab"></div><div class="op-sheethead"><div><h3>' + escHtml(c.nome) + ' · ' + escHtml(s.hora) + '</h3><div class="note" style="margin:0">' + escHtml(s.data) + ' · ' + escHtml(s.responsavel || '—') + ' · ' + escHtml(produto) + '</div></div><button type="button" class="op-back" onclick="opFecharSheet()" aria-label="Fechar">×</button></div><div class="op-sheetbody">';
-  if (foras.length){
+  if (s.parada){
+    html += paradaBox(s);
+  } else if (foras.length){
     html += '<div class="dm-forabox"><h4>' + foras.length + ' fora do critério</h4>' + foras.map(function(p){ var v = s.valores[p]; return '<div class="dm-frow"><span>' + escHtml(p) + '</span><span class="v">' + escHtml(v.valor) + '</span><span class="f">' + escHtml(textoLimite(v.min, v.max)) + '</span></div>'; }).join('') +
-      (s.justificativa ? '<div class="dm-just"><b>Justificativa:</b> ' + escHtml(s.justificativa) + '</div>' : '') + '</div>';
+      (s.justificativa ? justHtmlSalva(s) : '') + '</div>';
   } else if (s.nCrit) html += '<div class="dm-okbox"><h4>Todos os parâmetros com critério estão dentro</h4></div>';
   else html += '<div class="dm-nonebox">Sem critério cadastrado para esta combinação — por isso não tem verde/vermelho.</div>';
-  var grupos = opGrupos(s.maquina) || [['Parâmetros', Object.keys(s.valores)]];
+  var grupos = s.parada ? [] : (opGrupos(s.maquina) || [['Parâmetros', Object.keys(s.valores)]]);
   grupos.forEach(function(g){
     var nf = g[1].filter(function(p){ return s.valores[p] && s.valores[p].dentro === 'NÃO'; }).length;
     html += '<details class="dm-grp"' + (nf ? ' open' : '') + '><summary>' + escHtml(g[0]) + '<span class="dm-cnt">' + (nf ? '<span class="critpill nao">' + nf + ' fora</span>' : '<span class="critpill vazio">' + g[1].length + '</span>') + '</span></summary>' +
@@ -5129,7 +5195,7 @@ function lmMontarConferencia(processo){
   var todos = []; grupos.forEach(function(g){ todos = todos.concat(g[1]); });
   return { processo: processo, ident: ident, grupos: grupos, foras: todos.filter(function(x){ return x.status === 'bad'; }),
     preenchidos: todos.filter(function(x){ return x.valor; }).length, total: todos.length,
-    temCriterio: todos.some(function(x){ return x.tol; }), exigeJustificativa: ehInj, justificativa: '' };
+    temCriterio: todos.some(function(x){ return x.tol; }), exigeJustificativa: true, justificativa: '' };
 }
 
 function lmConferir(processo){
@@ -5137,6 +5203,11 @@ function lmConferir(processo){
   var erroEl = document.getElementById(ehInj ? 'lmErroInjecao' : 'lmErroSopro');
   function erro(msg){ erroEl.textContent = msg; erroEl.style.display = 'block'; }
   erroEl.style.display = 'none';
+  if (paradaAtiva(processo)){   // máquina parada: só máquina, responsável e motivo
+    var ep = paradaValidar(processo); if (ep){ erro(ep); return; }
+    if (!itemId){ mostrarToast('Ainda conectando com a planilha, aguarde um instante e tente de novo.', true); return; }
+    LMC = paradaMontar(processo); lmRenderConferencia(); lmMostrarEtapa(processo, 'conf'); return;
+  }
   if (ehInj){
     if (!document.getElementById('lmMaquinaI').value || !document.getElementById('lmResponsavelI').value.trim() || !document.getElementById('lmGramaturaI').value || !LM.corInjecao || !LM.resinaInjecao){
       erro('Preencha Máquina, Responsável, Gramatura, Cor e Resina antes de salvar.'); return;
@@ -5155,6 +5226,7 @@ function lmConferir(processo){
 }
 
 function lmRenderConferencia(){
+  if (LMC && LMC.parada){ paradaRenderConf(); return; }
   var c = LMC, id = c.ident;
   var html = '<div class="card lmc">' +
     '<div class="lmc-head"><h3>Conferir antes de salvar</h3><span class="note" style="margin:0">Nada foi gravado ainda</span></div>' +
@@ -5163,9 +5235,9 @@ function lmRenderConferencia(){
     '<div><span>Registrado em</span>' + escHtml(id.quando.exibicao) + '</div><div><span>Preenchidos</span>' + c.preenchidos + ' de ' + c.total + '</div></div>';
   html += '<div class="lmc-chips">' + (!c.temCriterio ? '<span class="critpill vazio">sem critério cadastrado</span>' : c.foras.length ? '<span class="critpill nao">' + c.foras.length + ' fora do critério</span>' : '<span class="critpill sim">tudo dentro do critério</span>') + '</div>';
   if (c.foras.length){
-    html += '<div class="dm-forabox"><h4>' + c.foras.length + ' fora do critério</h4>' + c.foras.map(function(f){ return '<div class="dm-frow"><span>' + escHtml(f.parametro) + '</span><span class="v">' + escHtml(f.valor) + '</span><span class="f">' + escHtml(textoLimite(f.tol.valor_min, f.tol.valor_max)) + '</span></div>'; }).join('');
+    html += '<div class="dm-forabox"><h4>' + c.foras.length + ' fora do critério</h4>' + c.foras.filter(function(){ return !c.exigeJustificativa; }).map(function(f){ return '<div class="dm-frow"><span>' + escHtml(f.parametro) + '</span><span class="v">' + escHtml(f.valor) + '</span><span class="f">' + escHtml(textoLimite(f.tol.valor_min, f.tol.valor_max)) + '</span></div>'; }).join('');
     if (c.exigeJustificativa){
-      html += '<label class="lmc-label" for="lmcJust">Justificativa (obrigatória)</label><textarea id="lmcJust" class="lmc-textarea" placeholder="Por que está trabalhando fora do critério?">' + escHtml(c.justificativa) + '</textarea><p class="just-erro" id="lmcErro" hidden>Escreva a justificativa para concluir.</p>';
+      html += justHtmlConferencia(c);
     }
     html += '</div>';
   }
@@ -5174,8 +5246,7 @@ function lmRenderConferencia(){
     html += '<details class="dm-grp"' + (nf ? ' open' : '') + '><summary>' + escHtml(g[0]) + '<span class="dm-cnt">' + (nf ? '<span class="critpill nao">' + nf + ' fora</span>' : '<span class="critpill vazio">' + g[1].length + '</span>') + '</span></summary>' +
       g[1].map(function(x){ var cls = x.status === 'none' ? '' : x.status; return '<div class="op-prow"><div>' + escHtml(x.parametro) + '<small>' + escHtml(x.tol ? textoLimite(x.tol.valor_min, x.tol.valor_max) : 'sem critério') + '</small></div><div class="dm-val ' + cls + '">' + escHtml(x.valor || '—') + '</div></div>'; }).join('') + '</details>';
   });
-  html += '<p class="note">Confira os valores. <b>Editar</b> volta ao formulário com tudo preenchido; <b>Concluir</b> grava na planilha.</p>' +
-    '<p class="note" id="lmcErroGravar" style="color:var(--danger)" hidden></p>' +
+  html += '<p class="note" id="lmcErroGravar" style="color:var(--danger)" hidden></p>' +
     '<div class="actions"><button class="btn btn-outline" type="button" onclick="lmEditar()">✎ Editar</button><button class="btn btn-accent" type="button" id="lmcBtnConcluir" onclick="lmConcluir()">Concluir ✓</button></div></div>';
   document.getElementById('lmConferencia').innerHTML = html;
   var ta = document.getElementById('lmcJust');
@@ -5185,8 +5256,14 @@ function lmEditar(){ lmMostrarEtapa(LMC.processo, 'form'); }
 
 async function lmConcluir(){
   var c = LMC;
-  if (c.foras.length && c.exigeJustificativa && !String(c.justificativa || '').trim()){
-    document.getElementById('lmcErro').hidden = false; document.getElementById('lmcJust').focus(); return;
+  if (c.foras.length && c.exigeJustificativa){
+    var faltam = justFaltando(c);
+    if (faltam.length){
+      var eJ = document.getElementById('lmcErro'); eJ.textContent = 'Escreva a justificativa de: ' + faltam.join(', ') + '.'; eJ.hidden = false;
+      var tJ = document.querySelector('.lmc-jit[data-jp="' + faltam[0].replace(/"/g, '\\"') + '"] textarea'); if (tJ) tJ.focus();
+      return;
+    }
+    c.justificativa = justTexto(c);
   }
   var btn = document.getElementById('lmcBtnConcluir'), errEl = document.getElementById('lmcErroGravar');
   errEl.hidden = true;
@@ -5216,10 +5293,11 @@ async function lmGravar(c){
       tolerancia_min_aplicada: x.tol ? x.tol.valor_min : '', tolerancia_max_aplicada: x.tol ? x.tol.valor_max : '', dentro_criterio: dentro, criado_em: agora.isoStr,
       gramatura: id.gramatura, cor: id.cor };
     if (c.processo === 'injecao'){ obj.resina = id.resina; obj.justificativa = c.foras.length ? c.justificativa.trim() : ''; }
-    else obj.frasco = id.frasco;
+    else { obj.frasco = id.frasco; obj.justificativa = c.foras.length ? String(c.justificativa || '').trim() : ''; }
     var cols = c.processo === 'injecao' ? COLS_INJ : COLS_SOPRO;
     linhas.push(cols.map(function(campo){ return obj[campo] !== undefined ? String(obj[campo]) : ''; }));
   }); });
+  if (c.parada) linhas = [paradaLinha(c, idSessao, agora)];
   c._linhas = linhas;   // para guardar como rascunho se não salvar
   var token = await getToken();
   if (c.processo === 'injecao') await prepararColunasTextoRegistrosInjecao(token); else await prepararColunasTextoRegistrosSopro(token);
@@ -5292,8 +5370,9 @@ function montarColunasDia(ini, agora, sessoes){
 
 // opts: { JsPDF, processo: 'Injeção'|'Sopro', maquina, agora, ini, sessoes, grupos, rotuloProduto, destaque }
 function gerarPdfDia(opts){
-  var doc = new opts.JsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
-  var D = montarColunasDia(opts.ini, opts.agora, opts.sessoes);
+  var doc = opts.doc || new opts.JsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+  if (opts.doc && opts.novaPagina) doc.addPage();
+  var D = opts.turno ? montarColunasPeriodo(opts.turno.ini, opts.turno.fim, opts.turno.horas, opts.agora, opts.sessoes) : montarColunasDia(opts.ini, opts.agora, opts.sessoes);
   var cols = D.cols, M = 10, W = 297 - 2 * M;
   var nFeitos = cols.filter(function(c){ return c.status === 'feito'; }).length;
   var nNao = cols.filter(function(c){ return c.status === 'naofeito'; }).length;
@@ -5307,8 +5386,8 @@ function gerarPdfDia(opts){
   doc.setFontSize(15); doc.setTextColor(31, 45, 61);
   doc.text(pdTxt('Check List de Parâmetros — ' + opts.processo + ' · ' + opts.maquina), M, 18);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(91, 102, 114);
-  doc.text(pdTxt('Dia ' + pdData(D.ini) + ' · das 07:00 de ' + pdData(D.ini) + ' às 07:00 de ' + pdData(D.fim) +
-    (diaFinal ? ' · dia encerrado' : ' · parcial até ' + pdHM(opts.agora))), M, 23.5);
+  doc.text(pdTxt((opts.turno ? relPeriodoTxt(opts.turno) : 'Dia ' + pdData(D.ini) + ' · das 07:00 de ' + pdData(D.ini) + ' às 07:00 de ' + pdData(D.fim)) +
+    (diaFinal ? (opts.turno && opts.turno.turno !== 'inteiro' ? ' · turno encerrado' : ' · dia encerrado') : ' · parcial até ' + pdHM(opts.agora))), M, 23.5);
   var kpis = [['Registros feitos', String(nFeitos), [31, 122, 61]], ['Horários não feitos', String(nNao), nNao ? [179, 38, 30] : [31, 45, 61]], ['Aguardando', String(nAg), [91, 102, 114]], ['Valores fora', String(nFora), nFora ? [179, 38, 30] : [31, 122, 61]]];
   var kw = 30, kx = M + W - kpis.length * kw;
   kpis.forEach(function(k, i){
@@ -5353,12 +5432,14 @@ function gerarPdfDia(opts){
       if (!c) return;
       if (data.section === 'head'){
         if (c.status === 'naofeito') data.cell.styles.fillColor = [179, 38, 30];
+        else if (c.status === 'parada') data.cell.styles.fillColor = [84, 110, 138];
         else if (c.status === 'aguardando'){ data.cell.styles.fillColor = [200, 205, 211]; data.cell.styles.textColor = [60, 68, 78]; }
         else if (c.extra) data.cell.styles.fillColor = [138, 97, 0];
         else data.cell.styles.fillColor = [31, 122, 61];
         return;
       }
       if (c.status === 'naofeito') data.cell.styles.fillColor = [251, 236, 235];
+      else if (c.status === 'parada') data.cell.styles.fillColor = [232, 237, 243];
       else if (c.status === 'aguardando') data.cell.styles.fillColor = [244, 245, 247];
       if (opts.destaque && c.sessao && c.sessao === opts.destaque && c.status === 'feito') data.cell.styles.fillColor = [255, 247, 230];
       if (raw._fora){ data.cell.styles.textColor = [179, 38, 30]; data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = [251, 228, 226]; }
@@ -5366,27 +5447,27 @@ function gerarPdfDia(opts){
     },
     didDrawPage: function(){
       doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(120, 128, 138);
-      doc.text(pdTxt('Check List · ' + opts.processo + ' · ' + opts.maquina + ' · dia ' + pdData(D.ini) + ' · gerado em ' + pdData(opts.agora) + ' ' + pdHM(opts.agora)), M, 206);
+      doc.text(pdTxt('Check List · ' + opts.processo + ' · ' + opts.maquina + ' · ' + (opts.turno ? relCurto(opts.turno) : 'dia ' + pdData(D.ini)) + ' · gerado em ' + pdData(opts.agora) + ' ' + pdHM(opts.agora)), M, 206);
     }
   });
 
-  var justs = D.registros.filter(function(s){ return s.justificativa; });
+  var justs = D.registros.filter(function(s){ return s.justificativa || s.parada; });
   var y = doc.lastAutoTable.finalY + 4;
   doc.setFontSize(7.4);
   var blocos = justs.map(function(s){
     var foras = Object.keys(s.valores).filter(function(p){ return s.valores[p].dentro === 'NÃO'; });
-    return doc.splitTextToSize(pdTxt(pdHM(s.t) + ' · ' + (s.responsavel || '') + ' · ' + foras.join(', ') + ' — ' + s.justificativa), W);
+    return doc.splitTextToSize(pdTxt(pdHM(s.t) + ' · ' + (s.responsavel || '') + ' — ' + relJustLinhas(s)), W);
   });
   var precisa = (justs.length ? 4 + blocos.reduce(function(t, l){ return t + l.length * 3.2 + 0.8; }, 0) : 0) + 5;
   if (y + precisa > 203){ doc.addPage(); y = 16; }
   if (justs.length){
     doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(179, 38, 30);
-    doc.text(pdTxt('Justificativas dos valores fora do critério'), M, y); y += 3.8;
+    doc.text(pdTxt('Justificativas e máquina parada'), M, y); y += 3.8;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.4); doc.setTextColor(31, 45, 61);
     blocos.forEach(function(l){ if (y + l.length * 3.2 > 203){ doc.addPage(); y = 16; } doc.text(l, M, y); y += l.length * 3.2 + 0.8; });
   }
   y += 2.5;
-  var leg = [[[31, 122, 61], 'Feito no horário'], [[138, 97, 0], 'Feito fora do horário (coluna própria)'], [[179, 38, 30], 'Horário já passou sem registro'], [[200, 205, 211], 'Horário ainda não chegou']];
+  var leg = [[[31, 122, 61], 'Feito no horário'], [[138, 97, 0], 'Registro extra no mesmo horário'], [[179, 38, 30], 'Horário já passou sem registro'], [[84, 110, 138], 'Máquina parada'], [[200, 205, 211], 'Horário ainda não chegou']];
   if (opts.destaque) leg.push([[255, 236, 200], 'Registro que acabou de ser salvo']);
   var lx = M;
   doc.setFontSize(6.8); doc.setFont('helvetica', 'normal');
@@ -5394,7 +5475,7 @@ function gerarPdfDia(opts){
   doc.setTextColor(179, 38, 30); doc.setFont('helvetica', 'bold'); doc.text('123', lx, y); doc.setFont('helvetica', 'normal'); doc.setTextColor(91, 102, 114); doc.text(pdTxt('= valor fora do critério'), lx + 5.5, y);
 
   var tot = doc.internal.getNumberOfPages();
-  for (var pg = 1; pg <= tot; pg++){
+  for (var pg = 1; pg <= (opts.semPaginas ? 0 : tot); pg++){
     doc.setPage(pg); doc.setFontSize(7); doc.setTextColor(120, 128, 138);
     doc.text('Página ' + pg + ' de ' + tot, 297 - M, 206, { align: 'right' });
   }
@@ -5462,7 +5543,7 @@ function htmlCartaoPdf(info){
   var dica = pdEhCelular()
     ? 'Vai abrir a lista de compartilhar do aparelho, já com o PDF anexado — é só escolher o WhatsApp e o contato ou grupo.'
     : 'O PDF será baixado e o WhatsApp Web abre em seguida — é só anexar o arquivo (clipe) na conversa.';
-  return '<div class="lmc-file"><i>PDF</i><span><b>' + escHtml(info.nome) + '</b><br><span class="note" style="margin:0">Dia ' + pdData(info.ini) + ' (07h → 07h) · ' + info.paginas + ' página' + (info.paginas > 1 ? 's' : '') + ' · A4 paisagem · ' + info.kb + ' KB</span></span></div>' +
+  return '<div class="lmc-file"><i>PDF</i><span><b>' + escHtml(info.nome) + '</b><br><span class="note" style="margin:0">' + (info.periodoTxt ? escHtml(info.periodoTxt.charAt(0).toUpperCase() + info.periodoTxt.slice(1)) : 'Dia ' + pdData(info.ini) + ' (07h → 07h)') + ' · ' + info.paginas + ' página' + (info.paginas > 1 ? 's' : '') + ' · A4 paisagem · ' + info.kb + ' KB</span></span></div>' +
     '<button type="button" class="btn pdf-wa" onclick="pdfEnviarWhats()">📲 Enviar por WhatsApp</button>' +
     '<div class="pdf-linha"><button type="button" class="btn btn-outline" onclick="pdfBaixar()">⬇ Baixar</button><button type="button" class="btn btn-outline" onclick="pdfVer()">👁 Ver PDF</button></div>' +
     '<p class="note" style="margin:0">' + dica + '</p>';
@@ -5500,15 +5581,15 @@ function pdSessaoLocal(c){
     valores[x.parametro] = { valor: valor, dentro: st === 'ok' ? 'SIM' : st === 'bad' ? 'NÃO' : '', min: x.tol ? x.tol.valor_min : '', max: x.tol ? x.tol.valor_max : '' };
   }); });
   return { id: c.idSessao, t: parseDataHoraBR(id.quando.dataStr, id.quando.horaStr), data: id.quando.dataStr, hora: id.quando.horaStr, maquina: id.maquina, responsavel: id.responsavel,
-    gramatura: id.gramatura, cor: id.cor, resina: id.resina, frasco: id.frasco, justificativa: c.foras.length ? String(c.justificativa || '').trim() : '', valores: valores };
+    gramatura: id.gramatura, cor: id.cor, resina: id.resina, frasco: id.frasco, justificativa: c.parada ? c.parada.obs : (c.foras.length ? String(c.justificativa || '').trim() : ''), valores: valores, parada: c.parada ? c.parada.motivo : '' };
 }
 
 function lmTelaConcluido(){
   var c = LMC, id = c.ident;
   document.getElementById('lmConcluido').innerHTML = '<div class="card lmc lmc-fim">' +
-    '<div class="lmc-check">✓</div><h3>Registro salvo</h3>' +
+    '<div class="lmc-check">✓</div><h3>' + (c.parada ? 'Máquina parada registrada' : 'Registro salvo') + '</h3>' +
     '<p class="note" style="margin:0">' + escHtml(id.maquina + ' · ' + id.quando.exibicao + ' · ' + id.responsavel) + (c.foras.length ? ' · ' + c.foras.length + ' fora do critério' : '') + '</p>' +
-    '<div class="lmc-ask" id="lmcAsk"><b>PDF do dia da ' + escHtml(id.maquina) + '</b><div class="loading-row" style="margin:0"><div class="spinner"></div> Gerando o PDF com os registros de hoje (07h → 07h)…</div></div>' +
+    '<div class="lmc-ask" id="lmcAsk"><b>PDF do turno da ' + escHtml(id.maquina) + '</b><div class="loading-row" style="margin:0"><div class="spinner"></div> Gerando o PDF com os registros do turno…</div></div>' +
     '<button type="button" class="btn btn-outline" onclick="lmFinalizarSemEnviar()">Fechar</button></div>';
   lmMostrarEtapa(c.processo, 'fim');
   PDF_ATUAL = null;
@@ -5523,7 +5604,7 @@ function lmTelaConcluido(){
     } catch (e){ sessoes = []; } // sem conseguir reler: o PDF sai só com o registro que acabou de ser salvo
     var achada = sessoes.filter(function(s){ return s.id === c.idSessao; })[0];
     if (!achada){ sessoes.push(local); achada = local; }
-    var info = await montarPdfDiaMaquina(c.processo, id.maquina, sessoes, achada, new Date());
+    var info = await relPdfDoRegistro(c.processo, id.maquina, sessoes, achada);
     PDF_ATUAL = info;
     var ask = document.getElementById('lmcAsk');
     if (ask) ask.innerHTML = '<b>PDF pronto</b>' + htmlCartaoPdf(info);
@@ -5538,24 +5619,9 @@ function lmFinalizarSemEnviar(){
 }
 
 // Botão "PDF do dia" de cada máquina (versão da operação): mesmo PDF, a qualquer hora.
-async function opPdfDia(ci){
+async function opPdfDia(ci){   // escolhe data e turno (já vem o turno atual e só esta máquina)
   var card = OP.cards && OP.cards[ci]; if (!card) return;
-  var processo = OP.proc === 'inj' ? 'injecao' : 'sopro';
-  var ov = document.createElement('div');
-  ov.className = 'modal-overlay'; ov.id = 'pdfDiaOv';
-  ov.innerHTML = '<div class="modal-card just-card pdf-card"><h4 style="color:var(--text)">PDF do dia · ' + escHtml(card.nome) + '</h4><div id="pdfDiaCorpo"><div class="loading-row"><div class="spinner"></div> Gerando o PDF…</div></div>' +
-    '<div class="modal-actions" style="grid-template-columns:1fr"><button type="button" class="btn btn-outline" onclick="document.getElementById(\'pdfDiaOv\').remove()">Fechar</button></div></div>';
-  document.body.appendChild(ov);
-  try {
-    var sessoes = pdSessoesDaMaquina(OP.dados[OP.proc] || [], card.nome);
-    var info = await montarPdfDiaMaquina(processo, card.nome, sessoes, null, new Date());
-    PDF_ATUAL = info;
-    var corpo = document.getElementById('pdfDiaCorpo');
-    if (corpo) corpo.innerHTML = '<div class="pdf-corpo">' + htmlCartaoPdf(info) + '</div>';
-  } catch (err){
-    var corpo2 = document.getElementById('pdfDiaCorpo');
-    if (corpo2) corpo2.innerHTML = '<p class="note" style="color:var(--danger)">Não consegui gerar o PDF: ' + escHtml(err.message || '') + '</p>';
-  }
+  relAbrir({ processo: OP.proc === 'inj' ? 'injecao' : 'sopro', maquina: card.nome, formato: 'maquina' });
 }
 
 // ---- Sopro ----
@@ -5566,6 +5632,7 @@ function lmTrocarMaquinaSopro(){
   var lista = [];
   Object.keys(grupos).forEach(function(grupo){ grupos[grupo].forEach(function(p){ lista.push(p); }); });
   LM.valoresSopro = lista.map(function(p){ return { parametro:p, valor:'' }; });
+  if (LM.just) LM.just.sopro = {};
   lmRenderSopro();
 }
 function lmRenderSopro(){
@@ -5595,7 +5662,7 @@ function lmRenderSopro(){
       var item = LM.valoresSopro[i];
       var tol = buscarToleranciaSopro(maquina, LM.gramaturaSopro, LM.corSopro, frasco, nome);
       var status = lmStatus(item ? item.valor : '', tol);
-      var linha = lmLinhaParam(nome, item ? item.valor : '', status, i, 'lmAtualizarValorSopro');
+      var linha = lmLinhaParam(nome, item ? item.valor : '', status, i, 'lmAtualizarValorSopro') + (status === 'bad' ? justHtml('sopro', nome) : '');
       i++;
       return linha;
     }).join('');
@@ -5616,6 +5683,7 @@ function lmAtualizarValorSopro(idx, novoValor){
   inputEl.className = (status==='none'?'':status);
   var pill = row.querySelector('.flagpill');
   if (pill){ pill.className = 'flagpill ' + status; pill.textContent = status==='ok'?'OK':status==='bad'?'Fora':'—'; }
+  justSync('sopro', row, LM.valoresSopro[idx].parametro, status);
 }
 
 async function carregarTolerancias(token){
@@ -8644,7 +8712,7 @@ async function regEditar(proc, s) {
   const cab = [['data', 'Data', 'date', regDataIso(v(l0, 'data'))], ['hora', 'Hora', 'time', v(l0, 'hora').slice(0, 5)], ['maquina', 'Máquina', 'text', v(l0, 'maquina')], ['responsavel', 'Responsável', 'text', v(l0, 'responsavel')],
     ['gramatura', 'Gramatura', 'text', v(l0, 'gramatura')], ['cor', 'Cor', 'text', v(l0, 'cor')], sopro ? ['frasco', 'Frasco', 'text', v(l0, 'frasco')] : ['resina', 'Resina', 'text', v(l0, 'resina')]];
   mmEl('regCorpo').innerHTML = '<div class="reg-cab">' + cab.map(function(c) { return '<div class="mm-fld"><label for="reg_' + c[0] + '">' + c[1] + '</label><input type="' + c[2] + '" id="reg_' + c[0] + '" value="' + escHtml(c[3]) + '"></div>'; }).join('') + '</div>' +
-    (sopro ? '' : '<div class="mm-fld"><label for="reg_just">Justificativa</label><textarea id="reg_just" maxlength="2000">' + escHtml(v(l0, 'justificativa')) + '</textarea></div>') +
+    '<div class="mm-fld"><label for="reg_just">Justificativa</label><textarea id="reg_just" maxlength="2000" rows="4">' + escHtml(v(l0, 'justificativa')) + '</textarea></div>' +
     '<div class="mm-fld"><label>Parâmetros (' + R.it.linhas.length + ')</label><div class="reg-params"><table><thead><tr><th>Parâmetro</th><th>Valor</th><th>Critério do dia</th></tr></thead><tbody>' +
     R.it.linhas.map(function(l, k) {
       const mn = v(l, 'tolerancia_min_aplicada'), mx = v(l, 'tolerancia_max_aplicada'), dc = v(l, 'dentro_criterio');
@@ -8658,7 +8726,7 @@ async function regEditar(proc, s) {
     mmSalvando(f, async function() {
       const novo = { data: d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4), hora: h };
       cab.slice(2).forEach(function(c) { novo[c[0]] = mmEl('reg_' + c[0]).value.trim(); });
-      if (!sopro) novo.justificativa = mmEl('reg_just').value.trim();
+      novo.justificativa = mmEl('reg_just').value.trim();
       const vals = {}; f.querySelectorAll('.reg-params input[data-k]').forEach(function(i) { vals[i.getAttribute('data-k')] = i.value.trim(); });
       const linhas = R.it.linhas.map(function(l, k) {
         const n = l.slice();
@@ -8673,7 +8741,9 @@ async function regEditar(proc, s) {
       });
       const g = lstLinhasParaItens(R.t, linhas);
       if (g.length !== 1) throw new Error('o registro ficou inconsistente (' + g.length + ' partes) — nada foi gravado');
-      const c = await lstColunas(R.tab), campos = lstCamposItem(c, g[0].campos, g[0].campos.id_sessao || g[0].campos.data);
+      let c = await lstColunas(R.tab);
+      if (g[0].campos.justificativa && !c.interno.justificativa) { await lstAdicionarColuna(R.tab, 'justificativa'); c = await lstColunas(R.tab); }   // Sopro antigo ainda sem a coluna
+      const campos = lstCamposItem(c, g[0].campos, g[0].campos.id_sessao || g[0].campos.data);
       await lstG('PATCH', lstSite() + '/lists/' + LST.listas[R.tab] + '/items/' + R.it.id + '/fields', campos);
       lstInvalidar(R.tab);
       f._fechar(); mostrarToast('Registro alterado.');
@@ -8766,7 +8836,7 @@ function rascAviso() {
   if (!el) { el = document.createElement('div'); el.id = 'rascAviso'; el.className = 'rasc-aviso'; el.setAttribute('role', 'alert'); ((document.body.classList.contains('modo-op') && document.getElementById('opApp')) || document.body).appendChild(el); }
   el.innerHTML = '<div class="rasc-cab"><b>⚠ ' + (lista.length === 1 ? '1 check list não foi salvo' : lista.length + ' check lists não foram salvos') + '</b><span>A conexão caiu na hora de salvar. Os valores ficaram guardados neste aparelho — envie novamente.</span></div>' +
     lista.map(function(r) {
-      return '<div class="rasc-it" data-id="' + escHtml(r.id) + '"><div class="rasc-tx"><b>' + (r.processo === 'injecao' ? 'Injeção' : 'Sopro') + ' · ' + escHtml(r.maquina) + '</b><small>' + escHtml(r.data + ' ' + r.hora + ' · ' + (r.responsavel || '—') + ' · ' + r.n + ' parâmetros') + '</small></div>' +
+      return '<div class="rasc-it" data-id="' + escHtml(r.id) + '"><div class="rasc-tx"><b>' + (r.processo === 'injecao' ? 'Injeção' : 'Sopro') + ' · ' + escHtml(r.maquina) + '</b><small>' + escHtml(r.data + ' ' + r.hora + ' · ' + (r.responsavel || '—') + ' · ' + (r.linhas[0] && r.linhas[0][(r.processo === 'injecao' ? COLS_INJ : COLS_SOPRO).indexOf('parametro')] === 'Máquina parada' ? 'máquina parada' : r.n + ' parâmetros')) + '</small></div>' +
         '<div class="rasc-bts"><button type="button" class="rasc-env" data-env="' + escHtml(r.id) + '">Enviar agora</button><button type="button" class="rasc-des" data-des="' + escHtml(r.id) + '">Descartar</button></div></div>';
     }).join('');
   el.onclick = function(e) {
@@ -8860,6 +8930,443 @@ document.addEventListener('visibilitychange', function() { if (!document.hidden)
     if (app && !app.hidden && typeof itemId !== 'undefined' && itemId && typeof PAGINAS_IDS !== 'undefined' && PAGINAS_IDS[pg]) { clearInterval(t); mudarPagina(pg); }
   }, 1000);
 })();
+
+</script>
+<script>
+
+/* =============================================================================
+   RELATÓRIO DO TURNO + JUSTIFICATIVA POR PARÂMETRO (Cleber, 28/11/2026)
+   • Computador (Dashboard) e celular: escolher data + turno (Dia 07h–19h, Noite 19h–07h ou Dia
+     inteiro) e gerar o PDF — "todas as máquinas numa folha" (parâmetros nas linhas, horários em
+     colunas agrupadas por máquina) ou "uma folha por máquina" (o modelo de sempre, só com o turno).
+   • Check list (Injeção e Sopro): valor FORA abre uma caixa de justificativa logo abaixo do
+     parâmetro; ao salvar, as justificativas viram um texto só ("Parâmetro: texto;" por linha).
+   ============================================================================= */
+const REL_TURNOS = {
+  dia: { nome: 'Dia', iniH: 7, horas: [8, 11, 14, 17], dur: 12, faixa: '07h às 19h' },
+  noite: { nome: 'Noite', iniH: 19, horas: [20, 23, 2, 5], dur: 12, faixa: '19h às 07h' },
+  inteiro: { nome: 'Dia inteiro', iniH: 7, horas: [8, 11, 14, 17, 20, 23, 2, 5], dur: 24, faixa: '07h às 07h' }
+};
+function relIso(d) { return d.getFullYear() + '-' + pdP2(d.getMonth() + 1) + '-' + pdP2(d.getDate()); }
+function relPeriodo(iso, turno) {
+  const T = REL_TURNOS[turno] || REL_TURNOS.dia, m = String(iso).split('-').map(Number);
+  const ini = new Date(m[0], m[1] - 1, m[2], T.iniH, 0, 0, 0), fim = new Date(ini.getTime() + T.dur * 3600000);
+  return { iso: iso, turno: turno, nome: T.nome, faixa: T.faixa, horas: T.horas, ini: ini, fim: fim };
+}
+function relTurnoDe(t) {   // turno que contém o instante t (07–19 dia; 19–07 noite, que pertence à data em que começou)
+  const h = t.getHours();
+  if (h >= 7 && h < 19) return { iso: relIso(t), turno: 'dia' };
+  return { iso: relIso(h >= 19 ? t : new Date(t.getTime() - 86400000)), turno: 'noite' };
+}
+function relPeriodoTxt(P) {
+  if (P.turno === 'inteiro') return 'Dia ' + pdData(P.ini) + ' · das 07:00 de ' + pdData(P.ini) + ' às 07:00 de ' + pdData(P.fim);
+  return 'Turno ' + P.nome + ' · ' + pdData(P.ini) + ' · das ' + pdHM(P.ini) + ' às ' + pdHM(P.fim) + (P.turno === 'noite' ? ' de ' + pdData(P.fim) : '');
+}
+function relCurto(P) { return (P.turno === 'inteiro' ? 'dia ' : 'turno ' + P.nome.toLowerCase() + ' ') + pdData(P.ini) + ' (' + P.faixa + ')'; }
+// Colunas (horários) de um período. Cada horário do check list vale um bloco de 3 h a partir do início
+// do turno (07–10 = 08h, 10–13 = 11h…; noite 19–22 = 20h…) — o mesmo critério das bolinhas do celular.
+// No bloco fica o último registro; registros a mais no mesmo bloco viram uma coluna "registro extra".
+function montarColunasPeriodo(ini, fim, horas, agora, sessoes) {
+  const doP = sessoes.filter(function(s) { return s.t >= ini && s.t < fim; }).sort(function(a, b) { return a.t - b.t; });
+  const slots = horas.map(function(h, k) { let t = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate(), h, 0, 0, 0); if (t < ini) t = new Date(t.getTime() + 86400000);
+    const bi = new Date(ini.getTime() + k * 3 * 3600000); return { t: t, bIni: bi, bFim: new Date(bi.getTime() + 3 * 3600000), sessao: null }; });
+  const extras = [];
+  slots.forEach(function(sl) {
+    const noBloco = doP.filter(function(s) { return s.t >= sl.bIni && s.t < sl.bFim; });
+    if (noBloco.length) sl.sessao = noBloco[noBloco.length - 1];
+    noBloco.slice(0, -1).forEach(function(s) { extras.push({ t: s.t, sessao: s, extra: true }); });
+  });
+  const qd = function(c) { return c.sessao ? c.sessao.t : c.t; };   // ordem real dos registros
+  const cols = slots.concat(extras).sort(function(a, b) { return qd(a) - qd(b); });
+  cols.forEach(function(c) {
+    if (c.sessao && c.sessao.parada) { c.status = 'parada'; c.rotulo = c.extra ? pdHM(c.sessao.t) : pdP2(c.t.getHours()) + 'h'; c.sub = 'parada ' + pdHM(c.sessao.t); }
+    else if (c.sessao) { c.status = 'feito'; c.rotulo = c.extra ? pdHM(c.sessao.t) : pdP2(c.t.getHours()) + 'h'; c.sub = c.extra ? 'registro extra' : 'feito ' + pdHM(c.sessao.t); }
+    else if (c.bIni <= agora) { c.status = 'naofeito'; c.rotulo = pdP2(c.t.getHours()) + 'h'; c.sub = 'não feito'; }
+    else { c.status = 'aguardando'; c.rotulo = pdP2(c.t.getHours()) + 'h'; c.sub = 'aguardando'; }
+  });
+  return { ini: ini, fim: fim, cols: cols, registros: doP };
+}
+function relJustLinhas(s) {   // texto da justificativa do registro (formato novo já traz "Parâmetro: …;")
+  if (s.parada) return 'Máquina parada' + (s.justificativa ? ': ' + s.justificativa : '');
+  const foras = Object.keys(s.valores).filter(function(p) { return s.valores[p].dentro === 'NÃO'; });
+  const novo = foras.length && foras.every(function(p) { return s.justificativa.indexOf(p) > -1; });
+  return novo ? s.justificativa : (foras.length ? foras.join(', ') + ' — ' : '') + s.justificativa;
+}
+
+/* ---- dados: registros do período, direto do Lists ---- */
+async function relSessoes(processo, P) {
+  const tabela = processo === 'injecao' ? 'TabelaRegistrosInjecao' : 'TabelaRegistrosSopro', cols = processo === 'injecao' ? COLS_INJ : COLS_SOPRO;
+  await lstIniciar();
+  if (!LST.listas[tabela]) throw new Error('a lista de registros ainda não existe');
+  const linhas = await lstLinhas(tabela, relIso(new Date(P.ini.getTime() - 86400000)));
+  const regs = linhas.map(function(v) { const o = {}; cols.forEach(function(c, i) { o[c] = normalizarValorDataHora(c, v[i]); }); return o; });
+  return opSessoesPorMaquina(regs);
+}
+function relMaquinas(processo, porMaq, P, agora) {
+  const out = {}, add = function(nome) { const k = normMaquina(nome); if (k && !out[k]) out[k] = { k: k, nome: nome, sessoes: [] }; };
+  if (processo === 'injecao') (listas.maquinas || []).forEach(function(i) { add(i.valor); });
+  else Object.keys(PARAMETROS_SOPRO).forEach(add);
+  Object.keys(porMaq).forEach(function(k) {
+    const m = porMaq[k], r = Object.keys(m.rotulos).sort(function(a, b) { return m.rotulos[b] - m.rotulos[a]; })[0];
+    if (!out[k]) out[k] = { k: k, nome: r, sessoes: [] };
+    out[k].sessoes = m.sessoes;
+  });
+  return Object.keys(out).map(function(k) {
+    const m = out[k], D = montarColunasPeriodo(P.ini, P.fim, P.horas, agora, m.sessoes);
+    m.feitos = D.cols.filter(function(c) { return c.status === 'feito'; }).length; m.total = D.cols.length;
+    m.paradas = D.cols.filter(function(c) { return c.status === 'parada'; }).length;
+    m.fora = 0; D.registros.forEach(function(s) { m.fora += s.nFora || 0; });
+    return m;
+  }).sort(function(a, b) { return String(a.nome).localeCompare(String(b.nome), 'pt-BR', { numeric: true }); });
+}
+
+/* ---- PDF: uma folha por máquina (modelo de sempre, com o turno) ---- */
+function relGruposMaq(processo, maquina, sessoes) {
+  let grupos = pdGrupos(processo, maquina);
+  if (processo !== 'injecao') {
+    const conhecidos = {}; grupos.forEach(function(g) { g[1].forEach(function(p) { conhecidos[p] = true; }); });
+    const outros = {}; sessoes.forEach(function(s) { Object.keys(s.valores).forEach(function(p) { if (!conhecidos[p]) outros[p] = true; }); });
+    if (Object.keys(outros).length) grupos = grupos.concat([['Outros', Object.keys(outros)]]);
+  }
+  return grupos;
+}
+function relRotuloProduto(processo) { return function(s) { if (s.parada) return 'PARADA'; return processo === 'injecao' ? (s.gramatura || '-') + ' · ' + (s.resina || '-') : (s.frasco || '-') + ' · ' + (s.gramatura || '-'); }; }
+async function relPdfPorMaquina(processo, P, maqs, destaque, agora) {
+  const JsPDF = await carregarJsPDF(), ehInj = processo === 'injecao';
+  agora = agora || new Date();
+  const doc = new JsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+  let nFora = 0, nNao = 0;
+  maqs.forEach(function(m, i) {
+    const r = gerarPdfDia({ JsPDF: JsPDF, doc: doc, novaPagina: i > 0, semPaginas: true, turno: P, processo: ehInj ? 'Injeção' : 'Sopro', maquina: m.nome, agora: agora, ini: P.ini,
+      sessoes: m.sessoes, grupos: relGruposMaq(processo, m.nome, m.sessoes), destaque: destaque || null, rotuloProduto: relRotuloProduto(processo) });
+    nFora += r.nFora; nNao += r.nNao;
+  });
+  relNumerar(doc);
+  const um = maqs.length === 1;
+  const nome = 'Checklist_' + (ehInj ? 'Injecao' : 'Sopro') + '_' + (P.turno === 'inteiro' ? 'Dia' : 'Turno' + P.nome) + '_' + pdP2(P.ini.getDate()) + '-' + pdP2(P.ini.getMonth() + 1) + '-' + P.ini.getFullYear() +
+    '_' + (um ? String(maqs[0].nome).replace(/[^A-Za-z0-9]+/g, '') : maqs.length + 'maquinas') + '.pdf';
+  return relInfo(doc, nome, P, 'Check List ' + (ehInj ? 'Injeção' : 'Sopro') + ' · ' + (um ? maqs[0].nome : maqs.length + ' máquinas') + ' · ' + relCurto(P) + (nFora ? ' · ' + nFora + ' valor(es) fora do critério' : '') + (nNao ? ' · ' + nNao + ' horário(s) não feito(s)' : ''));
+}
+function relNumerar(doc) {
+  const tot = doc.internal.getNumberOfPages();
+  for (let pg = 1; pg <= tot; pg++) { doc.setPage(pg); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(120, 128, 138); doc.text('Página ' + pg + ' de ' + tot, 287, 206, { align: 'right' }); }
+}
+function relInfo(doc, nome, P, texto) {
+  const blob = doc.output('blob');
+  return { blob: blob, nome: nome, paginas: doc.internal.getNumberOfPages(), kb: Math.max(1, Math.round(blob.size / 1024)), ini: P.ini, periodoTxt: relCurto(P), texto: texto, doc: doc };
+}
+
+/* ---- PDF: todas as máquinas numa folha (parâmetros nas linhas, horários agrupados por máquina) ---- */
+async function relPdfGeral(processo, P, maqs, agora) {
+  const JsPDF = await carregarJsPDF(), ehInj = processo === 'injecao', M = 10, W = 277;
+  agora = agora || new Date();
+  const doc = new JsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+  const blocos = maqs.map(function(m) { return { m: m, D: montarColunasPeriodo(P.ini, P.fim, P.horas, agora, m.sessoes), grupos: relGruposMaq(processo, m.nome, m.sessoes) }; });
+  const gruposU = [], ig = {};
+  blocos.forEach(function(b) { b.tem = {}; b.grupos.forEach(function(g) {
+    if (!(g[0] in ig)) { ig[g[0]] = gruposU.length; gruposU.push([g[0], []]); }
+    const l = gruposU[ig[g[0]]][1]; g[1].forEach(function(p) { b.tem[p] = 1; if (l.indexOf(p) < 0) l.push(p); });
+  }); });
+  let feitos = 0, nao = 0, fora = 0;
+  blocos.forEach(function(b) { b.D.cols.forEach(function(c) { if (c.status === 'feito') feitos++; else if (c.status === 'naofeito') nao++; }); b.D.registros.forEach(function(s) { fora += s.nFora || 0; }); });
+  const encerrado = P.fim.getTime() <= agora.getTime();
+  const paginas = []; let cur = [], nc = 0;   // até 4 máquinas (≈18 colunas) por folha
+  blocos.forEach(function(b) { const n = b.D.cols.length; if (cur.length && (cur.length >= 4 || nc + n > 18)) { paginas.push(cur); cur = []; nc = 0; } cur.push(b); nc += n; });
+  if (cur.length) paginas.push(cur);
+  const titulo = 'Relatório do Turno — Check List ' + (ehInj ? 'Injeção' : 'Sopro');
+  const cab = function() {
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(120, 128, 138); doc.text('BLOWPET · CONTROLE DE PROCESSO', M, 11);
+    doc.setFontSize(15); doc.setTextColor(31, 45, 61); doc.text(pdTxt(titulo), M, 18);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(91, 102, 114);
+    doc.text(pdTxt(relPeriodoTxt(P) + (encerrado ? ' · turno encerrado' : ' · parcial até ' + pdHM(agora))), M, 23.5);
+    const kpis = [['Máquinas', String(blocos.length), [31, 45, 61]], ['Registros feitos', String(feitos), [31, 122, 61]], ['Horários não feitos', String(nao), nao ? [179, 38, 30] : [31, 45, 61]], ['Valores fora', String(fora), fora ? [179, 38, 30] : [31, 45, 61]]];
+    const kw = 30, kx = M + W - kpis.length * kw;
+    kpis.forEach(function(k, i) { const x = kx + i * kw;
+      doc.setDrawColor(215, 220, 225); doc.setFillColor(247, 248, 250); doc.roundedRect(x + 1, 8, kw - 2, 15, 1.5, 1.5, 'FD');
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(91, 102, 114); doc.text(pdTxt(k[0]), x + 3, 12);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(k[2][0], k[2][1], k[2][2]); doc.text(k[1], x + 3, 20); });
+  };
+  paginas.forEach(function(pg, pi) {
+    if (pi) doc.addPage();
+    cab();
+    const todas = []; pg.forEach(function(b) { b.D.cols.forEach(function(c, j) { todas.push({ b: b, c: c, ini: j === 0 }); }); });
+    const head = [
+      [{ content: 'Parâmetro', rowSpan: 2, styles: { halign: 'left', valign: 'middle' } }].concat(pg.map(function(b) { return { content: pdTxt(b.m.nome), colSpan: b.D.cols.length, _maq: true }; })),
+      todas.map(function(x) { return { content: x.c.rotulo + '\n' + x.c.sub, _col: x.c, _ini: x.ini }; })
+    ];
+    const body = [];
+    const info = function(rot, fn) { body.push([{ content: rot, styles: { fontStyle: 'bold', textColor: [91, 102, 114] } }].concat(todas.map(function(x) { return { content: x.c.sessao ? pdTxt(fn(x.c.sessao)) : '', _col: x.c, _info: true, _ini: x.ini }; }))); };
+    info('Responsável', function(s) { return s.responsavel || '-'; });
+    info('Produto', relRotuloProduto(processo));
+    info('Cor', function(s) { return s.cor || '-'; });
+    gruposU.forEach(function(g) {
+      body.push([{ content: pdTxt(g[0]).toUpperCase(), colSpan: 1 + todas.length, styles: { fontStyle: 'bold', fillColor: [233, 236, 240], textColor: [31, 45, 61], fontSize: 6.2, cellPadding: { top: 0.4, bottom: 0.4, left: 1.2, right: 1.2 } } }]);
+      g[1].forEach(function(p) {
+        body.push([pdTxt(p)].concat(todas.map(function(x) {
+          if (!x.b.tem[p]) return { content: '', _na: true, _ini: x.ini };
+          const v = x.c.sessao ? x.c.sessao.valores[p] : null;
+          return { content: v && v.valor !== undefined && v.valor !== '' ? pdTxt(v.valor) : (x.c.sessao ? '-' : ''), _col: x.c, _fora: !!(v && v.dentro === 'NÃO'), _ini: x.ini };
+        })));
+      });
+    });
+    const larg = (W - 50) / Math.max(1, todas.length), cs = { 0: { cellWidth: 50 } };
+    for (let i = 0; i < todas.length; i++) cs[i + 1] = { cellWidth: larg, halign: 'center' };
+    doc.autoTable({
+      head: head, body: body, startY: 27, margin: { left: M, right: M, top: 14, bottom: 9 }, theme: 'grid', columnStyles: cs,
+      styles: { font: 'helvetica', fontSize: 6.1, cellPadding: { top: 0.22, bottom: 0.22, left: 1, right: 1 }, lineColor: [215, 220, 225], lineWidth: 0.15, textColor: [31, 45, 61], valign: 'middle', overflow: 'ellipsize' },
+      headStyles: { fillColor: [31, 45, 61], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 6.4, halign: 'center', valign: 'middle', cellPadding: 0.8 },
+      didParseCell: function(data) {
+        const raw = data.cell.raw; if (!raw || typeof raw !== 'object') return;
+        if (raw._maq) { data.cell.styles.fillColor = [31, 45, 61]; data.cell.styles.fontSize = 7.6; return; }
+        if (raw._na) { data.cell.styles.fillColor = [236, 238, 241]; return; }
+        const c = raw._col; if (!c) return;
+        if (data.section === 'head') {
+          if (c.status === 'naofeito') data.cell.styles.fillColor = [179, 38, 30];
+          else if (c.status === 'parada') data.cell.styles.fillColor = [84, 110, 138];
+          else if (c.status === 'aguardando') { data.cell.styles.fillColor = [200, 205, 211]; data.cell.styles.textColor = [60, 68, 78]; }
+          else if (c.extra) data.cell.styles.fillColor = [138, 97, 0];
+          else data.cell.styles.fillColor = [31, 122, 61];
+          data.cell.styles.fontSize = 5.6; return;
+        }
+        if (c.status === 'parada') data.cell.styles.fillColor = [232, 237, 243];
+        if (c.status === 'naofeito') data.cell.styles.fillColor = [251, 236, 235];
+        else if (c.status === 'aguardando') data.cell.styles.fillColor = [244, 245, 247];
+        if (raw._fora) { data.cell.styles.textColor = [179, 38, 30]; data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = [251, 228, 226]; }
+        if (raw._info) { data.cell.styles.fontSize = 5.4; data.cell.styles.textColor = [60, 68, 78]; data.cell.styles.overflow = 'linebreak'; }
+      },
+      didDrawCell: function(data) {   // linha grossa separando as máquinas
+        const raw = data.cell.raw;
+        if (raw && typeof raw === 'object' && (raw._ini || raw._maq) && data.column.index > 0) { doc.setDrawColor(31, 45, 61); doc.setLineWidth(0.5); doc.line(data.cell.x, data.cell.y, data.cell.x, data.cell.y + data.cell.height); doc.setLineWidth(0.15); }
+      },
+      didDrawPage: function() { doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(120, 128, 138); doc.text(pdTxt('Relatório do turno · ' + (ehInj ? 'Injeção' : 'Sopro') + ' · ' + relCurto(P) + ' · gerado em ' + pdData(agora) + ' ' + pdHM(agora)), M, 206); }
+    });
+  });
+  // valores fora + justificativas
+  const itens = [];
+  blocos.forEach(function(b) { b.D.cols.forEach(function(c) {
+    const s = c.sessao; if (!s) return;
+    const foras = Object.keys(s.valores).filter(function(p) { return s.valores[p].dentro === 'NÃO'; });
+    if (!foras.length && !s.justificativa && !s.parada) return;
+    itens.push({ cab: b.m.nome + ' · ' + c.rotulo + ' (' + pdHM(s.t) + ') · ' + (s.responsavel || '-') + (s.parada ? ' — MÁQUINA PARADA' : '') + (foras.length ? ' — ' + foras.map(function(p) { const v = s.valores[p]; return p + ' = ' + v.valor + (v.min || v.max ? ' (' + pdLimite(v.min, v.max) + ')' : ''); }).join('; ') : ''),
+      just: s.parada ? '' : s.justificativa ? relJustLinhas(s) : 'Sem justificativa registrada.' });
+  }); });
+  let y = doc.lastAutoTable.finalY + 4;
+  doc.setFontSize(7.2);
+  const blocosTxt = itens.map(function(it) { return { a: doc.splitTextToSize(pdTxt(it.cab), W), b: it.just ? doc.splitTextToSize(pdTxt(it.just), W - 4) : [] }; });
+  if (itens.length) {
+    if (y + 8 + (blocosTxt[0].a.length + blocosTxt[0].b.length) * 3.1 > 203) { doc.addPage(); y = 16; }   // título não fica sozinho no fim da folha
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(179, 38, 30); doc.text(pdTxt('Valores fora do critério, justificativas e máquinas paradas'), M, y); y += 4;
+    blocosTxt.forEach(function(t) {
+      const h = (t.a.length + t.b.length) * 3.1 + 1.2;
+      if (y + h > 203) { doc.addPage(); y = 16; }
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.2); doc.setTextColor(31, 45, 61); doc.text(t.a, M, y); y += t.a.length * 3.1;
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 68, 78); doc.text(t.b, M + 4, y); y += t.b.length * 3.1 + 1.2;
+    });
+  }
+  y += 2.5; if (y > 203) { doc.addPage(); y = 16; }
+  const leg = [[[31, 122, 61], 'Feito no horário'], [[138, 97, 0], 'Registro extra no mesmo horário'], [[179, 38, 30], 'Horário já passou sem registro'], [[84, 110, 138], 'Máquina parada'], [[200, 205, 211], 'Horário ainda não chegou'], [[236, 238, 241], 'Parâmetro que a máquina não tem']];
+  let lx = M; doc.setFontSize(6.8); doc.setFont('helvetica', 'normal');
+  leg.forEach(function(l) { doc.setFillColor(l[0][0], l[0][1], l[0][2]); doc.rect(lx, y - 2.4, 3, 3, 'F'); doc.setTextColor(91, 102, 114); doc.text(pdTxt(l[1]), lx + 4.2, y); lx += doc.getTextWidth(pdTxt(l[1])) + 9; });
+  doc.setTextColor(179, 38, 30); doc.setFont('helvetica', 'bold'); doc.text('123', lx, y); doc.setFont('helvetica', 'normal'); doc.setTextColor(91, 102, 114); doc.text(pdTxt('= valor fora do critério'), lx + 5.5, y);
+  relNumerar(doc);
+  const nome = 'Relatorio_Turno_' + (ehInj ? 'Injecao' : 'Sopro') + '_' + (P.turno === 'inteiro' ? 'Dia' : P.nome) + '_' + pdP2(P.ini.getDate()) + '-' + pdP2(P.ini.getMonth() + 1) + '-' + P.ini.getFullYear() + '.pdf';
+  return relInfo(doc, nome, P, 'Relatório do turno · ' + (ehInj ? 'Injeção' : 'Sopro') + ' · ' + relCurto(P) + ' · ' + feitos + ' registro(s)' + (nao ? ' · ' + nao + ' horário(s) não feito(s)' : '') + (fora ? ' · ' + fora + ' valor(es) fora' : ''));
+}
+
+/* ---- janela "Relatório do turno" (computador e celular) ---- */
+// opts: { processo: 'injecao'|'sopro', maquina: nome (pré-seleciona só ela), formato: 'geral'|'maquina' }
+function relAbrir(opts) {
+  opts = opts || {};
+  const ag = relTurnoDe(new Date());
+  const R = { processo: opts.processo || 'injecao', iso: ag.iso, turno: ag.turno, formato: opts.formato || (opts.maquina ? 'maquina' : 'geral'), so: opts.maquina ? normMaquina(opts.maquina) : null, maqs: [], marc: {}, porMaq: null, chave: '' };
+  const radio = function(nome, val, txt, sub, on) { return '<label class="rel-op' + (on ? ' on' : '') + '"><input type="radio" name="' + nome + '" value="' + val + '"' + (on ? ' checked' : '') + '><span><b>' + txt + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></label>'; };
+  const f = mmModal('<h3>Relatório do turno</h3><p class="sub">Escolha a data e o turno. O PDF mostra cada horário do check list como feito, não feito ou aguardando, com os valores fora do critério e as justificativas.</p>' +
+    '<div class="rel-grid"><div class="mm-fld"><label>Processo</label><div class="rel-seg">' + radio('relProc', 'injecao', 'Injeção', '', R.processo === 'injecao') + radio('relProc', 'sopro', 'Sopro', '', R.processo === 'sopro') + '</div></div>' +
+    '<div class="mm-fld"><label for="relData">Data</label><input type="date" id="relData" value="' + R.iso + '"></div></div>' +
+    '<div class="mm-fld"><label>Turno</label><div class="rel-seg rel-seg3">' + radio('relTurno', 'dia', 'Dia', '07h → 19h', R.turno === 'dia') + radio('relTurno', 'noite', 'Noite', '19h → 07h do dia seguinte', R.turno === 'noite') + radio('relTurno', 'inteiro', 'Dia inteiro', '07h → 07h', R.turno === 'inteiro') + '</div></div>' +
+    '<div class="mm-fld"><label>Formato</label><div class="rel-seg">' + radio('relFmt', 'geral', 'Todas as máquinas numa folha', 'parâmetros nas linhas, horários agrupados por máquina', R.formato === 'geral') + radio('relFmt', 'maquina', 'Uma folha por máquina', 'o modelo de sempre, com os critérios de cada parâmetro', R.formato === 'maquina') + '</div></div>' +
+    '<div class="mm-fld"><label>Máquinas</label><div id="relMaqs" class="rel-maqs"></div></div>' +
+    '<div id="relRes"></div><div class="mm-erro" id="mmFErro" hidden></div>' +
+    '<div class="mm-rodape"><button type="button" class="btn" data-fechar>Fechar</button><button type="submit" class="btn btn-accent" id="mmFSalvar">Gerar PDF</button></div>', true);
+  f.classList.add('rel-modal');
+  const lerForm = function() {
+    R.processo = f.querySelector('input[name=relProc]:checked').value; R.turno = f.querySelector('input[name=relTurno]:checked').value;
+    R.formato = f.querySelector('input[name=relFmt]:checked').value; R.iso = mmEl('relData').value || R.iso;
+    f.querySelectorAll('.rel-op').forEach(function(l) { l.classList.toggle('on', l.querySelector('input').checked); });
+  };
+  const listar = async function() {
+    lerForm(); mmEl('relRes').innerHTML = '';
+    const P = relPeriodo(R.iso, R.turno), chave = R.processo + '|' + R.iso, el = mmEl('relMaqs');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(R.iso)) { el.innerHTML = '<p class="note" style="margin:0">Escolha a data.</p>'; return; }
+    if (R.chave !== chave || !R.porMaq) {
+      el.innerHTML = '<div class="mm-load" style="padding:6px 0"><div class="spinner"></div> Lendo os registros…</div>';
+      try { R.porMaq = await relSessoes(R.processo, P); R.chave = chave; } catch (e) { el.innerHTML = '<p class="mm-erro" style="margin:0">Não foi possível ler os registros: ' + escHtml(e.message || e) + '</p>'; return; }
+    }
+    R.maqs = relMaquinas(R.processo, R.porMaq, P, new Date());
+    if (R.so) { R.marc = {}; R.marc[R.so] = 1; R.so = null; }
+    else if (!Object.keys(R.marc).length || R.marcChave !== chave + R.turno) { R.marc = {}; R.maqs.forEach(function(m) { if (m.feitos || m.paradas) R.marc[m.k] = 1; }); }
+    R.marcChave = chave + R.turno;
+    el.innerHTML = R.maqs.length ? R.maqs.map(function(m) {
+      return '<label class="rel-maq' + (m.feitos || m.paradas ? '' : ' vazia') + '"><input type="checkbox" data-k="' + escHtml(m.k) + '"' + (R.marc[m.k] ? ' checked' : '') + '><span><b>' + escHtml(m.nome) + '</b><small>' +
+        (m.feitos || m.paradas ? m.feitos + ' de ' + m.total + ' horário' + (m.total > 1 ? 's' : '') + ' feito' + (m.feitos > 1 ? 's' : '') + (m.paradas ? ' · <span style="color:var(--parada)">' + m.paradas + ' parada' + (m.paradas > 1 ? 's' : '') + '</span>' : '') + (m.fora ? ' · <span style="color:var(--danger)">' + m.fora + ' fora</span>' : '') : 'sem registro neste turno') + '</small></span></label>';
+    }).join('') + '<div class="rel-maqac"><button type="button" class="reg-tudo" data-todas>marcar todas</button> · <button type="button" class="reg-tudo" data-nenhuma>desmarcar todas</button></div>' : '<p class="note" style="margin:0">Nenhuma máquina encontrada.</p>';
+  };
+  f.addEventListener('change', function(e) {
+    if (e.target.matches('input[data-k]')) { if (e.target.checked) R.marc[e.target.getAttribute('data-k')] = 1; else delete R.marc[e.target.getAttribute('data-k')]; mmEl('relRes').innerHTML = ''; return; }
+    if (e.target.matches('input[name=relFmt]')) { lerForm(); mmEl('relRes').innerHTML = ''; return; }
+    listar();
+  });
+  f.addEventListener('click', function(e) {
+    const t = e.target.closest('[data-todas],[data-nenhuma]'); if (!t) return;
+    R.marc = {}; if (t.hasAttribute('data-todas')) R.maqs.forEach(function(m) { R.marc[m.k] = 1; });
+    f.querySelectorAll('input[data-k]').forEach(function(c) { c.checked = !!R.marc[c.getAttribute('data-k')]; });
+  });
+  f.onsubmit = function(ev) {
+    ev.preventDefault(); lerForm();
+    const sel = R.maqs.filter(function(m) { return R.marc[m.k]; });
+    if (!sel.length) { mmErroForm('Marque ao menos uma máquina.'); return; }
+    const P = relPeriodo(R.iso, R.turno);
+    mmSalvando(f, async function() {
+      const info = R.formato === 'geral' ? await relPdfGeral(R.processo, P, sel, new Date()) : await relPdfPorMaquina(R.processo, P, sel, null, new Date());
+      PDF_ATUAL = info;
+      mmEl('relRes').innerHTML = '<div class="rel-pronto"><b>PDF pronto</b>' + htmlCartaoPdf(info) + '</div>';
+      mmEl('relRes').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  };
+  listar();
+  return f;
+}
+// Celular: PDF depois de salvar um registro = turno daquele registro, só a máquina dele
+async function relPdfDoRegistro(processo, maquina, sessoes, destaque) {
+  const tt = relTurnoDe(destaque && destaque.t ? destaque.t : new Date()), P = relPeriodo(tt.iso, tt.turno);
+  return relPdfPorMaquina(processo, P, [{ nome: maquina, sessoes: sessoes }], destaque, new Date());
+}
+
+/* ---- justificativa por parâmetro no check list ---- */
+function justEstado(proc) { LM.just = LM.just || {}; return LM.just[proc] = LM.just[proc] || {}; }
+function justHtml(proc, p) {
+  return '<div class="lm-just" data-jp="' + escHtml(p) + '"><label>Justificativa — ' + escHtml(p) + '</label><textarea rows="2" placeholder="Por que este parâmetro está fora do critério?" oninput="justSet(\'' + proc + '\',this)">' + escHtml(justEstado(proc)[p] || '') + '</textarea></div>';
+}
+function justSet(proc, ta) { justEstado(proc)[ta.closest('[data-jp]').getAttribute('data-jp')] = ta.value; }
+function justSync(proc, row, p, status) {
+  const nx = row.nextElementSibling, tem = !!(nx && nx.classList.contains('lm-just'));
+  if (status === 'bad' && !tem) row.insertAdjacentHTML('afterend', justHtml(proc, p));
+  else if (status !== 'bad' && tem) nx.remove();
+}
+function justHtmlConferencia(c) {   // cada parâmetro fora aparece uma vez: valor, critério e a caixa da justificativa logo abaixo
+  const est = justEstado(c.processo);
+  return '<div class="lmc-justs"><span class="lmc-jdica">Justifique cada parâmetro fora (obrigatório)</span>' + c.foras.map(function(x) {
+    return '<div class="lmc-jit" data-jp="' + escHtml(x.parametro) + '"><div class="dm-frow"><span>' + escHtml(x.parametro) + '</span><span class="v">' + escHtml(x.valor) + '</span><span class="f">' + escHtml(x.tol ? textoLimite(x.tol.valor_min, x.tol.valor_max) : '') + '</span></div>' +
+      '<textarea rows="2" placeholder="Justificativa" aria-label="Justificativa de ' + escHtml(x.parametro) + '" oninput="justSet(\'' + c.processo + '\',this)">' + escHtml(est[x.parametro] || '') + '</textarea></div>';
+  }).join('') + '<p class="just-erro" id="lmcErro" hidden></p></div>';
+}
+// Registro já salvo: um bloco "Justificativas" só, uma linha por parâmetro com o nome em negrito
+function justHtmlSalva(s) {
+  const linhas = String(s.justificativa || '').split(/\n+/).map(function(l) { return l.trim(); }).filter(Boolean);
+  return '<div class="dm-just dm-justs"><b class="dm-just-tit">Justificativas</b>' + linhas.map(function(l) {
+    const m = l.match(/^([^:]{2,90}):\s*([\s\S]*)$/);
+    return '<div>' + (m && s.valores && s.valores[m[1].trim()] ? '<b>' + escHtml(m[1].trim()) + ':</b> ' + escHtml(m[2].replace(/;\s*$/, '')) : escHtml(l)) + '</div>';
+  }).join('') + '</div>';
+}
+function justFaltando(c) { const est = justEstado(c.processo); return c.foras.filter(function(x) { return !String(est[x.parametro] || '').trim(); }).map(function(x) { return x.parametro; }); }
+function justTexto(c) {
+  const est = justEstado(c.processo);
+  return c.foras.map(function(x) { return x.parametro + ': ' + String(est[x.parametro] || '').trim().replace(/[;.\s]+$/, '') + ';'; }).join('\n');
+}
+
+</script>
+<script>
+
+/* =============================================================================
+   MÁQUINA PARADA + CAMPOS SÓ COM NÚMEROS (Cleber, 28/11/2026)
+   • No Registro do Check List há só um "Máquina parada" para marcar (sem motivo): vale para aquele
+     horário. Grava um registro com 1 linha (parâmetro "Máquina parada" = "Parada") e aparece em cor
+     própria na linha do tempo, nas bolinhas do turno (celular) e nos PDFs.
+   • Os valores dos parâmetros aceitam só números (vírgula ou ponto e sinal de menos); letra ou
+     símbolo não entra e aparece o aviso da regra.
+   ============================================================================= */
+const PARADA_PARAM = 'Máquina parada';
+function paradaHtmlForm(proc) {
+  return '<label class="lm-parada"><input type="checkbox" id="lmParada_' + proc + '" onchange="paradaAlternar(\'' + proc + '\')"><b>Máquina parada</b></label>';
+}
+function paradaAtiva(proc) { const c = document.getElementById('lmParada_' + proc); return !!(c && c.checked); }
+function paradaAlternar(proc) {
+  const on = paradaAtiva(proc), form = document.getElementById(proc === 'injecao' ? 'lmFormInjecao' : 'lmFormSopro');
+  const card = form && form.querySelector('.card'); if (card) card.classList.toggle('lm-modo-parada', on);
+  const bt = document.getElementById(proc === 'injecao' ? 'lmBtnSalvarInjecao' : 'lmBtnSalvarSopro'); if (bt) bt.textContent = on ? 'Registrar máquina parada ✓' : 'Confirmar e salvar ✓';
+  const er = document.getElementById(proc === 'injecao' ? 'lmErroInjecao' : 'lmErroSopro'); if (er) er.style.display = 'none';
+}
+function paradaReset() {
+  ['injecao', 'sopro'].forEach(function(proc) { const c = document.getElementById('lmParada_' + proc); if (!c) return; c.checked = false; paradaAlternar(proc); });
+}
+function paradaValidar(proc) {
+  const ehInj = proc === 'injecao', f = [];
+  if (!document.getElementById(ehInj ? 'lmMaquinaI' : 'lmMaquinaS').value) f.push('a máquina');
+  if (!document.getElementById(ehInj ? 'lmResponsavelI' : 'lmResponsavelS').value.trim()) f.push('o responsável');
+  return f.length ? 'Informe ' + f.join(' e ') + '.' : '';
+}
+function paradaMontar(proc) {
+  const ehInj = proc === 'injecao';
+  const ident = { maquina: document.getElementById(ehInj ? 'lmMaquinaI' : 'lmMaquinaS').value, responsavel: document.getElementById(ehInj ? 'lmResponsavelI' : 'lmResponsavelS').value.trim(),
+    gramatura: '', cor: '', resina: '', frasco: '', produto: 'Máquina parada', quando: lmAgora() };
+  return { processo: proc, ident: ident, grupos: [], foras: [], preenchidos: 0, total: 0, temCriterio: false, exigeJustificativa: false, justificativa: '', parada: { motivo: 'Parada', obs: '' } };
+}
+function paradaRenderConf() {
+  const c = LMC, id = c.ident;
+  document.getElementById('lmConferencia').innerHTML = '<div class="card lmc">' +
+    '<div class="lmc-head"><h3>Conferir antes de salvar</h3></div>' +
+    '<div class="lm-parada-conf"><b>Máquina parada</b></div>' +
+    '<div class="lmc-id"><div><span>Máquina</span>' + escHtml(id.maquina) + '</div><div><span>Responsável</span>' + escHtml(id.responsavel) + '</div><div><span>Registrado em</span>' + escHtml(id.quando.exibicao) + '</div></div>' +
+    '<p class="note" id="lmcErroGravar" style="color:var(--danger)" hidden></p>' +
+    '<div class="actions"><button class="btn btn-outline" type="button" onclick="lmEditar()">✎ Editar</button><button class="btn btn-accent" type="button" id="lmcBtnConcluir" onclick="lmConcluir()">Concluir ✓</button></div></div>';
+}
+function paradaLinha(c, idSessao, agora) {
+  const id = c.ident, cols = c.processo === 'injecao' ? COLS_INJ : COLS_SOPRO;
+  const obj = { id_sessao: idSessao, data: agora.dataStr, hora: agora.horaStr, maquina: id.maquina, responsavel: id.responsavel, parametro: PARADA_PARAM, valor_medido: 'Parada',
+    tolerancia_min_aplicada: '', tolerancia_max_aplicada: '', dentro_criterio: '', criado_em: agora.isoStr, gramatura: '', cor: '', resina: '', frasco: '', justificativa: '' };
+  return cols.map(function(campo) { return obj[campo] !== undefined ? String(obj[campo]) : ''; });
+}
+function paradaBox(s) {
+  return '<div class="dm-paradabox"><h4>Máquina parada</h4><div>Check list não realizado neste horário' + (s.responsavel ? ' · ' + escHtml(s.responsavel) : '') + '</div></div>';
+}
+function paradaSvg(cx, cy, r) {
+  return '<g pointer-events="none" fill="#fff"><rect x="' + (cx - 3.3 * r) + '" y="' + (cy - 3.6 * r) + '" width="' + (2.3 * r) + '" height="' + (7.2 * r) + '" rx="0.6"/><rect x="' + (cx + 1 * r) + '" y="' + (cy - 3.6 * r) + '" width="' + (2.3 * r) + '" height="' + (7.2 * r) + '" rx="0.6"/></g>';
+}
+
+/* ---- só números nos parâmetros ---- */
+function numFiltrar(el) {
+  const v = el.value;
+  let s = v.replace(/[^0-9,.\-]/g, '');
+  const neg = s.charAt(0) === '-'; s = s.replace(/-/g, ''); if (neg) s = '-' + s;
+  let visto = false; s = s.replace(/[.,]/g, function(ch) { if (visto) return ''; visto = true; return ch; });
+  if (s === v) return;
+  const pos = Math.max(0, (el.selectionStart || s.length) - (v.length - s.length));
+  el.value = s; try { el.setSelectionRange(pos, pos); } catch (e) {}
+  if (/[^0-9,.\-]/.test(v)) numAviso(el);   // aviso só para letra/símbolo; menos ou vírgula repetidos só são corrigidos
+}
+function numAviso(el) {
+  const row = el.closest('.prow'); if (!row) return;
+  let av = row.querySelector('.num-aviso');
+  if (!av) { av = document.createElement('div'); av.className = 'num-aviso'; av.setAttribute('role', 'alert'); av.textContent = 'Letras e símbolos não são aceitos'; row.appendChild(av); }
+  el.classList.add('num-erro');
+  clearTimeout(av._t); av._t = setTimeout(function() { av.remove(); el.classList.remove('num-erro'); }, 3500);
+}
+
+/* ---- colunas novas nas listas de registros: criadas já na abertura (quem tiver permissão) ----
+   "Máquina parada" (Injeção e Sopro) e "justificativa" (Sopro). Assim a 1ª parada ou a 1ª justificativa
+   do Sopro não depende de quem salvar ter permissão de criar coluna. Sem permissão: segue (cria ao salvar). */
+async function regGarantirColunasNovas() {
+  try {
+    await lstIniciar();
+    const pedidos = [['TabelaRegistrosInjecao', [PARADA_PARAM]], ['TabelaRegistrosSopro', [PARADA_PARAM, 'justificativa']]];
+    for (const p of pedidos) {
+      if (!LST.listas[p[0]]) continue;
+      const c = await lstColunas(p[0]);
+      for (const n of p[1]) if (!c.interno[n]) await lstAdicionarColuna(p[0], n);
+    }
+  } catch (e) { console.warn('[colunas novas] ' + ((e && e.message) || e)); }
+}
+(function() { let n = 0; const t = setInterval(function() { if ((typeof itemId !== 'undefined' && itemId) || ++n > 120) { clearInterval(t); if (itemId) regGarantirColunasNovas(); } }, 1500); })();
 
 </script>
 </body>
