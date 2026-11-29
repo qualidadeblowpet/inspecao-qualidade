@@ -1148,7 +1148,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 29/11/2026 14:06</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 29/11/2026 14:43</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1206,7 +1206,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>29/11/2026 14:06</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>29/11/2026 14:43</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -5451,21 +5451,9 @@ function gerarPdfDia(opts){
     }
   });
 
-  var justs = D.registros.filter(function(s){ return s.justificativa || s.parada; });
-  var y = doc.lastAutoTable.finalY + 4;
-  doc.setFontSize(7.4);
-  var blocos = justs.map(function(s){
-    var foras = Object.keys(s.valores).filter(function(p){ return s.valores[p].dentro === 'NÃO'; });
-    return doc.splitTextToSize(pdTxt(pdHM(s.t) + ' · ' + (s.responsavel || '') + ' — ' + relJustLinhas(s)), W);
-  });
-  var precisa = (justs.length ? 4 + blocos.reduce(function(t, l){ return t + l.length * 3.2 + 0.8; }, 0) : 0) + 5;
-  if (y + precisa > 203){ doc.addPage(); y = 16; }
-  if (justs.length){
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(179, 38, 30);
-    doc.text(pdTxt('Justificativas e máquina parada'), M, y); y += 3.8;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.4); doc.setTextColor(31, 45, 61);
-    blocos.forEach(function(l){ if (y + l.length * 3.2 > 203){ doc.addPage(); y = 16; } doc.text(l, M, y); y += l.length * 3.2 + 0.8; });
-  }
+  var y = relDesenharForas(doc, D.cols.filter(function(c){ return c.sessao; }).map(function(c){ return { rot: c.rotulo, s: c.sessao }; }),
+    { M: M, W: W, y: doc.lastAutoTable.finalY + 4, comMaquina: false, titulo: 'Valores fora do critério e justificativas',
+      rodape: 'Check List · ' + opts.processo + ' · ' + opts.maquina + ' · ' + (opts.turno ? relCurto(opts.turno) : 'dia ' + pdData(D.ini)) + ' · gerado em ' + pdData(opts.agora) + ' ' + pdHM(opts.agora) });
   y += 2.5;
   var leg = [[[31, 122, 61], 'Feito no horário'], [[138, 97, 0], 'Registro extra no mesmo horário'], [[179, 38, 30], 'Horário já passou sem registro'], [[84, 110, 138], 'Máquina parada'], [[200, 205, 211], 'Horário ainda não chegou']];
   if (opts.destaque) leg.push([[255, 236, 200], 'Registro que acabou de ser salvo']);
@@ -8993,6 +8981,53 @@ function relJustLinhas(s) {   // texto da justificativa do registro (formato nov
   return novo ? s.justificativa : (foras.length ? foras.join(', ') + ' — ' : '') + s.justificativa;
 }
 
+/* ---- tabela "valores fora + justificativas" dos PDFs: um bloco por horário ----
+   Colunas: horário (e máquina) · parâmetro fora · valor · critério · justificativa.
+   Justificativa no formato novo ("Parâmetro: texto;") vai na linha de cada parâmetro; texto antigo (um só)
+   ocupa a coluna inteira do bloco. Máquina parada vira uma linha própria. */
+function relDesenharForas(doc, regs, o) {
+  const M = o.M; let y = o.y, grupo = 0;
+  const body = [];
+  regs.forEach(function(r) {
+    const s = r.s, foras = Object.keys(s.valores).filter(function(p) { return s.valores[p].dentro === 'NÃO'; });
+    if (!s.parada && !foras.length && !s.justificativa) return;
+    const fill = (grupo++ % 2) ? [246, 247, 249] : [255, 255, 255];
+    const cab = pdTxt((o.comMaquina ? r.maq + '\n' : '') + r.rot + ' · ' + pdHM(s.t) + '\n' + (s.responsavel || '-'));
+    if (s.parada) {
+      body.push([{ content: cab, styles: { fillColor: fill, fontStyle: 'bold' } }, { content: pdTxt('Máquina parada — check list não realizado neste horário'), colSpan: 4, styles: { fillColor: [232, 237, 243], textColor: [84, 110, 138], fontStyle: 'bold' } }]);
+      return;
+    }
+    const mapa = {};
+    String(s.justificativa || '').split(/\n+/).forEach(function(l) { const m = l.match(/^([^:]{2,90}):\s*([\s\S]*)$/); if (m && s.valores[m[1].trim()]) mapa[m[1].trim()] = m[2].replace(/;\s*$/, '').trim(); });
+    const porParam = foras.length > 0 && foras.every(function(p) { return mapa[p] !== undefined; });
+    const linhas = foras.length ? foras : ['-'];
+    linhas.forEach(function(p, k) {
+      const v = s.valores[p] || {}, row = [];
+      if (k === 0) row.push({ content: cab, rowSpan: linhas.length, styles: { fillColor: fill, fontStyle: 'bold', valign: 'top' } });
+      row.push({ content: pdTxt(p), styles: { fillColor: fill } },
+        { content: pdTxt(v.valor || ''), styles: { fillColor: fill, textColor: [179, 38, 30], fontStyle: 'bold', halign: 'center' } },
+        { content: pdTxt(v.min || v.max ? pdLimite(v.min, v.max) : '-'), styles: { fillColor: fill, halign: 'center', textColor: [91, 102, 114] } });
+      if (porParam) row.push({ content: pdTxt(mapa[p] || '-'), styles: { fillColor: fill } });
+      else if (k === 0) row.push({ content: pdTxt(s.justificativa || 'Sem justificativa registrada.'), rowSpan: linhas.length, styles: { fillColor: fill, valign: 'top', fontStyle: s.justificativa ? 'normal' : 'italic', textColor: s.justificativa ? [31, 45, 61] : [120, 128, 138] } });
+      body.push(row);
+    });
+  });
+  if (!body.length) return y;
+  if (y + 16 > 203) { doc.addPage(); y = 16; }
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(179, 38, 30); doc.text(pdTxt(o.titulo || 'Valores fora do critério e justificativas'), M, y); y += 1.8;
+  doc.autoTable({
+    head: [[o.comMaquina ? 'Máquina · horário' : 'Horário', 'Parâmetro fora', 'Valor', 'Critério', 'Justificativa']], body: body, startY: y,
+    margin: { left: M, right: M, top: 14, bottom: 10 }, theme: 'grid', rowPageBreak: 'avoid',
+    columnStyles: { 0: { cellWidth: o.comMaquina ? 30 : 24 }, 1: { cellWidth: 56 }, 2: { cellWidth: 16 }, 3: { cellWidth: 22 }, 4: { cellWidth: 'auto' } },
+    styles: { font: 'helvetica', fontSize: 6.8, cellPadding: { top: 0.7, bottom: 0.7, left: 1.4, right: 1.4 }, lineColor: [215, 220, 225], lineWidth: 0.15, textColor: [31, 45, 61], valign: 'middle', overflow: 'linebreak' },
+    headStyles: { fillColor: [31, 45, 61], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 6.8 },
+    didDrawPage: function() { if (o.rodape) { doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(120, 128, 138); doc.text(pdTxt(o.rodape), M, 206); } }
+  });
+  y = doc.lastAutoTable.finalY + 4;
+  if (y + 6 > 203) { doc.addPage(); y = 16; }
+  return y;
+}
+
 /* ---- dados: registros do período, direto do Lists ---- */
 async function relSessoes(processo, P) {
   const tabela = processo === 'injecao' ? 'TabelaRegistrosInjecao' : 'TabelaRegistrosSopro', cols = processo === 'injecao' ? COLS_INJ : COLS_SOPRO;
@@ -9141,29 +9176,12 @@ async function relPdfGeral(processo, P, maqs, agora) {
       didDrawPage: function() { doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(120, 128, 138); doc.text(pdTxt('Relatório do turno · ' + (ehInj ? 'Injeção' : 'Sopro') + ' · ' + relCurto(P) + ' · gerado em ' + pdData(agora) + ' ' + pdHM(agora)), M, 206); }
     });
   });
-  // valores fora + justificativas
-  const itens = [];
-  blocos.forEach(function(b) { b.D.cols.forEach(function(c) {
-    const s = c.sessao; if (!s) return;
-    const foras = Object.keys(s.valores).filter(function(p) { return s.valores[p].dentro === 'NÃO'; });
-    if (!foras.length && !s.justificativa && !s.parada) return;
-    itens.push({ cab: b.m.nome + ' · ' + c.rotulo + ' (' + pdHM(s.t) + ') · ' + (s.responsavel || '-') + (s.parada ? ' — MÁQUINA PARADA' : '') + (foras.length ? ' — ' + foras.map(function(p) { const v = s.valores[p]; return p + ' = ' + v.valor + (v.min || v.max ? ' (' + pdLimite(v.min, v.max) + ')' : ''); }).join('; ') : ''),
-      just: s.parada ? '' : s.justificativa ? relJustLinhas(s) : 'Sem justificativa registrada.' });
-  }); });
-  let y = doc.lastAutoTable.finalY + 4;
-  doc.setFontSize(7.2);
-  const blocosTxt = itens.map(function(it) { return { a: doc.splitTextToSize(pdTxt(it.cab), W), b: it.just ? doc.splitTextToSize(pdTxt(it.just), W - 4) : [] }; });
-  if (itens.length) {
-    if (y + 8 + (blocosTxt[0].a.length + blocosTxt[0].b.length) * 3.1 > 203) { doc.addPage(); y = 16; }   // título não fica sozinho no fim da folha
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(179, 38, 30); doc.text(pdTxt('Valores fora do critério, justificativas e máquinas paradas'), M, y); y += 4;
-    blocosTxt.forEach(function(t) {
-      const h = (t.a.length + t.b.length) * 3.1 + 1.2;
-      if (y + h > 203) { doc.addPage(); y = 16; }
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.2); doc.setTextColor(31, 45, 61); doc.text(t.a, M, y); y += t.a.length * 3.1;
-      doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 68, 78); doc.text(t.b, M + 4, y); y += t.b.length * 3.1 + 1.2;
-    });
-  }
-  y += 2.5; if (y > 203) { doc.addPage(); y = 16; }
+  // valores fora + justificativas + paradas: tabela (um bloco por horário)
+  const regs = [];
+  blocos.forEach(function(b) { b.D.cols.forEach(function(c) { if (c.sessao) regs.push({ maq: b.m.nome, rot: c.rotulo, s: c.sessao }); }); });
+  let y = relDesenharForas(doc, regs, { M: M, W: W, y: doc.lastAutoTable.finalY + 4, comMaquina: true, titulo: 'Valores fora do critério, justificativas e máquinas paradas',
+    rodape: 'Relatório do turno · ' + (ehInj ? 'Injeção' : 'Sopro') + ' · ' + relCurto(P) + ' · gerado em ' + pdData(agora) + ' ' + pdHM(agora) });
+  y += 2.5;
   const leg = [[[31, 122, 61], 'Feito no horário'], [[138, 97, 0], 'Registro extra no mesmo horário'], [[179, 38, 30], 'Horário já passou sem registro'], [[84, 110, 138], 'Máquina parada'], [[200, 205, 211], 'Horário ainda não chegou'], [[236, 238, 241], 'Parâmetro que a máquina não tem']];
   let lx = M; doc.setFontSize(6.8); doc.setFont('helvetica', 'normal');
   leg.forEach(function(l) { doc.setFillColor(l[0][0], l[0][1], l[0][2]); doc.rect(lx, y - 2.4, 3, 3, 'F'); doc.setTextColor(91, 102, 114); doc.text(pdTxt(l[1]), lx + 4.2, y); lx += doc.getTextWidth(pdTxt(l[1])) + 9; });
