@@ -1148,7 +1148,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 29/11/2026 14:43</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 30/11/2026 14:19</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1206,7 +1206,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>29/11/2026 14:43</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>30/11/2026 14:19</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -2268,7 +2268,7 @@ async function lstWorkbook(url, opt) {
     // (confere de novo antes de cada gravação e a cada minuto, para trocar sozinho assim que a migração terminar).
     if (!LISTS_CFG.teste && !LST.migrando) {
       if (metodo !== 'GET' || Date.now() - LST.mapeadoEm > 60000) await lstMapear();
-      if (LISTS_TABELAS.some(function(t) { return !LST.listas[t.tabela]; })) return lstRede(url, opt);
+      if (LISTS_TABELAS.some(function(t) { return !LST.listas[t.tabela]; })) return lstResp({ error: { code: 'semAcesso', message: MSG_SEM_ACESSO_LISTAS } }, 403);
     }
     // sem todas as listas ainda: nada é gravado (quem cria e copia é o "Copiar dados da planilha")
     if (metodo !== 'GET' && LISTS_TABELAS.some(function(t) { return !LST.listas[t.tabela]; })) {
@@ -2353,9 +2353,21 @@ function lstNormalizarDaPlanilha(t, nomes, valores) {
   }
   return valores.map(function(v) { return lstTxt(v); });
 }
+// A planilha antiga só é procurada aqui (copiar/comparar), com o fetch original (não o interceptado).
+let _lstPlanilha = null;
+async function lstPlanilhaWorkbook(token) {
+  if (!_lstPlanilha) _lstPlanilha = (async function() {
+    const sid = 'u!' + btoa(LINK_PLANILHA_PADRAO).replace(/=+$/, '').replace(/\//g, '_').replace(/\+/g, '-');
+    const r = await lstRede('https://graph.microsoft.com/v1.0/shares/' + sid + '/driveItem', { headers: { Authorization: 'Bearer ' + token } });
+    const j = r.ok ? await r.json() : {};
+    if (!j.id) throw new Error('não consegui abrir a planilha antiga (sua conta precisa de acesso a ela para copiar ou comparar)');
+    return 'https://graph.microsoft.com/v1.0/drives/' + j.parentReference.driveId + '/items/' + j.id + '/workbook';
+  })().catch(function(e) { _lstPlanilha = null; throw e; });
+  return _lstPlanilha;
+}
 async function lstLerPlanilha(t) {
   const token = await getToken(), H = { headers: { Authorization: 'Bearer ' + token } };
-  const wb = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook';
+  const wb = await lstPlanilhaWorkbook(token);
   const ini = Date.now();
   const rc = await lstRede(wb + '/tables/' + t.tabela + '/columns', H);
   if (rc.status === 404) return { existe: false, nomes: t.largo ? t.cols().slice() : (t.padrao || []).slice(), linhas: [], ms: Date.now() - ini };
@@ -2372,7 +2384,7 @@ async function lstLerPlanilha(t) {
 /* ---- preparo: cria as listas e copia a planilha ---- */
 async function lstCopiarDaPlanilha(log) {
   log = log || function() {};
-  if (!itemId || !driveId) throw new Error('a planilha ainda não foi localizada — aguarde conectar e tente de novo');
+  await lstPlanilhaWorkbook(await getToken());   // confere já o acesso à planilha antiga
   await lstIniciar(); await lstMapear();
   if (!LISTS_CFG.teste && LISTS_TABELAS.every(function(t) { return LST.listas[t.tabela]; })) throw new Error('a migração já foi feita — as listas oficiais nunca são recopiadas');
   const resumo = [], inicio = Date.now(), copiados = {};
@@ -2457,10 +2469,8 @@ function lstEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, functi
 function lstSeg(ms) { return ms == null ? '—' : (ms / 1000).toFixed(1).replace('.', ',') + ' s'; }
 function lstNum(n) { return n == null ? '—' : Number(n).toLocaleString('pt-BR'); }
 function lstAvisarFaltando() {
-  if (!LISTS_CFG.teste) {   // oficial antes da migração: o app segue na planilha; só avisa quem está no computador
-    if (typeof modoOperacao === 'function' && modoOperacao()) return;
-    if (typeof mudarPagina === 'function') mudarPagina('listasTeste');
-    mostrarToast('Migração para o Microsoft Lists pendente — o app continua usando a planilha até você copiar os dados.');
+  if (!LISTS_CFG.teste) {   // migração já feita: lista faltando = conta sem acesso (ou lista com permissão própria)
+    mostrarToast(MSG_SEM_ACESSO_LISTAS, true);
     return;
   }
   const msg = 'A base de teste (listas "' + LISTS_CFG.prefixo + '…") ainda não foi preparada. No computador, use "Copiar dados da planilha".';
@@ -3184,7 +3194,7 @@ function montarLinhasParaSalvar(reg, cabecalho, justificativa){
 }
 
 async function salvarRegistro(){
-  if (!itemId){ mostrarToast('Ainda conectando com a planilha, aguarde um instante e tente de novo.', true); return; }
+  if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
   var justificativa = '';
   var foras = forasDoRegistro(registroAtual, resultado.cabecalho);
   if (foras.length){
@@ -3218,7 +3228,7 @@ async function salvarRegistro(){
 // Salva de uma vez todos os horários da planilha atual que ainda não estão "Salvo ✓"
 // (um POST por horário, pra planilha ficar consistente mesmo se algum falhar no meio).
 async function salvarTodosPendentes(){
-  if (!itemId){ mostrarToast('Ainda conectando com a planilha, aguarde um instante e tente de novo.', true); return; }
+  if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
   var pendentes = resultado.registros.filter(function(r){ return !r.salvo; });
   if (pendentes.length === 0){ mostrarToast('Todos os horários já estão salvos.'); return; }
 
@@ -3977,7 +3987,7 @@ function normalizarValorDataHora(campo, valor){
 }
 
 async function carregarRegistrosInjecao(){
-  if (!itemId){ mostrarToast('Ainda conectando com a planilha, aguarde um instante e tente de novo.', true); return; }
+  if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
   var btn = document.getElementById('btnCarregarDash');
   var btnT = document.getElementById('btnCarregarTabela');
   var loading = document.getElementById('dashLoading');
@@ -5205,7 +5215,7 @@ function lmConferir(processo){
   erroEl.style.display = 'none';
   if (paradaAtiva(processo)){   // máquina parada: só máquina, responsável e motivo
     var ep = paradaValidar(processo); if (ep){ erro(ep); return; }
-    if (!itemId){ mostrarToast('Ainda conectando com a planilha, aguarde um instante e tente de novo.', true); return; }
+    if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
     LMC = paradaMontar(processo); lmRenderConferencia(); lmMostrarEtapa(processo, 'conf'); return;
   }
   if (ehInj){
@@ -5217,7 +5227,7 @@ function lmConferir(processo){
       erro('Preencha Máquina, Responsável, Gramatura, Cor e Frasco antes de salvar.'); return;
     }
   }
-  if (!itemId){ mostrarToast('Ainda conectando com a planilha, aguarde um instante e tente de novo.', true); return; }
+  if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
   var justAnterior = LMC && LMC.processo === processo ? LMC.justificativa : '';
   LMC = lmMontarConferencia(processo);
   LMC.justificativa = justAnterior;
@@ -6400,7 +6410,7 @@ function progressoImportPOPs(txt){
 // 20s) executa. Sem window.confirm (trava o app de teste headless) — mesmo padrão do Excluir.
 async function executarImportacaoPOPs(){
   var btn = document.getElementById('btnImportarPOPs');
-  if (!itemId){ mostrarToast('Ainda conectando com a planilha, aguarde um instante e tente de novo.', true); return; }
+  if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
   var dados;
   try { dados = lerDadosImportPOPs(); }
   catch (e){ mostrarToast('Não consegui ler os dados dos POPs embutidos no app: ' + e.message, true); return; }
@@ -7052,28 +7062,30 @@ async function atualizarCriteriosSopro(){
   btn.disabled = false; btn.textContent = 'Atualizar critérios';
 }
 
+var MSG_SEM_ACESSO_LISTAS = 'Sua conta não tem acesso às listas do app (site da conta inspetor.qualidade). Peça ao responsável para liberar.';
 async function conectarPlanilha(){
   var dot = document.getElementById('statusDot');
   var label = document.getElementById('statusText');
   label.textContent = 'conectando…';
   try {
     var token = await getToken();
-    var base64 = btoa(LINK_PLANILHA_PADRAO).replace(/=+$/, '').replace(/\//g, '_').replace(/\+/g, '-');
-    var sharingId = 'u!' + base64;
-    var resp = await fetch('https://graph.microsoft.com/v1.0/shares/' + sharingId + '/driveItem', { headers: { Authorization: 'Bearer ' + token } });
-    var json = await resp.json();
-    if (json.id){
-      itemId = json.id; driveId = json.parentReference.driveId;
-      dot.className = 'status-dot online'; label.textContent = 'conectado';
-      await carregarTolerancias(token);
-      await carregarToleranciasSopro(token);
-      await carregarListas(token);
-      return true;
-    } else {
-      dot.className = 'status-dot offline'; label.textContent = 'erro na planilha — confira o link de compartilhamento'; return false;
+    // O app NÃO abre mais a planilha (30/11/2026): entra direto nas listas "CP …". driveId/itemId viram só a
+    // "chave" interna dos pedidos que a camada lstWorkbook atende no Microsoft Lists.
+    await lstIniciar();
+    if (LISTS_TABELAS.some(function(t){ return !LST.listas[t.tabela]; })){
+      dot.className = 'status-dot offline'; label.textContent = 'sem acesso às listas'; mostrarToast(MSG_SEM_ACESSO_LISTAS, true); return false;
     }
+    itemId = 'listas'; driveId = 'listas';
+    dot.className = 'status-dot online'; label.textContent = 'conectado';
+    await carregarTolerancias(token);
+    await carregarToleranciasSopro(token);
+    await carregarListas(token);
+    return true;
   } catch (err) {
-    dot.className = 'status-dot offline'; label.textContent = 'offline'; return false;
+    dot.className = 'status-dot offline';
+    if (err && (err.status === 401 || err.status === 403 || err.status === 404)){ label.textContent = 'sem acesso às listas'; mostrarToast(MSG_SEM_ACESSO_LISTAS, true); }
+    else label.textContent = 'offline';
+    return false;
   }
 }
 
