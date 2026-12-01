@@ -1149,7 +1149,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 30/11/2026 15:01</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 30/11/2026 16:05</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1207,7 +1207,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>30/11/2026 15:01</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>30/11/2026 16:05</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -4322,13 +4322,21 @@ async function pcfgCarregar() {
     lstInvalidar('TabelaListas');
     var c = await lstColunas('TabelaListas'), itens = await lstItens('TabelaListas');
     var it = c.ordem.indexOf('tipo'), iv = c.ordem.indexOf('valor'), linhas = [];
+    var porChave = {};
     itens.forEach(function(x, idx) {
-      if (String(x.valores[it] || '').trim() !== PCFG_TIPO) return;
+      var tipo = String(x.valores[it] || '').trim();
+      if (tipo === PCOMBO_TIPO) {   // parâmetros por combinação (paramcombo.js)
+        var pc = null; try { pc = JSON.parse(x.valores[iv]); } catch (e) { pc = null; }
+        if (pc && Array.isArray(pc.k) && pc.k.length === 4 && pc.t) { var kk = pcChave(pc.k[0], pc.k[1], pc.k[2], pc.k[3]); (porChave[kk] = porChave[kk] || []).push(Object.assign({ _id: x.id }, pc)); }
+        return;
+      }
+      if (tipo !== PCFG_TIPO) return;
       var cfg = null; try { cfg = JSON.parse(x.valores[iv]); } catch (e) { cfg = null; }
       if (cfg && cfg.id) linhas.push({ cfg: cfg, idx: idx, id: x.id });
     });
     var antes = JSON.stringify(PCFG.alias);
     PCFG.linhas = linhas;
+    PCOMBO.porChave = porChave;
     pcfgMontar(linhas); pcfgAplicar();
     if (JSON.stringify(PCFG.alias) !== antes) { lstInvalidar('TabelaRegistrosInjecao'); registrosCarregados = null; }
   } catch (e) { console.warn('[parâmetros] ' + ((e && e.message) || e)); }
@@ -4517,7 +4525,7 @@ function pExtras(sessoes) {
   (sessoes || []).forEach(function(s) { if (!s || s.parada) return; Object.keys(s.valores || {}).forEach(function(p) { if (p && !at[p] && p !== PARADA_PARAM) out[p] = 1; }); });
   return Object.keys(out);
 }
-function pGruposCom(grupos, sessoes) { var ex = pExtras(sessoes); return ex.length ? grupos.concat([['Parâmetros excluídos', ex]]) : grupos; }
+function pGruposCom(grupos, sessoes) { var ex = pExtras(sessoes); return ex.length ? grupos.concat([['Outros parâmetros', ex]]) : grupos; }
 // Colunas de parâmetro da tabela "Dados Cadastrados": os ativos + os excluídos que aparecem nos registros carregados
 var _pColsCache = { ref: null, n: -1, cols: null, base: '' };
 function pColsTabela() {
@@ -4544,6 +4552,310 @@ function pColsTabela() {
   document.head.appendChild(css);
   var orig = renderCriterios;
   renderCriterios = function() { var r = orig.apply(this, arguments); try { paramRender(); } catch (e) { console.warn('[parâmetros] ' + e.message); } return r; };
+})();
+
+/* =============================================================================
+   Parâmetros por combinação (Cleber, 30/11/2026) — dentro do "Editar critério" da Injeção:
+   ✎ nome só nesta combinação · ✕ tirar desta combinação (Voltar) · + incluir parâmetro só nesta combinação.
+   Opcional: aplicar as mesmas mudanças nas outras combinações da máquina.
+   Gravado na "CP Listas Injeção": tipo "paramCombo", 1 linha por mudança, valor JSON
+   { k:[máquina, gramatura, cor, resina], t:'x'|'n'|'i', p:<id do parâmetro padrão ou nome do incluído>, n:<nome>, g:<grupo> }.
+   - Nome trocado na combinação é só o que aparece no check list: o registro grava o nome padrão,
+     então Dashboard, tendência e IQR continuam juntos com o parâmetro padrão.
+   - Parâmetro incluído grava com o próprio nome (critério normal na lista de critérios).
+   - Check list: a lista se ajusta quando máquina, gramatura, cor e resina estão escolhidas.
+     Cor sem critério próprio usa o que estiver em "Todas as cores" (igual à busca de critério).
+   ============================================================================= */
+const PCOMBO_TIPO = 'paramCombo';
+var PCOMBO = { porChave: {} };
+var CRITP = { orig: null, atual: null, linhas: [], pre: {} };
+
+function pcChave(m, g, c, r) { return [m, g, c, r].map(norm).join('|'); }
+function pcVazio() { return { x: {}, n: {}, inc: [] }; }
+function pcClone(e) { return JSON.parse(JSON.stringify(e || pcVazio())); }
+function pcIdDe(nome) { var e = pcfgEntrada(nome); return e ? e.id : nome; }
+function pcEstadoDe(linhas) {
+  var e = pcVazio();
+  (linhas || []).forEach(function(l) {
+    if (l.t === 'x' && l.p) e.x[l.p] = 1;
+    else if (l.t === 'n' && l.p && l.n) e.n[l.p] = l.n;
+    else if (l.t === 'i' && l.n && !e.inc.some(function(i) { return norm(i.n) === norm(l.n); })) e.inc.push({ n: l.n, g: PCFG_GRUPOS.indexOf(l.g) > -1 ? l.g : 'Injeção' });
+  });
+  return e;
+}
+function pcLinhasExatas(m, g, c, r) { return PCOMBO.porChave[pcChave(m, g, c, r)] || []; }
+// Configuração que vale para o check list (cor sem critério próprio -> "Todas as cores")
+function pcLinhasDe(m, g, c, r) {
+  if (norm(c)) {
+    var temCorPropria = (typeof tolerancias !== 'undefined' ? tolerancias : []).some(function(t) {
+      return !t.cavidade_ativa && !t.ativoFalso && t._maquina === norm(m) && t._gramatura === norm(g) && t._cor === norm(c) && t._resina === norm(r);
+    });
+    if (temCorPropria || pcLinhasExatas(m, g, c, r).length) return pcLinhasExatas(m, g, c, r);
+  }
+  return pcLinhasExatas(m, g, '', r);
+}
+// Parâmetros que valem para um estado: lista (ordem do check list), grupos e nomes trocados
+function pcEfetivo(estado) {
+  estado = estado || pcVazio();
+  var lista = PARAMETROS_INJECAO.filter(function(p) { return !estado.x[pcIdDe(p)]; });
+  var rotulo = {};
+  lista.forEach(function(p) { var r = estado.n[pcIdDe(p)]; if (r && r !== p) rotulo[p] = r; });
+  var inc = estado.inc.filter(function(i) { return !pConhecido(i.n); });
+  var grupos = PCFG_GRUPOS.map(function(gn) {
+    var g = GRUPOS_PARAMETROS_INJECAO.filter(function(x) { return x[0] === gn; })[0];
+    return [gn, (g ? g[1] : []).filter(function(p) { return lista.indexOf(p) > -1; })];
+  });
+  inc.forEach(function(i) { var g = grupos.filter(function(x) { return x[0] === i.g; })[0] || grupos[2]; g[1].push(i.n); });
+  // no check list, o incluído entra logo depois do último parâmetro do grupo dele
+  var grupoDe = {}; GRUPOS_PARAMETROS_INJECAO.forEach(function(g) { g[1].forEach(function(p) { grupoDe[p] = g[0]; }); });
+  var final = lista.slice();
+  inc.forEach(function(i) {
+    var pos = -1; final.forEach(function(p, k) { if ((grupoDe[p] || (inc.filter(function(x) { return x.n === p; })[0] || {}).g) === i.g) pos = k; });
+    if (pos < 0) final.push(i.n); else final.splice(pos + 1, 0, i.n);
+  });
+  return { lista: final, grupos: grupos.filter(function(g) { return g[1].length; }), rotulo: rotulo, inc: inc };
+}
+function pcDaCombinacao(m, g, c, r) {
+  if (!m || !g || !r) return pcEfetivo(pcVazio());
+  return pcEfetivo(pcEstadoDe(pcLinhasDe(m, g, c, r)));
+}
+function pcCanon(e) {
+  e = e || pcVazio();
+  return JSON.stringify({ x: Object.keys(e.x).filter(function(k) { return e.x[k]; }).sort(), n: Object.keys(e.n).sort().map(function(k) { return [k, e.n[k]]; }),
+    i: e.inc.map(function(i) { return [norm(i.n), i.n, i.g]; }).sort() });
+}
+
+/* ---- gravação ---- */
+async function pcGravarChave(k, estado, antiga) {
+  var c = await lstColunas('TabelaListas');
+  var ids = {};
+  pcLinhasExatas(k.m, k.g, k.c, k.r).forEach(function(l) { ids[l._id] = 1; });
+  if (antiga) pcLinhasExatas(antiga.m, antiga.g, antiga.c, antiga.r).forEach(function(l) { ids[l._id] = 1; });
+  var novos = [];
+  Object.keys(estado.x).forEach(function(p) { if (estado.x[p]) novos.push({ t: 'x', p: p }); });
+  Object.keys(estado.n).forEach(function(p) { if (estado.n[p]) novos.push({ t: 'n', p: p, n: estado.n[p] }); });
+  estado.inc.forEach(function(i) { novos.push({ t: 'i', p: i.n, n: i.n, g: i.g }); });
+  var campos = novos.map(function(o) {
+    var v = { k: [k.m, k.g, k.c, k.r], t: o.t, p: o.p }; if (o.n) v.n = o.n; if (o.g) v.g = o.g;
+    var txt = JSON.stringify(v);
+    if (txt.length > 255) throw new Error('nome muito longo: "' + (o.n || o.p) + '"');
+    return lstCamposItem(c, { tipo: PCOMBO_TIPO, valor: txt }, PCOMBO_TIPO);
+  });
+  if (campos.length) await lstIncluirCampos('TabelaListas', campos);   // primeiro inclui, depois apaga as antigas
+  var apagar = Object.keys(ids).map(Number).filter(Boolean);
+  if (apagar.length) await lstExcluirIds('TabelaListas', apagar);
+  lstInvalidar('TabelaListas');
+}
+async function pcApagarChave(m, g, c, r) {
+  try {
+    var ids = pcLinhasExatas(m, g, c, r).map(function(l) { return l._id; });
+    if (ids.length) { await lstExcluirIds('TabelaListas', ids); await pcfgCarregar(); }
+  } catch (e) { console.warn('[parâmetros da combinação] ' + ((e && e.message) || e)); }
+}
+
+/* ---- diferença (para aplicar nas outras combinações da máquina) ---- */
+function pcDiff(a, b, valores) {
+  var d = { x: {}, n: {}, inc: {}, vazio: true };
+  var chaves = function(o1, o2) { var s = {}; Object.keys(o1).concat(Object.keys(o2)).forEach(function(k) { s[k] = 1; }); return Object.keys(s); };
+  chaves(a.x, b.x).forEach(function(k) { if (!!a.x[k] !== !!b.x[k]) { d.x[k] = !!b.x[k]; d.vazio = false; } });
+  chaves(a.n, b.n).forEach(function(k) { if ((a.n[k] || '') !== (b.n[k] || '')) { d.n[k] = b.n[k] || ''; d.vazio = false; } });
+  var porA = {}; a.inc.forEach(function(i) { porA[norm(i.n)] = i; });
+  var porB = {}; b.inc.forEach(function(i) { porB[norm(i.n)] = i; });
+  Object.keys(porA).forEach(function(k) { if (!porB[k]) { d.inc[k] = null; d.vazio = false; } });
+  Object.keys(porB).forEach(function(k) {
+    var v = (valores || {})[porB[k].n] || {};
+    if (!porA[k] || porA[k].g !== porB[k].g || porA[k].n !== porB[k].n || v.mudou) { d.inc[k] = { n: porB[k].n, g: porB[k].g, min: v.min || '', max: v.max || '' }; d.vazio = false; }
+  });
+  return d;
+}
+function pcAplicarDiff(e, d) {
+  e = pcClone(e);
+  Object.keys(d.x).forEach(function(k) { if (d.x[k]) e.x[k] = 1; else delete e.x[k]; });
+  Object.keys(d.n).forEach(function(k) { if (d.n[k]) e.n[k] = d.n[k]; else delete e.n[k]; });
+  Object.keys(d.inc).forEach(function(k) {
+    e.inc = e.inc.filter(function(i) { return norm(i.n) !== k; });
+    if (d.inc[k]) e.inc.push({ n: d.inc[k].n, g: d.inc[k].g });
+  });
+  return e;
+}
+
+/* ---- formulário "Editar critério" ---- */
+function pcFormIniciar(preenchidos, estado) {
+  CRITP.orig = pcClone(estado); CRITP.atual = pcClone(estado);
+  CRITP.pre = {}; CRITP.ini = {};
+  Object.keys(preenchidos || {}).forEach(function(p) { CRITP.pre[p] = { min: preenchidos[p].min || '', max: preenchidos[p].max || '' }; CRITP.ini[p] = CRITP.pre[p]; });
+  CRITP.aplicarMaquina = false;
+  pcFormRender();
+}
+function pcFormLerValores() {
+  CRITP.linhas.forEach(function(p, idx) {
+    var a = document.getElementById('critMin_' + idx), b = document.getElementById('critMax_' + idx);
+    if (a && b && !a.disabled) CRITP.pre[p] = { min: a.value.trim(), max: b.value.trim() };
+  });
+  var chk = document.getElementById('critPcMaquina'); if (chk) CRITP.aplicarMaquina = chk.checked;
+}
+function pcMudou() { return pcCanon(CRITP.orig) !== pcCanon(CRITP.atual); }
+function pcFormRender() {
+  var el = document.getElementById('critParamRows'); if (!el || !CRITP.atual) return;
+  var ef = pcEfetivo(CRITP.atual);
+  CRITP.linhas = ef.lista;
+  var ehInc = {}; ef.inc.forEach(function(i) { ehInc[i.n] = 1; });
+  var bt = function(txt, titulo, on) { return '<button type="button" class="pc-bt" title="' + titulo + '" aria-label="' + titulo + '" onclick="' + on + '">' + txt + '</button>'; };
+  var html = '<div class="crit-paramrow-head pc-head"><span>Parâmetro</span><span>Mínimo</span><span>Máximo</span><span></span></div>';
+  html += ef.lista.map(function(param, idx) {
+    var rot = ef.rotulo[param];
+    var nome = escHtml(rot || param) + (ehInc[param] ? '<span class="pc-tag novo">só nesta combinação</span>' : '') +
+      (rot ? '<span class="pc-tag ren">nome nesta combinação</span><span class="pc-sub">padrão: ' + escHtml(param) + '</span>' : '');
+    var acoes = '<div class="pc-ac">' + bt('✎', ehInc[param] ? 'Editar parâmetro' : 'Editar nome nesta combinação', 'pcDlgNome(' + idx + ')') +
+      (PCFG_FIXOS.indexOf(pcIdDe(param)) > -1 ? '' : bt('✕', ehInc[param] ? 'Tirar parâmetro incluído' : 'Tirar desta combinação', 'pcTirar(' + idx + ')')) + '</div>';
+    if (ehParametroCavidadeDependente(param)) {
+      return '<div class="prow prow-critrow pc-row" data-param="' + escHtml(param) + '"><div class="pname">' + nome + '</div>' +
+        '<input id="critMin_' + idx + '" value="" placeholder="depende da cavidade ativa" disabled>' +
+        '<input id="critMax_' + idx + '" value="" placeholder="ver seção abaixo da lista" disabled>' + acoes + '</div>';
+    }
+    var ex = CRITP.pre[param] || {};
+    var inp = function(lado, v) { return '<input id="crit' + lado + '_' + idx + '" class="' + (v ? 'preenchido' : '') + '" value="' + escHtml(v || '') + '" placeholder="sem limite" oninput="this.classList.toggle(\'preenchido\',!!this.value.trim())">'; };
+    return '<div class="prow prow-critrow pc-row" data-param="' + escHtml(param) + '"><div class="pname">' + nome + '</div>' + inp('Min', ex.min) + inp('Max', ex.max) + acoes + '</div>';
+  }).join('');
+  var fora = PARAMETROS_INJECAO.filter(function(p) { return CRITP.atual.x[pcIdDe(p)]; });
+  if (fora.length) html += '<div class="pc-fora"><h5>Parâmetros padrão fora desta combinação (' + fora.length + ')</h5>' +
+    fora.map(function(p) { return '<div class="pc-fl"><s>' + escHtml(p) + '</s><button class="btn btn-outline pc-volta" type="button" onclick="pcVoltar(\'' + escHtml(pcIdDe(p)).replace(/'/g, '&#39;') + '\')">Voltar</button></div>'; }).join('') + '</div>';
+  var maq = (document.getElementById('critMaquina') || {}).value || '';
+  html += '<div class="pc-add"><button class="btn btn-outline" type="button" id="critPcIncluir" onclick="pcDlgIncluir()">+ Incluir parâmetro nesta combinação</button></div>' +
+    '<label class="pc-chk"><input type="checkbox" id="critPcMaquina"' + (CRITP.aplicarMaquina ? ' checked' : '') + '> Aplicar essas mudanças de parâmetros também nas outras combinações ' + (maq ? 'da <b>' + escHtml(maq) + '</b>' : 'desta máquina') + '</label>';
+  el.innerHTML = html;
+}
+function pcTirar(idx) {
+  pcFormLerValores();
+  var p = CRITP.linhas[idx]; if (!p) return;
+  var inc = CRITP.atual.inc.filter(function(i) { return i.n === p; })[0];
+  if (inc) CRITP.atual.inc = CRITP.atual.inc.filter(function(i) { return i !== inc; });
+  else { CRITP.atual.x[pcIdDe(p)] = 1; }
+  pcFormRender();
+}
+function pcVoltar(id) { pcFormLerValores(); delete CRITP.atual.x[id]; pcFormRender(); }
+function pcNomeOcupado(nome, ignorar) {
+  var k = norm(nome);
+  if (pConhecido(nome) && norm(ignorar || '') !== k) return 'Esse nome já é de um parâmetro padrão. Escolha outro.';
+  var usado = CRITP.atual.inc.some(function(i) { return norm(i.n) === k && i.n !== ignorar; }) ||
+    Object.keys(CRITP.atual.n).some(function(id) { return norm(CRITP.atual.n[id]) === k && pNome(id) !== ignorar; });
+  return usado ? 'Esse nome já está sendo usado nesta combinação.' : '';
+}
+function pcDlgNome(idx) {
+  pcFormLerValores();
+  var p = CRITP.linhas[idx]; if (!p) return;
+  var inc = CRITP.atual.inc.filter(function(i) { return i.n === p; })[0];
+  var id = pcIdDe(p), atual = inc ? inc.n : (CRITP.atual.n[id] || p);
+  var f = mmModal('<h3>' + (inc ? 'Editar parâmetro desta combinação' : 'Editar nome nesta combinação') + '</h3>' +
+    (inc ? '' : '<div class="mm-fld"><label>Nome padrão</label><input type="text" value="' + escHtml(p) + '" disabled></div>') +
+    '<div class="mm-fld"><label for="pcNome">' + (inc ? 'Nome' : 'Nome nesta combinação') + '</label><input type="text" id="pcNome" maxlength="120" value="' + escHtml(atual) + '"></div>' +
+    (inc ? '<div class="mm-fld"><label for="pcGrupo">Grupo</label><select id="pcGrupo">' + paramOpcoesGrupo(inc.g) + '</select></div>' :
+      '<p class="note" style="margin:0">Muda só o nome que aparece no check list desta combinação. No Dashboard e na tendência continua junto com o parâmetro padrão. Para voltar ao nome padrão, deixe igual ao padrão.</p>') +
+    '<div class="mm-erro" hidden></div><div class="mm-rodape"><button class="btn btn-outline" type="button" data-fechar>Cancelar</button><button class="btn btn-accent" type="submit">Aplicar</button></div>');
+  setTimeout(function() { var x = f.querySelector('#pcNome'); x.select(); }, 40);
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var novo = f.querySelector('#pcNome').value.trim().replace(/\s+/g, ' '), erroEl = f.querySelector('.mm-erro');
+    var mostrar = function(m) { erroEl.textContent = m; erroEl.hidden = false; };
+    if (!novo) return mostrar('Digite o nome.');
+    if (inc) {
+      var e1 = pcNomeOcupado(novo, inc.n); if (e1) return mostrar(e1);
+      if (novo !== inc.n) { CRITP.pre[novo] = CRITP.pre[inc.n]; delete CRITP.pre[inc.n]; }
+      inc.n = novo; inc.g = f.querySelector('#pcGrupo').value;
+    } else if (novo === p) {
+      delete CRITP.atual.n[id];
+    } else {
+      var e2 = pcNomeOcupado(novo, p); if (e2) return mostrar(e2);
+      CRITP.atual.n[id] = novo;
+    }
+    f._fechar(); pcFormRender();
+  });
+}
+function pcDlgIncluir() {
+  pcFormLerValores();
+  var f = mmModal('<h3>Incluir parâmetro nesta combinação</h3>' +
+    '<div class="mm-fld"><label for="pcNome">Nome</label><input type="text" id="pcNome" maxlength="120" placeholder="ex.: Pressão de Ar"></div>' +
+    '<div class="mm-fld"><label for="pcGrupo">Grupo</label><select id="pcGrupo">' + paramOpcoesGrupo('Injeção') + '</select></div>' +
+    '<div style="display:flex;gap:12px"><div class="mm-fld" style="flex:1"><label for="pcMin">Mínimo</label><input type="text" id="pcMin" inputmode="decimal" placeholder="sem limite"></div>' +
+    '<div class="mm-fld" style="flex:1"><label for="pcMax">Máximo</label><input type="text" id="pcMax" inputmode="decimal" placeholder="sem limite"></div></div>' +
+    '<p class="note" style="margin:0">Aparece no check list só quando o operador escolher esta combinação. Grava ao salvar os critérios.</p>' +
+    '<div class="mm-erro" hidden></div><div class="mm-rodape"><button class="btn btn-outline" type="button" data-fechar>Cancelar</button><button class="btn btn-accent" type="submit">Incluir</button></div>');
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var nome = f.querySelector('#pcNome').value.trim().replace(/\s+/g, ' '), erroEl = f.querySelector('.mm-erro');
+    var mn = f.querySelector('#pcMin').value.trim(), mx = f.querySelector('#pcMax').value.trim();
+    var mostrar = function(m) { erroEl.textContent = m; erroEl.hidden = false; };
+    if (!nome) return mostrar('Digite o nome do parâmetro.');
+    var e1 = pcNomeOcupado(nome, null); if (e1) return mostrar(e1);
+    var reservados = COLS_INJ.concat(LST_EXTRAS, [LST_CRIT, PARADA_PARAM, 'justificativa', 'Title', 'id']);
+    if (reservados.some(function(r) { return norm(r) === norm(nome); })) return mostrar('Esse nome é reservado pelo sistema. Escolha outro.');
+    if ((mn && isNaN(paraNumero(mn))) || (mx && isNaN(paraNumero(mx)))) return mostrar('Mínimo e máximo precisam ser números.');
+    if (mn && mx && paraNumero(mn) > paraNumero(mx)) return mostrar('O mínimo não pode ser maior que o máximo.');
+    CRITP.atual.inc.push({ n: nome, g: f.querySelector('#pcGrupo').value });
+    CRITP.pre[nome] = { min: mn, max: mx };
+    f._fechar(); pcFormRender();
+  });
+}
+// Depois de gravar os critérios: grava a configuração da combinação (e, se pedido, das outras da máquina)
+async function pcSalvarDoForm(maquina, gramatura, cor, resina, token) {
+  var k = { m: maquina, g: gramatura, c: cor, r: resina };
+  var o = critGrupoOriginal, antiga = o && pcChave(o.maquina, o.gramatura, o.cor, o.resina) !== pcChave(maquina, gramatura, cor, resina) ? { m: o.maquina, g: o.gramatura, c: o.cor, r: o.resina } : null;
+  var aviso = '';
+  if (pcMudou() || antiga || pcCanon(pcEstadoDe(pcLinhasExatas(maquina, gramatura, cor, resina))) !== pcCanon(CRITP.atual)) await pcGravarChave(k, CRITP.atual, antiga);
+  if (CRITP.aplicarMaquina) {
+    var vals = {};
+    CRITP.atual.inc.forEach(function(i) { var v = CRITP.pre[i.n] || {}, v0 = CRITP.ini[i.n] || {}; vals[i.n] = { min: v.min || '', max: v.max || '', mudou: (v.min || '') !== (v0.min || '') || (v.max || '') !== (v0.max || '') }; });
+    var d = pcDiff(CRITP.orig, CRITP.atual, vals);
+    if (!d.vazio) {
+      await pcfgCarregar();
+      await carregarTolerancias(token);
+      var outros = agruparTolerancias().filter(function(g) { return norm(g.maquina) === norm(maquina) && pcChave(g.maquina, g.gramatura, g.cor, g.resina) !== pcChave(maquina, gramatura, cor, resina); });
+      var addCrit = [], delCrit = [];
+      for (var i = 0; i < outros.length; i++) {
+        var g = outros[i], e0 = pcEstadoDe(pcLinhasExatas(g.maquina, g.gramatura, g.cor, g.resina)), e1 = pcAplicarDiff(e0, d);
+        if (pcCanon(e0) !== pcCanon(e1)) await pcGravarChave({ m: g.maquina, g: g.gramatura, c: g.cor, r: g.resina }, e1, null);
+        var porNome = {}; g.itens.forEach(function(t) { porNome[norm(t.parametro)] = t; });
+        Object.keys(d.inc).forEach(function(kn) {
+          var ii = d.inc[kn], ex = porNome[kn];
+          if (!ii) { if (ex) delCrit.push(ex._index); return; }
+          if ((ii.min || ii.max) && !ex) addCrit.push(['Injeção', g.maquina, g.gramatura, g.cor, g.resina, ii.n, ii.min || null, ii.max || null, true, '']);
+        });
+      }
+      if (addCrit.length) await incluirLinhasTabelaLote('TabelaTolerancias', addCrit, token);
+      if (delCrit.length) await excluirLinhasTabelaLote('Tolerancias_App', 'TabelaTolerancias', delCrit.sort(function(a, b) { return b - a; }), token);
+      aviso = ' Parâmetros aplicados também em ' + outros.length + ' outra(s) combinação(ões) da ' + maquina + '.';
+    }
+  }
+  await pcfgCarregar();
+  return aviso;
+}
+
+/* ---- check list: lista de parâmetros da combinação escolhida ---- */
+function lmSincronizarParams() {
+  var m = (document.getElementById('lmMaquinaI') || {}).value, g = (document.getElementById('lmGramaturaI') || {}).value;
+  var ef = pcDaCombinacao(m, g, LM.corInjecao || '', LM.resinaInjecao || '');
+  LM.rotulos = ef.rotulo;
+  var atuais = (LM.valoresInjecao || []).map(function(i) { return i.parametro; });
+  if (atuais.join('\u0001') === ef.lista.join('\u0001')) return;
+  var val = {}; (LM.valoresInjecao || []).forEach(function(i) { val[i.parametro] = i.valor; });
+  LM.valoresInjecao = ef.lista.map(function(p) { return { parametro: p, valor: val[p] || '' }; });
+}
+function lmRotulo(p) { return (LM.rotulos && LM.rotulos[p]) || p; }
+
+(function() {
+  var css = document.createElement('style');
+  css.textContent = '#critParamRows .prow-critrow,#critParamRows .pc-head{grid-template-columns:1fr 110px 110px 74px}' +
+    '.pc-ac{display:flex;gap:4px;justify-content:flex-end}' +
+    '.pc-bt{border:1px solid var(--border);background:var(--surface-2);border-radius:7px;width:32px;height:30px;cursor:pointer;color:var(--text-dim);font-size:14px;padding:0}.pc-bt:hover{color:var(--text);border-color:var(--text-dim)}' +
+    '.pc-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:1px}' +
+    '.pc-tag.novo{background:var(--blue-bg);color:var(--blue)}.pc-tag.ren{background:var(--warn-bg);color:var(--warn)}' +
+    '.pc-sub{display:block;font-size:11.5px;color:var(--text-dim);margin-top:2px}' +
+    '.pc-fora{margin-top:14px;border:1px dashed var(--border);border-radius:10px;padding:10px 14px}' +
+    '.pc-fora h5{margin:0 0 6px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-dim)}' +
+    '.pc-fl{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--border);font-size:13.5px}.pc-fl s{color:var(--text-dim)}' +
+    '.pc-volta{padding:4px 10px;font-size:12px}.pc-add{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}' +
+    '.pc-chk{display:flex;gap:8px;align-items:center;font-size:13px;margin:12px 0 4px}';
+  document.head.appendChild(css);
 })();
 
 var DASH = { dias: 7, datas: null, maquinas: [], sel: null, trend: null, soFora: true, pin: {} };
@@ -5231,11 +5543,12 @@ function lmBuscarTolerancia(maquina, gramatura, parametro){
 function lmRenderInjecao(){
   var maquina = document.getElementById('lmMaquinaI').value;
   var gramatura = document.getElementById('lmGramaturaI').value;
+  lmSincronizarParams();   // parâmetros da combinação escolhida (paramcombo.js)
 
   var paramsHtml = LM.valoresInjecao.map(function(item, idx){
     var tol = lmBuscarTolerancia(maquina, gramatura, item.parametro);
     var status = lmStatus(item.valor, tol);
-    return lmLinhaParam(item.parametro, item.valor, status, idx, 'lmAtualizarValorInjecao') + (status === 'bad' ? justHtml('injecao', item.parametro) : '');
+    return lmLinhaParam(lmRotulo(item.parametro), item.valor, status, idx, 'lmAtualizarValorInjecao') + (status === 'bad' ? justHtml('injecao', item.parametro) : '');
   }).join('');
 
   document.getElementById('lmParamsInjecao').innerHTML = paramsHtml;
@@ -5491,8 +5804,9 @@ function lmMontarConferencia(processo){
     ident = { maquina: maquina, responsavel: document.getElementById('lmResponsavelI').value.trim(), gramatura: gramatura, cor: LM.corInjecao, resina: LM.resinaInjecao,
       produto: gramatura + ' · ' + LM.resinaInjecao, quando: lmAgora() };
     valores = {}; LM.valoresInjecao.forEach(function(it){ valores[it.parametro] = it.valor; });
-    grupos = GRUPOS_PARAMETROS_INJECAO.map(function(g){
-      return [g[0], g[1].map(function(p){ var tol = lmBuscarTolerancia(maquina, gramatura, p); var v = (valores[p] || '').trim(); return { parametro: p, valor: v, tol: tol, status: lmStatus(v, tol) }; })];
+    var pcEf = pcDaCombinacao(maquina, gramatura, LM.corInjecao, LM.resinaInjecao);
+    grupos = pcEf.grupos.map(function(g){
+      return [g[0], g[1].map(function(p){ var tol = lmBuscarTolerancia(maquina, gramatura, p); var v = (valores[p] || '').trim(); return { parametro: p, rotulo: pcEf.rotulo[p] || '', valor: v, tol: tol, status: lmStatus(v, tol) }; })];
     });
   } else {
     var maqS = document.getElementById('lmMaquinaS').value, frasco = document.getElementById('lmFrascoS').value;
@@ -5556,7 +5870,7 @@ function lmRenderConferencia(){
   c.grupos.forEach(function(g){
     var nf = g[1].filter(function(x){ return x.status === 'bad'; }).length;
     html += '<details class="dm-grp"' + (nf ? ' open' : '') + '><summary>' + escHtml(g[0]) + '<span class="dm-cnt">' + (nf ? '<span class="critpill nao">' + nf + ' fora</span>' : '<span class="critpill vazio">' + g[1].length + '</span>') + '</span></summary>' +
-      g[1].map(function(x){ var cls = x.status === 'none' ? '' : x.status; return '<div class="op-prow"><div>' + escHtml(x.parametro) + '<small>' + escHtml(x.tol ? textoLimite(x.tol.valor_min, x.tol.valor_max) : 'sem critério') + '</small></div><div class="dm-val ' + cls + '">' + escHtml(x.valor || '—') + '</div></div>'; }).join('') + '</details>';
+      g[1].map(function(x){ var cls = x.status === 'none' ? '' : x.status; return '<div class="op-prow"><div>' + escHtml(x.rotulo || x.parametro) + '<small>' + escHtml(x.tol ? textoLimite(x.tol.valor_min, x.tol.valor_max) : 'sem critério') + '</small></div><div class="dm-val ' + cls + '">' + escHtml(x.valor || '—') + '</div></div>'; }).join('') + '</details>';
   });
   html += '<p class="note" id="lmcErroGravar" style="color:var(--danger)" hidden></p>' +
     '<div class="actions"><button class="btn btn-outline" type="button" onclick="lmEditar()">✎ Editar</button><button class="btn btn-accent" type="button" id="lmcBtnConcluir" onclick="lmConcluir()">Concluir ✓</button></div></div>';
@@ -6639,30 +6953,8 @@ function popularSelectLista(selectId, chave, selecionado, opcaoTodosTexto){
     itens.map(function(i){ return '<option value="'+escHtml(i.valor)+'"'+(i.valor===selecionado?' selected':'')+'>'+escHtml(i.valor)+'</option>'; }).join('');
 }
 
-function renderCritParamRows(preenchidos){
-  var el = document.getElementById('critParamRows');
-  el.innerHTML = '<div class="crit-paramrow-head"><span>Parâmetro</span><span>Mínimo</span><span>Máximo</span></div>' +
-    PARAMETROS_INJECAO.map(function(param, idx){
-      // Percurso/Comprimento do shotpot/Número de batidas (set) não têm critério fixo por
-      // combinação — dependem da Cavidade ativa (ver seção "Critérios por cavidade ativa",
-      // abaixo da lista) — por isso ficam desabilitados aqui, pra não criar um critério que
-      // buscarTolerancia() nunca vai de fato usar (statusDoValor roteia esses 3 pra
-      // buscarToleranciaCavidade, não pra buscarTolerancia).
-      if (ehParametroCavidadeDependente(param)){
-        return '<div class="prow prow-critrow">' +
-          '<div class="pname">'+escHtml(param)+'</div>' +
-          '<input id="critMin_'+idx+'" value="" placeholder="depende da cavidade ativa" disabled>' +
-          '<input id="critMax_'+idx+'" value="" placeholder="ver seção abaixo da lista" disabled>' +
-          '</div>';
-      }
-      var ex = preenchidos[param] || {};
-      return '<div class="prow prow-critrow">' +
-        '<div class="pname">'+escHtml(param)+'</div>' +
-        '<input id="critMin_'+idx+'" class="'+(ex.min?'preenchido':'')+'" value="'+escHtml(ex.min||'')+'" placeholder="sem limite" oninput="this.classList.toggle(\'preenchido\',!!this.value.trim())">' +
-        '<input id="critMax_'+idx+'" class="'+(ex.max?'preenchido':'')+'" value="'+escHtml(ex.max||'')+'" placeholder="sem limite" oninput="this.classList.toggle(\'preenchido\',!!this.value.trim())">' +
-        '</div>';
-    }).join('');
-}
+// Linhas de parâmetro do "Editar critério" (Injeção): padrão + mudanças desta combinação — ver paramcombo.js
+function renderCritParamRows(preenchidos, estado){ pcFormIniciar(preenchidos, estado || pcVazio()); }
 
 function abrirFormularioCriterio(){
   document.getElementById('criteriosListaSecao').hidden = true;
@@ -6685,7 +6977,7 @@ function abrirFormNovoCriterio(){
   popularSelectLista('critGramatura', 'gramaturas', '');
   popularSelectLista('critCor', 'cores', CRIT_COR_TODAS, 'Todas as cores (sem definir)');
   popularSelectLista('critResina', 'resinas', '');
-  renderCritParamRows({});
+  renderCritParamRows({}, pcVazio());
   abrirFormularioCriterio();
 }
 
@@ -6703,7 +6995,7 @@ function abrirFormEditarGrupo(i){
   popularSelectLista('critResina', 'resinas', g.resina);
   var preenchidos = {};
   g.itens.forEach(function(t){ preenchidos[t.parametro] = { min: t.valor_min, max: t.valor_max }; });
-  renderCritParamRows(preenchidos);
+  renderCritParamRows(preenchidos, pcEstadoDe(pcLinhasExatas(g.maquina, g.gramatura, g.cor, g.resina)));
   abrirFormularioCriterio();
 }
 
@@ -6761,8 +7053,10 @@ async function salvarCriterioLote(){
 
   var toPatch = [], toAdd = [], toDelete = [], algumPreenchido = false;
   var chavesComp = { m: chaveM, g: chaveG, c: chaveC, r: chaveR, mOrig: maquina, gOrig: gramatura, rOrig: resina };
-  for (var idx = 0; idx < PARAMETROS_INJECAO.length; idx++){
-    var param = PARAMETROS_INJECAO[idx];
+  pcFormLerValores();
+  var pcLinhas = CRITP.linhas;   // parâmetros desta combinação (padrão + mudanças) — ver paramcombo.js
+  for (var idx = 0; idx < pcLinhas.length; idx++){
+    var param = pcLinhas[idx];
     if (ehParametroCavidadeDependente(param)) continue; // critério por cavidade ativa — form/tabela próprios, não passa por aqui
     var min = document.getElementById('critMin_'+idx).value.trim();
     var max = document.getElementById('critMax_'+idx).value.trim();
@@ -6790,7 +7084,11 @@ async function salvarCriterioLote(){
   if (!algumPreenchido && !toDelete.length){
     erro('Preencha o Mínimo ou o Máximo de pelo menos um parâmetro.'); return;
   }
-  if (!toPatch.length && !toAdd.length && !toDelete.length){
+  // parâmetro incluído nesta combinação que foi tirado (ou renomeado): o critério dele sai
+  Object.keys(existentePorParam).forEach(function(p){
+    if (pcLinhas.indexOf(p) === -1 && !pConhecido(p) && toDelete.indexOf(existentePorParam[p]._index) === -1) toDelete.push(existentePorParam[p]._index);
+  });
+  if (!toPatch.length && !toAdd.length && !toDelete.length && !pcMudou()){
     fecharFormCriterio(); mostrarToast('Nenhuma alteração para salvar.'); return;
   }
 
@@ -6803,10 +7101,11 @@ async function salvarCriterioLote(){
     await atualizarLinhasTabelaLote('Tolerancias_App', 'TabelaTolerancias', toPatch, token);
     await incluirLinhasTabelaLote('TabelaTolerancias', toAdd, token);
     await excluirLinhasTabelaLote('Tolerancias_App', 'TabelaTolerancias', toDelete, token);
+    var pcAviso = await pcSalvarDoForm(maquina, gramatura, cor, resina, token);   // parâmetros desta combinação
     await carregarTolerancias(token);
     await confirmarPatchesRecarregados(toPatch, function(){ return tolerancias; }, carregarTolerancias, token);
     fecharFormCriterio();
-    mostrarToast('Critérios salvos: ' + toAdd.length + ' criado(s), ' + toPatch.length + ' atualizado(s), ' + toDelete.length + ' removido(s).');
+    mostrarToast('Critérios salvos: ' + toAdd.length + ' criado(s), ' + toPatch.length + ' atualizado(s), ' + toDelete.length + ' removido(s).' + (pcAviso || ''));
   } catch (err) {
     erro('Falha de conexão: ' + err.message);
   }
@@ -6840,6 +7139,7 @@ async function excluirGrupo(i){
     var token = await getToken();
     await excluirLinhasTabelaLote('Tolerancias_App', 'TabelaTolerancias', indices, token);
     await carregarTolerancias(token);
+    await pcApagarChave(g.maquina, g.gramatura, g.cor, g.resina);   // parâmetros da combinação excluída
     mostrarToast('Critérios de ' + g.maquina + ' · ' + g.gramatura + ' · ' + g.cor + ' · ' + g.resina + ' removidos.');
   } catch (err) {
     mostrarToast('Falha de conexão: ' + err.message, true);
@@ -9372,7 +9672,7 @@ async function relPdfDoRegistro(processo, maquina, sessoes, destaque) {
 /* ---- justificativa por parâmetro no check list ---- */
 function justEstado(proc) { LM.just = LM.just || {}; return LM.just[proc] = LM.just[proc] || {}; }
 function justHtml(proc, p) {
-  return '<div class="lm-just" data-jp="' + escHtml(p) + '"><label>Justificativa — ' + escHtml(p) + '</label><textarea rows="2" placeholder="Por que este parâmetro está fora do critério?" oninput="justSet(\'' + proc + '\',this)">' + escHtml(justEstado(proc)[p] || '') + '</textarea></div>';
+  return '<div class="lm-just" data-jp="' + escHtml(p) + '"><label>Justificativa — ' + escHtml(proc === 'injecao' && typeof lmRotulo === 'function' ? lmRotulo(p) : p) + '</label><textarea rows="2" placeholder="Por que este parâmetro está fora do critério?" oninput="justSet(\'' + proc + '\',this)">' + escHtml(justEstado(proc)[p] || '') + '</textarea></div>';
 }
 function justSet(proc, ta) { justEstado(proc)[ta.closest('[data-jp]').getAttribute('data-jp')] = ta.value; }
 function justSync(proc, row, p, status) {
@@ -9383,7 +9683,7 @@ function justSync(proc, row, p, status) {
 function justHtmlConferencia(c) {   // cada parâmetro fora aparece uma vez: valor, critério e a caixa da justificativa logo abaixo
   const est = justEstado(c.processo);
   return '<div class="lmc-justs"><span class="lmc-jdica">Justifique cada parâmetro fora (obrigatório)</span>' + c.foras.map(function(x) {
-    return '<div class="lmc-jit" data-jp="' + escHtml(x.parametro) + '"><div class="dm-frow"><span>' + escHtml(x.parametro) + '</span><span class="v">' + escHtml(x.valor) + '</span><span class="f">' + escHtml(x.tol ? textoLimite(x.tol.valor_min, x.tol.valor_max) : '') + '</span></div>' +
+    return '<div class="lmc-jit" data-jp="' + escHtml(x.parametro) + '"><div class="dm-frow"><span>' + escHtml(x.rotulo || x.parametro) + '</span><span class="v">' + escHtml(x.valor) + '</span><span class="f">' + escHtml(x.tol ? textoLimite(x.tol.valor_min, x.tol.valor_max) : '') + '</span></div>' +
       '<textarea rows="2" placeholder="Justificativa" aria-label="Justificativa de ' + escHtml(x.parametro) + '" oninput="justSet(\'' + c.processo + '\',this)">' + escHtml(est[x.parametro] || '') + '</textarea></div>';
   }).join('') + '<p class="just-erro" id="lmcErro" hidden></p></div>';
 }
