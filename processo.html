@@ -1126,6 +1126,7 @@
   .num-aviso{grid-column:1/-1;color:var(--danger);font-size:12px;font-weight:600;margin-top:4px}
   .prow input.num-erro{border-color:var(--danger) !important;box-shadow:0 0 0 3px var(--danger-bg)}
   .crit-atualizado{white-space:nowrap;font-variant-numeric:tabular-nums}.crit-hora{color:var(--text-dim)}
+  .cav-barra{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}.cav-botoes{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
 </style>
 </head>
 <body>
@@ -1149,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 30/11/2026 16:05</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 01/12/2026 15:19</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1207,7 +1208,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>30/11/2026 16:05</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>01/12/2026 15:19</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1358,22 +1359,28 @@
 
       <div class="card" style="margin-top:16px;">
         <div class="crit-toolbar" style="margin-bottom:10px;">
-          <p class="note" style="margin:0;max-width:640px;">Critérios de <strong>Percurso</strong>, <strong>Comprimento do shotpot</strong> e <strong>Número de batidas (set)</strong> — esses 3 parâmetros não têm um único Mínimo/Máximo por Máquina+Gramatura+Resina: o critério muda de acordo com quantas <strong>Cavidades ativas</strong> a máquina está usando naquele horário (mesmo valor pra qualquer Cor/Resina dessa Gramatura). Essa lista é só de leitura aqui.</p>
+          <p class="note" style="margin:0;max-width:640px;">Critérios de <strong>Percurso</strong>, <strong>Comprimento do shotpot</strong> e <strong>Número de batidas (set)</strong> — esses 3 parâmetros não têm um único Mínimo/Máximo por Máquina+Gramatura+Resina: o critério muda de acordo com quantas <strong>Cavidades ativas</strong> a máquina está usando naquele horário (mesmo valor pra qualquer Cor/Resina dessa Gramatura).</p>
         </div>
-        <div class="field" style="max-width:360px;margin-bottom:12px;">
-          <label>Máquina + Gramatura</label>
-          <select id="cavSeletorCombo" onchange="desenharTabelaCavidade()"></select>
+        <div class="cav-barra">
+          <div class="field" style="max-width:360px;margin-bottom:0;flex:1;min-width:220px;">
+            <label>Máquina + Gramatura</label>
+            <select id="cavSeletorCombo" onchange="desenharTabelaCavidade()"></select>
+          </div>
+          <div class="cav-botoes">
+            <button class="btn btn-outline" type="button" id="cavBtnNova" onclick="cavDlgNova()">+ Nova máquina / gramatura</button>
+            <button class="btn btn-accent" type="button" id="cavBtnIncluir" onclick="cavDlgIncluir()">+ Incluir cavidade</button>
+          </div>
         </div>
         <div class="widetablewrap">
           <table class="widetable" id="cavTable" style="white-space:normal;width:100%;">
             <thead><tr>
               <th>Cavidades ativas</th><th>Percurso mín</th><th>Percurso máx</th>
-              <th>Shotpot mín</th><th>Shotpot máx</th><th>Batidas (set)</th>
+              <th>Shotpot mín</th><th>Shotpot máx</th><th>Batidas (set)</th><th>Ações</th>
             </tr></thead>
             <tbody id="cavBody"></tbody>
           </table>
         </div>
-        <p class="note" id="cavVazio" hidden>Nenhum critério por cavidade cadastrado.</p>
+        <p class="note" id="cavVazio" hidden>Nenhum critério por cavidade cadastrado ainda — use "+ Nova máquina / gramatura".</p>
       </div>
 
     </div>
@@ -4858,6 +4865,171 @@ function lmRotulo(p) { return (LM.rotulos && LM.rotulos[p]) || p; }
   document.head.appendChild(css);
 })();
 
+/* =============================================================================
+   Critérios por cavidade ativa — editar, incluir e excluir (Cleber, 01/12/2026)
+   Cada quantidade de cavidades = até 3 linhas na lista de critérios (Percurso, Comprimento do shotpot e
+   Número de batidas), com a coluna cavidade_ativa preenchida. Batidas (set) é valor único (mín = máx).
+   Linha nova: Cor e Resina em branco (vale para qualquer Cor/Resina da gramatura), igual às importadas dos POPs.
+   ============================================================================= */
+const CAV_PARAMS = [
+  { id: 'Percurso', rot: 'Percurso', duplo: true },
+  { id: 'Comprimento do shotpot', rot: 'Shotpot', duplo: true },
+  { id: 'Número de batidas (set)', rot: 'Batidas (set)', duplo: false }
+];
+var CAVED = { ocupado: false };
+
+function cavGrupoSel() { var sel = document.getElementById('cavSeletorCombo'); return sel ? cavGruposAtuais[Number(sel.value)] : null; }
+function cavLinhasDe(maquina, gramatura, cav, idParam) {
+  var nCav = paraNumero(cav), chaveP = idParam ? norm(pNome(idParam)) : null;
+  return tolerancias.filter(function(t) {
+    if (t.processo && t.processo !== 'Injeção') return false;
+    if (!t.cavidade_ativa || t._maquina !== norm(maquina) || t._gramatura !== norm(gramatura)) return false;
+    if (paraNumero(t.cavidade_ativa) !== nCav) return false;
+    return !chaveP || t._parametro === chaveP;
+  });
+}
+function cavSelecionar(maquina, gramatura) {
+  var sel = document.getElementById('cavSeletorCombo'); if (!sel) return;
+  var i = cavGruposAtuais.findIndex(function(g) { return norm(g.maquina) === norm(maquina) && norm(g.gramatura) === norm(gramatura); });
+  if (i > -1) { sel.value = String(i); desenharTabelaCavidade(); }
+}
+function cavCampos(v) {
+  var n = function(id, rot, val) { return '<div class="mm-fld" style="flex:1"><label for="' + id + '">' + rot + '</label><input type="text" id="' + id + '" inputmode="decimal" placeholder="sem critério" value="' + escHtml(val || '') + '"></div>'; };
+  return '<div class="mm-fld"><label for="cavN">Cavidades ativas</label><input type="text" id="cavN" inputmode="numeric" value="' + escHtml(v.cav || '') + '"></div>' +
+    '<div style="display:flex;gap:12px">' + n('cavPmin', 'Percurso mín', v.pmin) + n('cavPmax', 'Percurso máx', v.pmax) + '</div>' +
+    '<div style="display:flex;gap:12px">' + n('cavSmin', 'Shotpot mín', v.smin) + n('cavSmax', 'Shotpot máx', v.smax) + '</div>' +
+    n('cavB', 'Batidas (set)', v.bat);
+}
+// Lê e valida os campos da janela. Devolve { erro } ou { cav, vals: [[min,max] x3] }
+function cavLer(f) {
+  var g = function(id) { return f.querySelector('#' + id).value.trim(); };
+  var cav = g('cavN');
+  if (!/^\d+$/.test(cav) || Number(cav) <= 0) return { erro: 'Cavidades ativas precisa ser um número inteiro maior que zero.' };
+  var vals = [[g('cavPmin'), g('cavPmax')], [g('cavSmin'), g('cavSmax')], [g('cavB'), g('cavB')]];
+  for (var i = 0; i < vals.length; i++) {
+    var mn = vals[i][0], mx = vals[i][1], rot = CAV_PARAMS[i].rot;
+    if ((mn && isNaN(paraNumero(mn))) || (mx && isNaN(paraNumero(mx)))) return { erro: rot + ' precisa ser número.' };
+    if (mn && mx && paraNumero(mn) > paraNumero(mx)) return { erro: 'Em ' + rot + ', o mínimo não pode ser maior que o máximo.' };
+  }
+  if (!vals.some(function(v) { return v[0] || v[1]; })) return { erro: 'Preencha pelo menos um critério (Percurso, Shotpot ou Batidas).' };
+  return { cav: String(Number(cav)), vals: vals };
+}
+// Grava uma quantidade de cavidades: atualiza, inclui ou remove as linhas dos 3 parâmetros
+async function cavGravar(maquina, gramatura, cavAntiga, dados) {
+  var token = await getToken();
+  await garantirColunaCavidade(token);
+  var toPatch = [], toAdd = [], toDel = [];
+  CAV_PARAMS.forEach(function(cp, i) {
+    var nome = pNome(cp.id), mn = dados.vals[i][0], mx = dados.vals[i][1];
+    var exist = cavAntiga ? cavLinhasDe(maquina, gramatura, cavAntiga, cp.id) : [];
+    var t = exist[0];
+    exist.slice(1).forEach(function(x) { toDel.push(x._index); });   // linha repetida: fica uma só
+    if (!mn && !mx) { if (t) toDel.push(t._index); return; }
+    if (t) toPatch.push({ index: t._index, linha: ['Injeção', t.maquina, t.gramatura, t.cor || '', t.resina || '', nome, mn || null, mx || null, true, dados.cav] });
+    else toAdd.push(['Injeção', maquina, gramatura, '', '', nome, mn || null, mx || null, true, dados.cav]);
+  });
+  await atualizarLinhasTabelaLote('Tolerancias_App', 'TabelaTolerancias', toPatch, token);
+  await incluirLinhasTabelaLote('TabelaTolerancias', toAdd, token);
+  await excluirLinhasTabelaLote('Tolerancias_App', 'TabelaTolerancias', toDel.sort(function(a, b) { return b - a; }), token);
+  await carregarTolerancias(token);
+  cavSelecionar(maquina, gramatura);
+}
+async function cavExecutar(f, botao, txt, acao) {
+  var erroEl = f.querySelector('.mm-erro');
+  if (CAVED.ocupado) return;
+  CAVED.ocupado = true; f._salvando = true; botao.disabled = true; botao.textContent = 'Salvando…'; erroEl.hidden = true;
+  try {
+    var msg = await acao();
+    if (msg && msg.erro) { erroEl.textContent = msg.erro; erroEl.hidden = false; return; }
+    f._salvando = false; f._fechar();
+    if (msg && msg.ok) mostrarToast(msg.ok);
+  } catch (e) { erroEl.textContent = 'Falha ao salvar: ' + ((e && e.message) || e); erroEl.hidden = false; }
+  finally { CAVED.ocupado = false; f._salvando = false; botao.disabled = false; botao.textContent = txt; }
+}
+function cavRodape(txt) { return '<div class="mm-erro" hidden></div><div class="mm-rodape"><button class="btn btn-outline" type="button" data-fechar>Cancelar</button><button class="btn btn-accent" type="submit" id="cavSalvar">' + txt + '</button></div>'; }
+function cavRepetida(maquina, gramatura, cav, ignorar) {
+  return paraNumero(cav) !== paraNumero(ignorar) && cavLinhasDe(maquina, gramatura, cav).length > 0;
+}
+
+function cavDlgEditar(ci) {
+  var g = cavGrupoSel(); if (!g) return;
+  var cav = g.ordemCav[ci]; if (cav === undefined) return;
+  var p = g.porCavidade[cav] || {}, pv = function(id) { return p[pNome(id)] || {}; };
+  var f = mmModal('<h3>Editar cavidade — ' + escHtml(g.maquina) + ' · ' + escHtml(g.gramatura) + '</h3>' +
+    cavCampos({ cav: cav, pmin: pv('Percurso').min, pmax: pv('Percurso').max, smin: pv('Comprimento do shotpot').min, smax: pv('Comprimento do shotpot').max, bat: pv('Número de batidas (set)').min || pv('Número de batidas (set)').max }) +
+    '<p class="note" style="margin:0">Vale para qualquer Cor/Resina da ' + escHtml(g.maquina) + ' · ' + escHtml(g.gramatura) + '. Campo em branco = sem critério para aquele parâmetro.</p>' + cavRodape('Salvar'));
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var d = cavLer(f);
+    cavExecutar(f, f.querySelector('#cavSalvar'), 'Salvar', async function() {
+      if (d.erro) return d;
+      if (cavRepetida(g.maquina, g.gramatura, d.cav, cav)) return { erro: 'Já existe a linha de ' + d.cav + ' cavidades nesta máquina/gramatura. Edite ela ou escolha outro número.' };
+      await cavGravar(g.maquina, g.gramatura, cav, d);
+      return { ok: 'Cavidade ' + d.cav + ' salva (' + g.maquina + ' · ' + g.gramatura + ').' };
+    });
+  });
+}
+function cavDlgIncluir() {
+  var g = cavGrupoSel();
+  if (!g) { mostrarToast('Escolha uma máquina/gramatura ou use "+ Nova máquina / gramatura".', true); return; }
+  var f = mmModal('<h3>Incluir cavidade — ' + escHtml(g.maquina) + ' · ' + escHtml(g.gramatura) + '</h3>' + cavCampos({}) +
+    '<p class="note" style="margin:0">Vale para qualquer Cor/Resina da ' + escHtml(g.maquina) + ' · ' + escHtml(g.gramatura) + '. Campo em branco = sem critério para aquele parâmetro.</p>' + cavRodape('Incluir'));
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var d = cavLer(f);
+    cavExecutar(f, f.querySelector('#cavSalvar'), 'Incluir', async function() {
+      if (d.erro) return d;
+      if (cavRepetida(g.maquina, g.gramatura, d.cav, null)) return { erro: 'Já existe a linha de ' + d.cav + ' cavidades nesta máquina/gramatura. Use o Editar dela.' };
+      await cavGravar(g.maquina, g.gramatura, null, d);
+      return { ok: 'Cavidade ' + d.cav + ' incluída (' + g.maquina + ' · ' + g.gramatura + ').' };
+    });
+  });
+}
+function cavDlgNova() {
+  var opc = function(chave) { return (listas[chave] || []).slice().sort(function(a, b) { return a.valor.localeCompare(b.valor, 'pt-BR', { numeric: true }); })
+    .map(function(i) { return '<option>' + escHtml(i.valor) + '</option>'; }).join(''); };
+  var f = mmModal('<h3>Nova máquina / gramatura</h3>' +
+    '<div style="display:flex;gap:12px"><div class="mm-fld" style="flex:1"><label for="cavMaq">Máquina</label><select id="cavMaq"><option value="">Selecione…</option>' + opc('maquinas') + '</select></div>' +
+    '<div class="mm-fld" style="flex:1"><label for="cavGram">Gramatura</label><select id="cavGram"><option value="">Selecione…</option>' + opc('gramaturas') + '</select></div></div>' +
+    cavCampos({}) + '<p class="note" style="margin:0">Começa com a primeira quantidade de cavidades; as outras entram pelo "+ Incluir cavidade".</p>' + cavRodape('Incluir'));
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var maq = f.querySelector('#cavMaq').value, gram = f.querySelector('#cavGram').value, d = cavLer(f);
+    cavExecutar(f, f.querySelector('#cavSalvar'), 'Incluir', async function() {
+      if (!maq || !gram) return { erro: 'Escolha a máquina e a gramatura.' };
+      if (d.erro) return d;
+      if (cavGruposAtuais.some(function(x) { return norm(x.maquina) === norm(maq) && norm(x.gramatura) === norm(gram); })) {
+        cavSelecionar(maq, gram);
+        return { erro: maq + ' · ' + gram + ' já tem tabela. Feche esta janela e use "+ Incluir cavidade".' };
+      }
+      await cavGravar(maq, gram, null, d);
+      return { ok: maq + ' · ' + gram + ' cadastrada com ' + d.cav + ' cavidades.' };
+    });
+  });
+}
+// Excluir: dois cliques (o primeiro vira "Confirmar?" por 3 s), igual ao Excluir das combinações
+async function cavExcluir(botao, ci) {
+  var g = cavGrupoSel(); if (!g) return;
+  var cav = g.ordemCav[ci];
+  if (botao.dataset.confirmando !== '1') {
+    botao.dataset.confirmando = '1'; botao.textContent = 'Confirmar?';
+    botao._t = setTimeout(function() { botao.dataset.confirmando = ''; botao.textContent = 'Excluir'; }, 3000);
+    return;
+  }
+  clearTimeout(botao._t); botao.disabled = true; botao.textContent = 'Excluindo…';
+  try {
+    var token = await getToken();
+    var idx = cavLinhasDe(g.maquina, g.gramatura, cav).map(function(t) { return t._index; }).sort(function(a, b) { return b - a; });
+    await excluirLinhasTabelaLote('Tolerancias_App', 'TabelaTolerancias', idx, token);
+    await carregarTolerancias(token);
+    cavSelecionar(g.maquina, g.gramatura);
+    mostrarToast('Cavidade ' + cav + ' excluída (' + g.maquina + ' · ' + g.gramatura + ').');
+  } catch (e) {
+    mostrarToast('Falha ao excluir: ' + ((e && e.message) || e), true);
+    botao.disabled = false; botao.textContent = 'Excluir'; botao.dataset.confirmando = '';
+  }
+}
+
 var DASH = { dias: 7, datas: null, maquinas: [], sel: null, trend: null, soFora: true, pin: {} };
 
 function dmFmtData(d){ return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0'); }
@@ -6856,7 +7028,7 @@ function renderCriterios(){
 }
 
 // ---- Critérios por cavidade ativa (Percurso / Comprimento do shotpot / Número de batidas) ----
-// Só leitura aqui — agrupa por Máquina+Gramatura,
+// Editável (cavedit.js) — agrupa por Máquina+Gramatura,
 // e dentro de cada combo por Cavidades ativas (uma linha por cavidade, com os 3 parâmetros
 // lado a lado). Ver buscarToleranciaCavidade/PARAMETROS_CAVIDADE_DEPENDENTE.
 function agruparToleranciasCavidade(){
@@ -6920,7 +7092,7 @@ function desenharTabelaCavidade(){
   tabela.style.display = '';
 
   function fmt(v){ return (v === undefined || v === null || v === '') ? '—' : v; }
-  corpo.innerHTML = g.ordemCav.map(function(cav){
+  corpo.innerHTML = g.ordemCav.map(function(cav, ci){
     var p = g.porCavidade[cav];
     var percurso = (p[pNome('Percurso')]) || {};
     var shotpot = (p[pNome('Comprimento do shotpot')]) || {};
@@ -6930,6 +7102,7 @@ function desenharTabelaCavidade(){
       '<td>'+fmt(percurso.min)+'</td><td>'+fmt(percurso.max)+'</td>' +
       '<td>'+fmt(shotpot.min)+'</td><td>'+fmt(shotpot.max)+'</td>' +
       '<td>'+fmt(batidas.min)+'</td>' +
+      '<td class="crit-actioncell"><button class="crit-btn-mini" type="button" onclick="cavDlgEditar('+ci+')">Editar</button><button class="crit-btn-mini excluir" type="button" onclick="cavExcluir(this,'+ci+')">Excluir</button></td>' +
     '</tr>';
   }).join('');
 }
