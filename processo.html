@@ -1113,7 +1113,7 @@
   .lm-modo-parada .lm-parada{border-style:solid;border-color:var(--parada);background:rgba(84,110,138,.12)}
   .lm-parada-box{margin:0 0 14px}.lm-opc{text-transform:none;letter-spacing:0;color:var(--fg-faint);font-weight:400}
   .lm-modo-parada .legend,.lm-modo-parada .lm-sec-param,.lm-modo-parada #lmParamsInjecao,.lm-modo-parada #lmParamsSopro,
-  .lm-modo-parada .field:has(#lmGramaturaI),.lm-modo-parada .field:has(#lmCorI),.lm-modo-parada .field:has(#lmResinaI),.lm-modo-parada .field:has(#lmFrascoS){display:none}
+  .lm-modo-parada .field:has(#lmGramaturaI),.lm-modo-parada .field:has(#lmCorI),.lm-modo-parada .field:has(#lmResinaI),.lm-modo-parada .field:has(#lmFrascoS),.lm-modo-parada .field:has(#lmVolumeS),.lm-modo-parada .field:has(#lmGramaturaS),.lm-modo-parada .field:has(#lmCorS){display:none}
   .lm-parada-conf{border-left:4px solid var(--parada);background:rgba(84,110,138,.12);border-radius:0 10px 10px 0;padding:10px 12px;display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
   .lm-parada-conf b{color:var(--parada)}
   .dm-paradabox{border:1px solid var(--parada);border-radius:10px;padding:10px 12px;background:rgba(84,110,138,.10);display:flex;flex-direction:column;gap:4px}
@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 01/12/2026 15:19</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 08/12/2026 14:04</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1208,7 +1208,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>01/12/2026 15:19</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>08/12/2026 14:04</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1664,6 +1664,11 @@
             <div class="lista-chips" id="listaChips_frascos"></div>
           </div>
           <div class="lista-col">
+            <h4>Volumes</h4>
+            <div class="lista-add"><input type="text" id="listaInput_volumesSopro" placeholder="ex.: 600 mL" onkeydown="if(event.key==='Enter') adicionarItemLista('volumesSopro')"><button type="button" id="listaBtnAdd_volumesSopro" onclick="adicionarItemLista('volumesSopro')">+</button></div>
+            <div class="lista-chips" id="listaChips_volumesSopro"></div>
+          </div>
+          <div class="lista-col">
             <h4>Operadores</h4>
             <div class="lista-add"><input type="text" id="listaInput_operadoresSopro" placeholder="ex.: Vagner" onkeydown="if(event.key==='Enter') adicionarItemLista('operadoresSopro')"><button type="button" id="listaBtnAdd_operadoresSopro" onclick="adicionarItemLista('operadoresSopro')">+</button></div>
             <div class="lista-chips" id="listaChips_operadoresSopro"></div>
@@ -1672,9 +1677,13 @@
         <p class="note" style="margin:10px 0 0;">Use os nomes de máquina exatamente como no Registro do Check List: <strong>Multipet 1, Multipet 2, SB01, Unipet 1</strong> — são eles que definem quais parâmetros (Sopradora/Rotuladora/Ensacadeira) aparecem no cadastro de critério abaixo.</p>
       </div>
 
+      <div class="card" id="psSepCard" style="margin-bottom:16px;" hidden></div>
+      <div class="card" id="psCard" style="margin-bottom:16px;" hidden></div>
+      <div class="card" id="psImpCard" style="margin-bottom:16px;" hidden></div>
+
       <div class="card" style="margin-bottom:16px;">
         <div class="crit-toolbar">
-          <p class="note" style="margin:0;max-width:520px;">Critérios de mínimo/máximo por Máquina + Gramatura + Cor + Frasco, seguindo a mesma lógica da Injeção — só que os parâmetros mudam de acordo com a máquina escolhida.</p>
+          <p class="note" style="margin:0;max-width:520px;">Critérios de mínimo/máximo por Máquina + Frasco + Volume (os parâmetros são os da máquina; cada um pode ser Principal ou Referência).</p>
           <div style="display:flex;gap:10px;">
             <button class="btn btn-outline" id="btnAtualizarCriteriosSopro" onclick="atualizarCriteriosSopro()">Atualizar critérios</button>
             <button class="btn btn-accent" id="btnNovoCriterioSopro" onclick="abrirFormNovoCriterioSopro()">+ Novo critério</button>
@@ -1687,8 +1696,8 @@
         <div class="widetablewrap">
           <table class="widetable" id="criteriosTableSopro" style="white-space:normal;width:100%;">
             <thead><tr>
-              <th>Máquina</th><th>Gramatura</th><th>Cor</th><th>Frasco</th><th>Parâmetros cadastrados</th>
-              <th>Status</th><th>Ações</th>
+              <th>Máquina</th><th>Frasco</th><th>Volume</th><th>Parâmetros cadastrados</th>
+              <th>Atualizado em</th><th>Status</th><th>Ações</th>
             </tr></thead>
             <tbody id="criteriosBodySopro"></tbody>
           </table>
@@ -1704,14 +1713,13 @@
         <p class="note" id="critFormDescSopro" style="margin-bottom:16px;"></p>
 
         <div class="sectiontitle">Identificação</div>
-        <div class="grid-4" style="margin-bottom:6px;">
+        <div class="grid-3" style="margin-bottom:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;">
           <div class="field"><label>Máquina</label><select id="critMaquinaSopro" onchange="aoTrocarMaquinaCriterioSopro()"></select></div>
-          <div class="field"><label>Gramatura</label><select id="critGramaturaSopro"></select></div>
-          <div class="field"><label>Cor</label><select id="critCorSopro"></select></div>
           <div class="field"><label>Frasco</label><select id="critFrascoSopro"></select></div>
+          <div class="field"><label>Volume</label><select id="critVolumeSopro"></select></div>
         </div>
-        <p class="note" id="critAvisoListaVaziaSopro" style="color:var(--warn);display:none;">Cadastre pelo menos um valor em Máquinas, Gramaturas, Cores e Frascos (acima, na lista) antes de criar um critério.</p>
-        <p class="note" id="critAvisoMaquinaDesconhecidaSopro" style="color:var(--warn);display:none;">Essa máquina não tem parâmetros de Sopro cadastrados no sistema — confira o nome (Multipet 1, Multipet 2, SB01 ou Unipet 1).</p>
+        <p class="note" id="critAvisoListaVaziaSopro" style="color:var(--warn);display:none;">Cadastre pelo menos um Frasco e um Volume (acima, nas listas) e tenha uma máquina com parâmetros antes de criar um critério.</p>
+        <p class="note" id="critAvisoMaquinaDesconhecidaSopro" style="color:var(--warn);display:none;">Essa máquina ainda não tem parâmetros — cadastre em "Parâmetros por máquina (Sopro)".</p>
 
         <div class="sectiontitle">Parâmetros — mínimo / máximo</div>
         <div id="critParamRowsSopro"></div>
@@ -1847,6 +1855,9 @@
             <div class="field"><label>Máquina</label><select id="lmMaquinaS" onchange="lmTrocarMaquinaSopro()"></select></div>
             <div class="field"><label for="lmResponsavelS">Responsável</label><input id="lmResponsavelS" list="lmOperadoresS" autocomplete="off" placeholder="Digite o nome do operador"><datalist id="lmOperadoresS"></datalist></div>
             <div class="field"><label>Frasco</label><select id="lmFrascoS" onchange="lmRenderSopro()"></select></div>
+            <div class="field"><label>Volume</label><select id="lmVolumeS" onchange="LM.volumeSopro=this.value;lmRenderSopro()"></select></div>
+            <div class="field"><label>Gramatura</label><select id="lmGramaturaS" onchange="LM.gramaturaSopro=this.value"></select></div>
+            <div class="field"><label>Cor</label><select id="lmCorS" onchange="LM.corSopro=this.value"></select></div>
             <div class="field"><label>Lançado em</label><input id="lmAgoraS" readonly></div>
           </div>
 
@@ -1908,7 +1919,7 @@ const LISTS_TABELAS = [
   { tabela: 'TabelaTolerancias', aba: 'Tolerancias_App', nome: 'Critérios Injeção',
     padrao: ['processo','maquina','gramatura','cor','resina','parametro','valor_min','valor_max','ativo','cavidade_ativa'] },
   { tabela: 'TabelaTolerancias_Sopro', aba: 'Tolerancias_App_Sopro', nome: 'Critérios Sopro',
-    padrao: ['maquina','gramatura','cor','frasco','parametro','valor_min','valor_max','ativo'] },
+    padrao: ['maquina','gramatura','cor','frasco','parametro','valor_min','valor_max','ativo','volume','tipo'] },
   { tabela: 'TabelaListas', aba: 'Listas_App', nome: 'Listas Injeção', padrao: ['tipo','valor'] },
   { tabela: 'TabelaListas_Sopro', aba: 'Listas_App_Sopro', nome: 'Listas Sopro', padrao: ['tipo','valor'] }
 ];
@@ -2136,7 +2147,7 @@ function lstItemParaLinhas(t, f) {
   }
   return entradas.map(function(e) {
     return cols.map(function(campo) {
-      if (campo === 'parametro') return t.tabela === 'TabelaRegistrosInjecao' ? pAtual(lstTxt(e[0])) : lstTxt(e[0]);
+      if (campo === 'parametro') return t.tabela === 'TabelaRegistrosInjecao' ? pAtual(lstTxt(e[0])) : t.tabela === 'TabelaRegistrosSopro' ? psAtual(f.maquina, lstTxt(e[0])) : lstTxt(e[0]);
       if (campo === 'valor_medido') return e.length > 4 ? lstTxt(e[4]) : (f[e[0]] == null ? '' : f[e[0]]);
       if (campo === 'tolerancia_min_aplicada') return lstTxt(e[1]);
       if (campo === 'tolerancia_max_aplicada') return lstTxt(e[2]);
@@ -2609,20 +2620,20 @@ let tolerancias = []; // { maquina, gramatura, cor, resina, parametro, valor_min
 // no cadastro de Critérios e servem de referência pra destacar nome divergente no Carregar
 // Dados. Guardadas na TabelaListas (tipo/valor). Injeção e Sopro têm listas 100% separadas
 // (chaves/tipos próprios) — nada de um processo aparece nas telas do outro.
-let listas = { maquinas: [], gramaturas: [], cores: [], resinas: [], operadores: [], maquinasSopro: [], gramaturasSopro: [], coresSopro: [], frascos: [], operadoresSopro: [] }; // cada item: { valor, _index }
+let listas = { maquinas: [], gramaturas: [], cores: [], resinas: [], operadores: [], maquinasSopro: [], gramaturasSopro: [], coresSopro: [], frascos: [], volumesSopro: [], operadoresSopro: [] }; // cada item: { valor, _index }
 const LISTA_TIPO_PARA_CHAVE = {
   maquinasInjecao:'maquinas', gramaturas:'gramaturas', cores:'cores', resinas:'resinas', operadoresInjecao:'operadores',
-  maquinasSopro:'maquinasSopro', gramaturasSopro:'gramaturasSopro', coresSopro:'coresSopro', frascosSopro:'frascos', operadoresSopro:'operadoresSopro'
+  maquinasSopro:'maquinasSopro', gramaturasSopro:'gramaturasSopro', coresSopro:'coresSopro', frascosSopro:'frascos', volumesSopro:'volumesSopro', operadoresSopro:'operadoresSopro'
 };
 const LISTA_CHAVE_PARA_TIPO = {
   maquinas:'maquinasInjecao', gramaturas:'gramaturas', cores:'cores', resinas:'resinas', operadores:'operadoresInjecao',
-  maquinasSopro:'maquinasSopro', gramaturasSopro:'gramaturasSopro', coresSopro:'coresSopro', frascos:'frascosSopro', operadoresSopro:'operadoresSopro'
+  maquinasSopro:'maquinasSopro', gramaturasSopro:'gramaturasSopro', coresSopro:'coresSopro', frascos:'frascosSopro', volumesSopro:'volumesSopro', operadoresSopro:'operadoresSopro'
 };
 // Qual chave de lista mora em qual planilha/tabela — Sopro tem sua própria aba/tabela
 // (Listas_App_Sopro / TabelaListas_Sopro), separada da Listas_App da Injeção.
 const LISTA_CHAVE_PARA_TABELA = {
   maquinas:'injecao', gramaturas:'injecao', cores:'injecao', resinas:'injecao', operadores:'injecao',
-  maquinasSopro:'sopro', gramaturasSopro:'sopro', coresSopro:'sopro', frascos:'sopro', operadoresSopro:'sopro'
+  maquinasSopro:'sopro', gramaturasSopro:'sopro', coresSopro:'sopro', frascos:'sopro', volumesSopro:'sopro', operadoresSopro:'sopro'
 };
 const TABELA_LISTAS_INJECAO = { worksheet:'Listas_App', tabela:'TabelaListas' };
 const TABELA_LISTAS_SOPRO = { worksheet:'Listas_App_Sopro', tabela:'TabelaListas_Sopro' };
@@ -2708,14 +2719,15 @@ const PARAMETROS_SOPRO = {
     'Ensacadeira': ['Tempo segurador','Tempo separador 1','Tempo separador 2','Tempo gargalo','Tempo alarme'],
   },
 };
-PARAMETROS_SOPRO['Multipet 2'] = PARAMETROS_SOPRO['Multipet 1'];
+PARAMETROS_SOPRO['Multipet 2'] = JSON.parse(JSON.stringify(PARAMETROS_SOPRO['Multipet 1']));   // separadas (08/12/2026)
+Object.keys(PARAMETROS_SOPRO).forEach(function(k){ var sp = PARAMETROS_SOPRO[k]['Sopradora']; if (sp && sp.indexOf('Cadência') < 0) sp.unshift('Cadência'); });   // Cadência em todas
 
 // Registros_Sopro: 'frasco' já foi adicionado pelo Cleber como última coluna (coluna L).
 // 'gramatura' e 'cor' são as próximas duas colunas que ainda faltam criar na planilha de
 // verdade (identificação do Sopro passou a ser Máquina + Gramatura + Cor + Frasco, igual à
 // Injeção) — bastam dois cabeçalhos novos, "gramatura" e depois "cor", nas células seguintes
 // (M e N) pra tabela TabelaRegistrosSopro se estender sozinha, sem reordenar nada que já existe.
-const COLS_SOPRO = ['id_sessao','data','hora','maquina','responsavel','parametro','valor_medido','tolerancia_min_aplicada','tolerancia_max_aplicada','dentro_criterio','criado_em','frasco','gramatura','cor','justificativa'];
+const COLS_SOPRO = ['id_sessao','data','hora','maquina','responsavel','parametro','valor_medido','tolerancia_min_aplicada','tolerancia_max_aplicada','dentro_criterio','criado_em','frasco','gramatura','cor','justificativa','volume'];
 
 function norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' '); }
 function colLetterFromIndex(i){ return String.fromCharCode(65+i); }
@@ -4248,6 +4260,958 @@ var GRUPOS_PARAMETROS_INJECAO = [
 ];
 var HORARIOS_CHECKLIST = [8, 11, 14, 17, 20, 23, 2, 5]; // horários fixos do checklist FO500-011
 /* =============================================================================
+   SOPRO (Cleber, 08/12/2026)
+   1) Parâmetros por máquina — cada sopradora com a sua lista (renomear, excluir/restaurar, incluir,
+      ↑ ↓, grupo novo, copiar de outra máquina). Só o administrador.
+      Gravado na "CP Listas Sopro": tipo "paramSoproMaq", 1 linha por parâmetro de máquina personalizada,
+      valor JSON { m: máquina, id, n: nome, g: grupo, o: ordem, x: 1 = excluído, a: nomes antigos }.
+      Máquina sem linhas = lista padrão do sistema (PARAMETROS_SOPRO, com "Cadência").
+   2) Critérios do Sopro por Máquina + Frasco + Volume (sem Gramatura/Cor), com tipo Principal/Referência
+      (colunas "volume" e "tipo" na lista "CP Critérios Sopro").
+   3) Lista "Volumes" e separação única de "frasco + volume" dos frascos antigos.
+   4) Importar POPs do Sopro (.docx) com revisão antes de salvar.
+   5) Check list: Volume na identificação; critério por Máquina + Frasco + Volume, recalculado na hora.
+   ============================================================================= */
+const PS_TIPO = 'paramSoproMaq';
+const PS_GRUPOS_BASE = ['Sopradora', 'Rotuladora', 'Ensacadeira'];
+const PS_PADRAO = JSON.parse(JSON.stringify(PARAMETROS_SOPRO));
+const PS_COD_MAQ = { MULT1: 'Multipet 1', MULT2: 'Multipet 2', SBO01: 'SB01', SB01: 'SB01', UNIP1: 'Unipet 1' };
+var PS = { porMaq: {}, alias: {}, excl: {}, sel: '', ocupado: false, imp: { arqs: [], atual: -1 } };
+
+/* ---- utilidades ---- */
+function psChave(m) { return normMaquina(m); }
+function psN(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[–—]/g, '-').replace(/[^A-Z0-9%]+/g, ' ').trim(); }
+function psFr(s) { return psN(s); }
+function psTitulo(s) { s = String(s || '').trim().toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); }
+// Volume em mL (número) — "2.000 mL", "2000 mL", "2L", "1,5L", "500 ml"
+function psVolMl(s) {
+  var m = String(s || '').replace(/\s+/g, '').toLowerCase().match(/^(\d+(?:[.,]\d+)*)(ml|l)?$/);
+  if (!m) return NaN;
+  var num = m[1], un = m[2] || 'ml', n;
+  if (un === 'l') n = parseFloat(num.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')) * 1000;
+  else n = parseFloat((/^\d{1,3}(\.\d{3})+$/.test(num) ? num.replace(/\./g, '') : num).replace(',', '.'));
+  return isNaN(n) ? NaN : Math.round(n);
+}
+function psVolFmt(ml) { return Number(ml).toLocaleString('pt-BR') + ' mL'; }
+function psVolChave(s) { var n = psVolMl(s); return isNaN(n) ? norm(s) : String(n); }
+// "Gini 2L" / "Água 510ml" / "Parede Reta (Mormai) 2L" -> { nome, volume } (null se não tiver volume no fim)
+function psSepararFrasco(s) {
+  var m = String(s || '').trim().match(/^(.*?)[\s\-–]*(\d+(?:[.,]\d+)*)\s*(ml|l)\s*$/i);
+  if (!m || !m[1].trim()) return null;
+  var ml = psVolMl(m[2] + m[3]); if (isNaN(ml)) return null;
+  return { nome: m[1].trim(), volume: psVolFmt(ml) };
+}
+function psAdmin() { return typeof regEhAdmin === 'function' && regEhAdmin(); }
+
+/* ---- parâmetros por máquina ---- */
+function psPadraoDe(m) {
+  var k = Object.keys(PS_PADRAO).filter(function(x) { return psChave(x) === psChave(m); })[0];
+  return k ? PS_PADRAO[k] : null;
+}
+function psPadraoItens(m) {
+  var g = psPadraoDe(m), out = [], o = 0;
+  if (g) Object.keys(g).forEach(function(gr) { g[gr].forEach(function(p) { out.push({ id: p, n: p, g: gr, o: o++, x: 0, a: [] }); }); });
+  return out;
+}
+function psItens(m) { var c = PS.porMaq[psChave(m)]; return c ? c.itens : psPadraoItens(m); }
+function psGruposOrdem(itens) {
+  var menor = {};
+  itens.forEach(function(i) { if (menor[i.g] === undefined || i.o < menor[i.g]) menor[i.g] = i.o; });
+  return Object.keys(menor).sort(function(a, b) { return menor[a] - menor[b]; });
+}
+function psMaquinas() {   // todas as máquinas conhecidas (padrão, personalizadas e as da lista)
+  var out = [], vis = {};
+  var add = function(n) { var k = psChave(n); if (!n || vis[k]) return; vis[k] = 1; out.push(n); };
+  Object.keys(PS_PADRAO).forEach(add);
+  Object.keys(PS.porMaq).forEach(function(k) { add(PS.porMaq[k].nome); });
+  ((typeof listas !== 'undefined' && listas.maquinasSopro) || []).forEach(function(i) { add(i.valor); });
+  return out.sort(function(a, b) { return String(a).localeCompare(String(b), 'pt-BR', { numeric: true, sensitivity: 'base' }); });
+}
+// Recria PARAMETROS_SOPRO (mesmo objeto) a partir das listas de cada máquina
+function psAplicar() {
+  Object.keys(PARAMETROS_SOPRO).forEach(function(k) { delete PARAMETROS_SOPRO[k]; });
+  var alias = {}, excl = {};
+  psMaquinas().forEach(function(m) {
+    var itens = psItens(m), k = psChave(m);
+    var at = itens.filter(function(i) { return !i.x; });
+    excl[k] = itens.filter(function(i) { return i.x; }).map(function(i) { return i.n; });
+    alias[k] = {};
+    itens.forEach(function(i) { [i.id].concat(i.a || []).forEach(function(v) { if (psN(v) !== psN(i.n)) alias[k][psN(v)] = i.n; }); });
+    if (!at.length) return;
+    var gr = {};
+    psGruposOrdem(at).forEach(function(g) { gr[g] = at.filter(function(i) { return i.g === g; }).sort(function(a, b) { return a.o - b.o; }).map(function(i) { return i.n; }); });
+    PARAMETROS_SOPRO[m] = gr;
+  });
+  PS.alias = alias; PS.excl = excl;
+}
+function psAtual(maquina, nome) { var A = PS.alias[psChave(maquina)]; return (A && A[psN(nome)]) || nome; }
+function psGruposMaq(maquina) {
+  var k = Object.keys(PARAMETROS_SOPRO).filter(function(x) { return psChave(x) === psChave(maquina); })[0];
+  return k ? PARAMETROS_SOPRO[k] : {};
+}
+function psListaPlana(maquina) {
+  var g = psGruposMaq(maquina), out = [];
+  Object.keys(g).forEach(function(gr) { g[gr].forEach(function(p) { out.push({ param: p, grupo: gr }); }); });
+  return out;
+}
+async function psCarregar() {
+  try {
+    if (!LST.listas.TabelaListas_Sopro) { psAplicar(); return; }
+    lstInvalidar('TabelaListas_Sopro');
+    var c = await lstColunas('TabelaListas_Sopro'), itens = await lstItens('TabelaListas_Sopro');
+    var it = c.ordem.indexOf('tipo'), iv = c.ordem.indexOf('valor'), porMaq = {};
+    itens.forEach(function(x) {
+      if (String(x.valores[it] || '').trim() !== PS_TIPO) return;
+      var v = null; try { v = JSON.parse(x.valores[iv]); } catch (e) { v = null; }
+      if (!v || !v.m || !v.n) return;
+      var k = psChave(v.m);
+      var p = porMaq[k] = porMaq[k] || { nome: v.m, itens: [] };
+      p.itens = p.itens.filter(function(i) { return i.id !== String(v.id || v.n); });   // repetido: vale o último
+      p.itens.push({ id: String(v.id || v.n), n: String(v.n), g: String(v.g || 'Sopradora'), o: Number(v.o) || 0, x: v.x ? 1 : 0, a: Array.isArray(v.a) ? v.a.map(String) : [], _id: x.id });
+    });
+    var antes = JSON.stringify(PS.alias);
+    PS.porMaq = porMaq; psAplicar();
+    if (JSON.stringify(PS.alias) !== antes) { lstInvalidar('TabelaRegistrosSopro'); }
+  } catch (e) { console.warn('[parâmetros do Sopro] ' + ((e && e.message) || e)); psAplicar(); }
+}
+function psCampos(c, m, i) {
+  var v = { m: m, id: i.id, n: i.n, g: i.g, o: i.o, x: i.x ? 1 : 0, a: (i.a || []).slice() }, t = JSON.stringify(v);
+  while (t.length > 255 && v.a.length) { v.a.shift(); t = JSON.stringify(v); }
+  if (t.length > 255) throw new Error('nome muito longo: "' + i.n + '"');
+  return lstCamposItem(c, { tipo: PS_TIPO, valor: t }, PS_TIPO);
+}
+async function psSalvar(m, novos, alterados, apagarIds) {
+  var c = await lstColunas('TabelaListas_Sopro'), lid = LST.listas.TabelaListas_Sopro;
+  if (novos && novos.length) await lstIncluirCampos('TabelaListas_Sopro', novos.map(function(i) { return psCampos(c, m, i); }));
+  if (alterados && alterados.length) await lstExecutarLotes(alterados.map(function(i) { return { method: 'PATCH', url: lstSite() + '/lists/' + lid + '/items/' + i._id + '/fields', body: psCampos(c, m, i) }; }));
+  if (apagarIds && apagarIds.length) await lstExcluirIds('TabelaListas_Sopro', apagarIds);
+  lstInvalidar('TabelaListas_Sopro');
+}
+// Máquina ainda na lista padrão: grava a lista dela antes da 1ª mudança
+async function psGarantirSeed(m) {
+  await psCarregar();
+  var k = psChave(m);
+  if (!PS.porMaq[k]) { var itens = psPadraoItens(m); if (itens.length) { await psSalvar(m, itens, []); await psCarregar(); } }
+  return PS.porMaq[k] || { nome: m, itens: [] };
+}
+async function psGarantirColunaReg(nome) {
+  try { if (LST.listas.TabelaRegistrosSopro) await lstAdicionarColuna('TabelaRegistrosSopro', nome); }
+  catch (e) { console.warn('[Sopro] coluna "' + nome + '": ' + ((e && e.message) || e)); }
+}
+function psNomeOcupado(m, nome, idProprio) {
+  var k = psN(nome);
+  var outro = psItens(m).filter(function(i) { return i.id !== idProprio && [i.n, i.id].concat(i.a || []).some(function(v) { return psN(v) === k; }); })[0];
+  if (!outro) return '';
+  return outro.x ? 'Já existe um parâmetro excluído com esse nome ("' + outro.n + '") nesta máquina. Restaure ele.' : (psN(outro.n) === k ? 'Já existe "' + outro.n + '" nesta máquina.' : 'Esse nome já foi usado antes por "' + outro.n + '" nesta máquina.');
+}
+
+/* ---- critérios do Sopro (Máquina + Frasco + Volume) ---- */
+const PS_TAB_CRIT = 'TabelaTolerancias_Sopro';
+async function carregarToleranciasSopro(token) {
+  try {
+    if (!LST.listas[PS_TAB_CRIT]) toleranciasSopro = [];
+    else {
+      lstInvalidar(PS_TAB_CRIT);
+      var c = await lstColunas(PS_TAB_CRIT), itens = await lstItens(PS_TAB_CRIT);
+      var g = function(x, n) { var i = c.ordem.indexOf(n); return i < 0 || x.valores[i] == null ? '' : String(x.valores[i]).trim(); };
+      toleranciasSopro = itens.map(function(x) {
+        var ativo = g(x, 'ativo');
+        return { maquina: g(x, 'maquina'), gramatura: g(x, 'gramatura'), cor: g(x, 'cor'), frasco: g(x, 'frasco'), volume: g(x, 'volume'), tipo: g(x, 'tipo'),
+          parametro: g(x, 'parametro'), valor_min: g(x, 'valor_min'), valor_max: g(x, 'valor_max'),
+          ativoFalso: ['false', 'FALSE', 'Não', 'NAO', '0'].indexOf(ativo) > -1, mod: x.mod || '',
+          _maquina: psChave(g(x, 'maquina')), _frasco: psFr(g(x, 'frasco')), _volume: psVolChave(g(x, 'volume')), _parametro: norm(g(x, 'parametro')), _id: x.id };
+      });
+    }
+  } catch (e) { console.error('Falha ao carregar critérios do Sopro:', e); toleranciasSopro = []; }
+  if (typeof renderCriteriosSopro === 'function') renderCriteriosSopro();
+}
+function psBuscarTol(maquina, frasco, volume, parametro) {
+  if (!maquina || !frasco || !volume) return null;
+  var km = psChave(maquina), kf = psFr(frasco), kv = psVolChave(volume), kp = norm(parametro);
+  for (var i = 0; i < toleranciasSopro.length; i++) {
+    var t = toleranciasSopro[i];
+    if (!t.ativoFalso && t._maquina === km && t._frasco === kf && t._volume === kv && t._parametro === kp) return t;
+  }
+  return null;
+}
+function psCritDe(maquina, frasco, volume) {
+  var km = psChave(maquina), kf = psFr(frasco), kv = psVolChave(volume);
+  return toleranciasSopro.filter(function(t) { return t._maquina === km && t._frasco === kf && t._volume === kv; });
+}
+async function psGarantirColunasCrit() {
+  var c = await lstColunas(PS_TAB_CRIT);
+  for (var n of ['volume', 'tipo']) if (!c.interno[n]) { await lstAdicionarColuna(PS_TAB_CRIT, n); c = await lstColunas(PS_TAB_CRIT); }
+  return c;
+}
+// adds: objetos de campos; patches: [{ _id, campos }]; dels: ids
+async function psCritGravar(adds, patches, dels) {
+  var c = await psGarantirColunasCrit(), lid = LST.listas[PS_TAB_CRIT];
+  if (adds.length) await lstIncluirCampos(PS_TAB_CRIT, adds.map(function(o) { return lstCamposItem(c, o, o.maquina); }));
+  if (patches.length) await lstExecutarLotes(patches.map(function(p) { return { method: 'PATCH', url: lstSite() + '/lists/' + lid + '/items/' + p._id + '/fields', body: lstCamposItem(c, p.campos, p.campos.maquina) }; }));
+  if (dels.length) await lstExcluirIds(PS_TAB_CRIT, dels);
+  lstInvalidar(PS_TAB_CRIT);
+}
+function psLinhaCrit(maquina, frasco, volume, param, mn, mx, tipo) {
+  return { maquina: maquina, gramatura: '', cor: '', frasco: frasco, volume: volume, parametro: param, valor_min: mn || '', valor_max: mx || '', ativo: true, tipo: tipo || '' };
+}
+// Grava o critério de uma combinação a partir de { param: { min, max, tipo } } — substitui o que existe
+async function psGravarCombinacao(maquina, frasco, volume, desejado, existentes) {
+  var porParam = {}; (existentes || psCritDe(maquina, frasco, volume)).forEach(function(t) { (porParam[t.parametro] = porParam[t.parametro] || []).push(t); });
+  var adds = [], patches = [], dels = [], n = { novo: 0, mudou: 0, saiu: 0 };
+  Object.keys(desejado).forEach(function(p) {
+    var d = desejado[p], ex = porParam[p] || [];
+    ex.slice(1).forEach(function(t) { dels.push(t._id); });
+    var t = ex[0];
+    if (!t) { adds.push(psLinhaCrit(maquina, frasco, volume, p, d.min, d.max, d.tipo)); n.novo++; return; }
+    if (String(t.valor_min) !== String(d.min || '') || String(t.valor_max) !== String(d.max || '') || String(t.tipo || '') !== String(d.tipo || '') || t.ativoFalso ||
+        t.maquina !== maquina || t.frasco !== frasco || t.volume !== volume || t.gramatura || t.cor) {
+      patches.push({ _id: t._id, campos: psLinhaCrit(maquina, frasco, volume, p, d.min, d.max, d.tipo) }); n.mudou++;
+    }
+  });
+  Object.keys(porParam).forEach(function(p) { if (!desejado[p]) porParam[p].forEach(function(t) { dels.push(t._id); n.saiu++; }); });
+  await psCritGravar(adds, patches, dels);
+  return n;
+}
+
+/* ---- telas de critério do Sopro ---- */
+function listaParametrosSopro(maquina) { var l = psListaPlana(maquina); return l.length ? l : null; }
+var criteriosGruposAtuaisSopro = [];
+function agruparToleranciasSopro() {
+  var grupos = {}, ordem = [];
+  toleranciasSopro.forEach(function(t) {
+    var chave = t._maquina + '|' + t._frasco + '|' + t._volume;
+    if (!grupos[chave]) { grupos[chave] = { maquina: t.maquina, frasco: t.frasco, volume: t.volume, itens: [] }; ordem.push(chave); }
+    grupos[chave].itens.push(t);
+  });
+  return ordem.map(function(c) { return grupos[c]; }).sort(function(a, b) {
+    return a.maquina.localeCompare(b.maquina, 'pt-BR', { numeric: true }) || a.frasco.localeCompare(b.frasco, 'pt-BR') || (psVolMl(a.volume) || 0) - (psVolMl(b.volume) || 0);
+  });
+}
+function psDataHora(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso), p = function(n) { return String(n).padStart(2, '0'); };
+  return isNaN(d) ? '—' : p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' <span class="crit-hora">' + p(d.getHours()) + ':' + p(d.getMinutes()) + '</span>';
+}
+function renderCriteriosSopro() {
+  var corpo = document.getElementById('criteriosBodySopro');
+  if (!corpo) return;
+  var vazio = document.getElementById('criteriosVazioSopro'), contagem = document.getElementById('criteriosContagemSopro'), tabela = document.getElementById('criteriosTableSopro');
+  criteriosGruposAtuaisSopro = agruparToleranciasSopro();
+  contagem.textContent = criteriosGruposAtuaisSopro.length + ' combinação(ões) com critérios cadastrados.';
+  vazio.hidden = criteriosGruposAtuaisSopro.length > 0;
+  tabela.style.display = criteriosGruposAtuaisSopro.length > 0 ? '' : 'none';
+  corpo.innerHTML = criteriosGruposAtuaisSopro.map(function(g, i) {
+    var ativos = g.itens.filter(function(t) { return !t.ativoFalso; }).length;
+    var statusTxt = ativos === g.itens.length ? 'Ativo' : (ativos === 0 ? 'Inativo' : 'Parcial');
+    var statusCls = ativos === g.itens.length ? 'sim' : (ativos === 0 ? 'nao' : 'vazio');
+    var lista = psListaPlana(g.maquina), nomes = {}; lista.forEach(function(x) { nomes[norm(x.param)] = 1; });
+    var mod = ''; g.itens.forEach(function(t) { if (t.mod > mod) mod = t.mod; });
+    return '<tr><td>' + escHtml(g.maquina) + '</td><td>' + escHtml(g.frasco) + '</td><td>' + (g.volume ? escHtml(g.volume) : '<span class="ps-sem">—</span>') + '</td>' +
+      '<td>' + g.itens.filter(function(t) { return nomes[t._parametro]; }).length + ' de ' + lista.length + ' parâmetros</td>' +
+      '<td class="crit-atualizado">' + psDataHora(mod) + '</td>' +
+      '<td><span class="critpill ' + statusCls + '">' + statusTxt + '</span></td>' +
+      '<td class="crit-actioncell"><button class="crit-btn-mini" onclick="abrirFormEditarGrupoSopro(' + i + ')">Editar</button>' +
+      '<button class="crit-btn-mini excluir" onclick="onCliqueExcluirGrupoSopro(this,' + i + ')">Excluir</button></td></tr>';
+  }).join('');
+  try { psSepRender(); psRender(); psImpRender(); } catch (e) { console.warn('[Sopro] ' + e.message); }
+}
+var critModoAtualSopro = null, critGrupoOriginalSopro = null, critParamListSoproAtual = [];
+function psOpcoes(valores, sel, ph) {
+  return '<option value="" disabled' + (sel ? '' : ' selected') + '>' + ph + '</option>' + valores.map(function(v) { return '<option value="' + escHtml(v) + '"' + (v === sel ? ' selected' : '') + '>' + escHtml(v) + '</option>'; }).join('');
+}
+function psVolumesLista() { return lmOpcoesLista('volumesSopro').slice().sort(function(a, b) { return (psVolMl(a) || 0) - (psVolMl(b) || 0); }); }
+function psMaquinasComParametros() { return Object.keys(PARAMETROS_SOPRO); }
+function renderCritParamRowsSopro(maquina, preenchidos) {
+  var el = document.getElementById('critParamRowsSopro'), aviso = document.getElementById('critAvisoMaquinaDesconhecidaSopro');
+  var lista = listaParametrosSopro(maquina);
+  critParamListSoproAtual = lista || [];
+  if (!maquina || !lista) { aviso.style.display = maquina ? 'block' : 'none'; el.innerHTML = ''; return; }
+  aviso.style.display = 'none';
+  var grupoAtual = null;
+  el.innerHTML = '<div class="crit-paramrow-head ps-crit-head"><span>Parâmetro</span><span>Mínimo</span><span>Máximo</span><span>Tipo</span></div>' +
+    lista.map(function(item, idx) {
+      var ex = preenchidos[item.param] || {}, head = '';
+      if (item.grupo !== grupoAtual) { grupoAtual = item.grupo; head = '<div class="sectiontitle"' + (idx === 0 ? ' style="margin-top:0;"' : '') + '>' + escHtml(item.grupo) + '</div>'; }
+      var inp = function(lado, v) { return '<input id="critM' + lado + 'S_' + idx + '" class="' + (v ? 'preenchido' : '') + '" value="' + escHtml(v || '') + '" placeholder="sem limite" oninput="this.classList.toggle(\'preenchido\',!!this.value.trim())">'; };
+      return head + '<div class="prow prow-critrow ps-critrow"><div class="pname">' + escHtml(item.param) + '</div>' + inp('in', ex.min) + inp('ax', ex.max) +
+        '<select id="critTipoS_' + idx + '"><option value=""' + (!ex.tipo ? ' selected' : '') + '>—</option><option' + (ex.tipo === 'Principal' ? ' selected' : '') + '>Principal</option><option' + (ex.tipo === 'Referência' ? ' selected' : '') + '>Referência</option></select></div>';
+    }).join('');
+}
+function aoTrocarMaquinaCriterioSopro() { renderCritParamRowsSopro(document.getElementById('critMaquinaSopro').value, {}); }
+function abrirFormularioCriterioSopro() {
+  document.getElementById('criteriosListaSecaoSopro').hidden = true;
+  document.getElementById('critFormSecaoSopro').hidden = false;
+  document.getElementById('critErroSopro').style.display = 'none';
+  var vazias = !psMaquinasComParametros().length || !listas.frascos.length || !(listas.volumesSopro || []).length;
+  document.getElementById('critAvisoListaVaziaSopro').style.display = vazias ? 'block' : 'none';
+  document.getElementById('critBtnSalvarSopro').disabled = vazias;
+}
+function psPopularIdent(m, f, v) {
+  document.getElementById('critMaquinaSopro').innerHTML = psOpcoes(psMaquinasComParametros(), m, 'Selecione…');
+  document.getElementById('critFrascoSopro').innerHTML = psOpcoes(lmOpcoesLista('frascos'), f, 'Selecione…');
+  document.getElementById('critVolumeSopro').innerHTML = psOpcoes(psVolumesLista(), v, 'Selecione…');
+}
+function abrirFormNovoCriterioSopro() {
+  critModoAtualSopro = 'novo'; critGrupoOriginalSopro = null;
+  document.getElementById('critFormTituloSopro').textContent = 'Novo critério';
+  document.getElementById('critFormDescSopro').textContent = 'Escolha Máquina + Frasco + Volume e preencha o Mínimo/Máximo dos parâmetros que precisam de limite. Os parâmetros são os da máquina escolhida.';
+  psPopularIdent('', '', '');
+  renderCritParamRowsSopro('', {});
+  abrirFormularioCriterioSopro();
+}
+function abrirFormEditarGrupoSopro(i) {
+  var g = criteriosGruposAtuaisSopro[i]; if (!g) return;
+  critModoAtualSopro = 'editar'; critGrupoOriginalSopro = g;
+  document.getElementById('critFormTituloSopro').textContent = 'Editar critério — ' + g.maquina + ' · ' + g.frasco + ' · ' + (g.volume || 'sem volume');
+  document.getElementById('critFormDescSopro').textContent = 'Pode ajustar também Máquina/Frasco/Volume — se a combinação nova já tiver outro critério, o salvamento é bloqueado com aviso.';
+  var km = psMaquinasComParametros().filter(function(x) { return psChave(x) === psChave(g.maquina); })[0] || g.maquina;
+  var kf = lmOpcoesLista('frascos').filter(function(x) { return psFr(x) === psFr(g.frasco); })[0] || g.frasco;
+  var kv = psVolumesLista().filter(function(x) { return psVolChave(x) === psVolChave(g.volume); })[0] || g.volume;
+  psPopularIdent(km, kf, kv);
+  var pre = {}; g.itens.forEach(function(t) { pre[t.parametro] = { min: t.valor_min, max: t.valor_max, tipo: t.tipo }; });
+  renderCritParamRowsSopro(km, pre);
+  abrirFormularioCriterioSopro();
+}
+function fecharFormCriterioSopro() {
+  document.getElementById('critFormSecaoSopro').hidden = true;
+  document.getElementById('criteriosListaSecaoSopro').hidden = false;
+  critModoAtualSopro = null; critGrupoOriginalSopro = null;
+  renderCriteriosSopro();
+}
+async function salvarCriterioLoteSopro() {
+  var maquina = document.getElementById('critMaquinaSopro').value, frasco = document.getElementById('critFrascoSopro').value, volume = document.getElementById('critVolumeSopro').value;
+  var erroEl = document.getElementById('critErroSopro');
+  var erro = function(m) { erroEl.textContent = m; erroEl.style.display = 'block'; };
+  erroEl.style.display = 'none';
+  if (!maquina || !frasco || !volume) { erro('Selecione Máquina, Frasco e Volume.'); return; }
+  if (!critParamListSoproAtual.length) { erro('Essa máquina não tem parâmetros cadastrados.'); return; }
+  var outro = psCritDe(maquina, frasco, volume).filter(function(t) { return !critGrupoOriginalSopro || critGrupoOriginalSopro.itens.indexOf(t) < 0; });
+  if (outro.length) { erro('Já existe um critério para "' + maquina + ' · ' + frasco + ' · ' + volume + '". Escolha outra combinação, ou exclua o existente antes.'); return; }
+  var desejado = {}, algum = false;
+  for (var idx = 0; idx < critParamListSoproAtual.length; idx++) {
+    var p = critParamListSoproAtual[idx].param;
+    var mn = document.getElementById('critMinS_' + idx).value.trim(), mx = document.getElementById('critMaxS_' + idx).value.trim(), tipo = document.getElementById('critTipoS_' + idx).value;
+    if (mn && isNaN(paraNumero(mn))) { erro('Mínimo de "' + p + '" precisa ser um número.'); return; }
+    if (mx && isNaN(paraNumero(mx))) { erro('Máximo de "' + p + '" precisa ser um número.'); return; }
+    if (mn && mx && paraNumero(mn) > paraNumero(mx)) { erro('Em "' + p + '", o mínimo não pode ser maior que o máximo.'); return; }
+    if (mn || mx) { desejado[p] = { min: mn, max: mx, tipo: tipo }; algum = true; }
+  }
+  var existentes = critGrupoOriginalSopro ? critGrupoOriginalSopro.itens.slice() : psCritDe(maquina, frasco, volume);
+  // parâmetro que não está mais na lista da máquina (excluído/renomeado fora daqui): o critério dele fica guardado
+  var nomesLista = {}; critParamListSoproAtual.forEach(function(x) { nomesLista[x.param] = 1; });
+  existentes.forEach(function(t) { if (!nomesLista[t.parametro] && !desejado[t.parametro]) desejado[t.parametro] = { min: t.valor_min, max: t.valor_max, tipo: t.tipo }; });
+  if (!algum && !existentes.length) { erro('Preencha o Mínimo ou o Máximo de pelo menos um parâmetro.'); return; }
+  var btn = document.getElementById('critBtnSalvarSopro');
+  btn.disabled = true; btn.textContent = 'Salvando…';
+  try {
+    var n = await psGravarCombinacao(maquina, frasco, volume, desejado, existentes);
+    await carregarToleranciasSopro(await getToken());
+    fecharFormCriterioSopro();
+    mostrarToast((n.novo + n.mudou + n.saiu) ? 'Critérios salvos: ' + n.novo + ' criado(s), ' + n.mudou + ' atualizado(s), ' + n.saiu + ' removido(s).' : 'Nenhuma alteração para salvar.');
+  } catch (err) { erro('Falha de conexão: ' + err.message); }
+  btn.disabled = false; btn.textContent = 'Salvar critérios desta combinação ✓';
+}
+function onCliqueExcluirGrupoSopro(botao, i) {
+  if (botao.dataset.confirmando === '1') { clearTimeout(botao._confirmT); excluirGrupoSopro(i); return; }
+  botao.dataset.confirmando = '1'; botao.classList.add('confirmando');
+  var txt = botao.textContent; botao.textContent = 'Confirmar?';
+  botao._confirmT = setTimeout(function() { botao.dataset.confirmando = '0'; botao.classList.remove('confirmando'); botao.textContent = txt; }, 3000);
+}
+async function excluirGrupoSopro(i) {
+  var g = criteriosGruposAtuaisSopro[i]; if (!g) return;
+  try {
+    await psCritGravar([], [], g.itens.map(function(t) { return t._id; }));
+    await carregarToleranciasSopro(await getToken());
+    mostrarToast('Critérios de ' + g.maquina + ' · ' + g.frasco + ' · ' + (g.volume || 'sem volume') + ' removidos.');
+  } catch (err) { mostrarToast('Falha de conexão: ' + err.message, true); }
+}
+
+/* ---- check list do Sopro ---- */
+function lmTrocarMaquinaSopro() {
+  var maquina = document.getElementById('lmMaquinaS').value;
+  LM.maquinaSopro = maquina;
+  var val = {}; (LM.valoresSopro || []).forEach(function(i) { val[i.parametro] = i.valor; });
+  LM.valoresSopro = psListaPlana(maquina).map(function(x) { return { parametro: x.param, valor: val[x.param] || '' }; });
+  lmRenderSopro();
+}
+function psLinhaParamSopro(nome, valor, status, idx, tol) {
+  var h = lmLinhaParam(nome, valor, status, idx, 'lmAtualizarValorSopro');
+  var tag = tol && tol.tipo ? '<span class="ps-tag ' + (tol.tipo === 'Principal' ? 'p' : 'r') + '">' + escHtml(tol.tipo) + '</span>' : '';
+  var fx = '<div class="ps-fx">' + (tol ? escHtml(textoLimite(tol.valor_min, tol.valor_max)) : 'sem critério') + '</div>';
+  return h.replace('<div class="pname">' + escHtml(nome) + '</div>', '<div class="pname">' + escHtml(nome) + tag + '</div>' + fx);
+}
+function lmRenderSopro() {
+  var maquina = document.getElementById('lmMaquinaS').value, frasco = document.getElementById('lmFrascoS').value, volume = LM.volumeSopro || '';
+  var grupos = psGruposMaq(maquina);
+  var aviso = '';
+  if (maquina && frasco && volume && !psCritDe(maquina, frasco, volume).some(function(t) { return !t.ativoFalso; }))
+    aviso = '<div class="ps-aviso">Sem critério cadastrado para <b>' + escHtml(maquina + ' · ' + frasco + ' · ' + volume) + '</b>. Os valores ficam sem comparação (cinza) e o registro pode ser salvo normalmente.</div>';
+  else if (maquina && (!frasco || !volume)) aviso = '<div class="ps-aviso neutro">Escolha o frasco e o volume para ver os critérios.</div>';
+  var i = 0;
+  var html = Object.keys(grupos).map(function(grupo) {
+    var linhas = grupos[grupo].map(function(nome) {
+      var item = LM.valoresSopro[i];
+      var tol = psBuscarTol(maquina, frasco, volume, nome);
+      var status = lmStatus(item ? item.valor : '', tol);
+      var l = psLinhaParamSopro(nome, item ? item.valor : '', status, i, tol) + (status === 'bad' ? justHtml('sopro', nome) : '');
+      i++;
+      return l;
+    }).join('');
+    return '<div class="sectiontitle">' + escHtml(grupo) + ' <span style="color:var(--text-dim);font-weight:500;text-transform:none;letter-spacing:0;">— ' + grupos[grupo].length + ' parâmetros</span></div>' + linhas;
+  }).join('');
+  document.getElementById('lmParamsSopro').innerHTML = aviso + html;
+}
+function lmAtualizarValorSopro(idx, novoValor) {
+  LM.valoresSopro[idx].valor = novoValor;
+  var tol = psBuscarTol(document.getElementById('lmMaquinaS').value, document.getElementById('lmFrascoS').value, LM.volumeSopro || '', LM.valoresSopro[idx].parametro);
+  var status = lmStatus(novoValor, tol);
+  var row = document.querySelectorAll('#lmParamsSopro .prow-param')[idx];
+  if (!row) return;
+  row.querySelector('input').className = (status === 'none' ? '' : status);
+  var pill = row.querySelector('.flagpill');
+  if (pill) { pill.className = 'flagpill ' + status; pill.textContent = status === 'ok' ? 'OK' : status === 'bad' ? 'Fora' : '—'; }
+  justSync('sopro', row, LM.valoresSopro[idx].parametro, status);
+}
+function psAbrirFormSopro() {   // chamado ao abrir o Registro do Check List do Sopro
+  var maqs = psMaquinasComParametros();
+  lmPopularSelect('lmMaquinaS', maqs, 'Selecione a máquina');
+  document.getElementById('lmMaquinaS').value = maqs[0] || '';
+  document.getElementById('lmVolumeS').innerHTML = psOpcoes(psVolumesLista(), '', 'Selecione o volume');
+  document.getElementById('lmGramaturaS').innerHTML = psOpcoes(lmOpcoesLista('gramaturasSopro'), '', 'Selecione a gramatura');
+  document.getElementById('lmCorS').innerHTML = psOpcoes(lmOpcoesLista('coresSopro'), '', 'Selecione a cor');
+  LM.volumeSopro = ''; LM.valoresSopro = [];
+}
+// PDF: (P) / (R) depois do nome do parâmetro, pelo critério do último frasco/volume do período
+function psTipoPdf(maquina, sessoes) {
+  var s = (sessoes || []).filter(function(x) { return x && x.frasco && x.volume; }).slice(-1)[0];
+  if (!s) return null;
+  var tipos = {}; psCritDe(maquina, s.frasco, s.volume).forEach(function(t) { if (t.tipo) tipos[t.parametro] = t.tipo === 'Principal' ? ' (P)' : ' (R)'; });
+  return function(p) { return tipos[p] || ''; };
+}
+function psProduto(s, sep) { sep = sep || '—'; return (s.frasco || sep) + (s.volume ? ' ' + s.volume : '') + ' · ' + (s.gramatura || sep); }
+
+/* ---- listas: separar frasco e volume (uma vez) ---- */
+function psSepCandidatos() {
+  return (listas.frascos || []).map(function(i) { var s = psSepararFrasco(i.valor); return s ? { orig: i.valor, nome: s.nome, volume: s.volume } : null; }).filter(Boolean);
+}
+function psSepRender() {
+  var el = document.getElementById('psSepCard'); if (!el) return;
+  var cand = psSepCandidatos();
+  if (!psAdmin() || !cand.length) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = '<div class="pz-head"><div><h4>Separar frasco e volume (uma vez)</h4><p class="note" style="margin:0;max-width:680px">Agora o Sopro usa Frasco e Volume separados. O sistema separou os frascos que já existiam — confira e clique em Aplicar. Os critérios cadastrados com esses frascos passam para Frasco + Volume (sem gramatura e cor).</p></div></div>' +
+    '<table class="ps-tab"><thead><tr><th>Hoje</th><th>Frasco</th><th>Volume</th></tr></thead><tbody>' +
+    cand.map(function(c, k) { return '<tr><td>' + escHtml(c.orig) + '</td><td><input id="psSepN_' + k + '" value="' + escHtml(c.nome) + '"></td><td><input id="psSepV_' + k + '" value="' + escHtml(c.volume) + '"></td></tr>'; }).join('') +
+    '</tbody></table><div class="ps-nav"><span class="note" style="margin:0">' + cand.length + ' frasco(s) com volume no nome</span><button class="btn btn-accent" type="button" id="psSepAplicar" onclick="psSepAplicar()">Aplicar</button></div>';
+}
+async function psSepAplicar() {
+  var cand = psSepCandidatos(), btn = document.getElementById('psSepAplicar');
+  var linhas = cand.map(function(c, k) { return { orig: c.orig, nome: document.getElementById('psSepN_' + k).value.trim(), vol: document.getElementById('psSepV_' + k).value.trim() }; });
+  for (var l of linhas) { if (!l.nome || isNaN(psVolMl(l.vol))) { mostrarToast('Confira "' + l.orig + '": frasco e volume (ex.: 500 mL) são obrigatórios.', true); return; } l.vol = psVolFmt(psVolMl(l.vol)); }
+  btn.disabled = true; btn.textContent = 'Aplicando…';
+  try {
+    var T = 'TabelaListas_Sopro', c = await lstColunas(T), lid = LST.listas[T];
+    lstInvalidar(T); var itens = await lstItens(T);
+    var it = c.ordem.indexOf('tipo'), iv = c.ordem.indexOf('valor');
+    var frascos = itens.filter(function(x) { return x.valores[it] === 'frascosSopro'; });
+    var vols = itens.filter(function(x) { return x.valores[it] === 'volumesSopro'; }).map(function(x) { return psVolChave(x.valores[iv]); });
+    var nomesFicam = {}; frascos.forEach(function(x) { if (!linhas.some(function(l) { return l.orig === x.valores[iv]; })) nomesFicam[psFr(x.valores[iv])] = 1; });
+    var reqs = [], dels = [], novosVol = [];
+    linhas.forEach(function(l) {
+      var x = frascos.filter(function(f) { return f.valores[iv] === l.orig; })[0]; if (!x) return;
+      if (nomesFicam[psFr(l.nome)]) dels.push(x.id);
+      else { nomesFicam[psFr(l.nome)] = 1; reqs.push({ method: 'PATCH', url: lstSite() + '/lists/' + lid + '/items/' + x.id + '/fields', body: lstCamposItem(c, { tipo: 'frascosSopro', valor: l.nome }, 'frascosSopro') }); }
+      if (vols.indexOf(psVolChave(l.vol)) < 0) { vols.push(psVolChave(l.vol)); novosVol.push(lstCamposItem(c, { tipo: 'volumesSopro', valor: l.vol }, 'volumesSopro')); }
+    });
+    if (reqs.length) await lstExecutarLotes(reqs);
+    if (novosVol.length) await lstIncluirCampos(T, novosVol);
+    if (dels.length) await lstExcluirIds(T, dels);
+    lstInvalidar(T);
+    // critérios com o frasco antigo -> Frasco + Volume
+    var patches = [];
+    toleranciasSopro.forEach(function(t) {
+      var l = linhas.filter(function(x) { return psFr(x.orig) === t._frasco; })[0]; if (!l) return;
+      patches.push({ _id: t._id, campos: psLinhaCrit(t.maquina, l.nome, l.vol, t.parametro, t.valor_min, t.valor_max, t.tipo) });
+      if (t.ativoFalso) patches[patches.length - 1].campos.ativo = false;
+    });
+    if (patches.length) await psCritGravar([], patches, []);
+    var token = await getToken();
+    await carregarListas(token); await carregarToleranciasSopro(token);
+    mostrarToast('Frascos separados: ' + linhas.length + ' · ' + novosVol.length + ' volume(s) novo(s) · ' + patches.length + ' critério(s) convertido(s).');
+  } catch (e) { mostrarToast('Falha ao aplicar: ' + ((e && e.message) || e), true); btn.disabled = false; btn.textContent = 'Aplicar'; }
+}
+
+/* ---- quadro "Parâmetros por máquina" (administrador) ---- */
+function psRender() {
+  var el = document.getElementById('psCard'); if (!el) return;
+  if (!psAdmin()) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  var maqs = psMaquinas();
+  if (!PS.sel || !maqs.some(function(m) { return psChave(m) === psChave(PS.sel); })) PS.sel = maqs[0] || '';
+  var itens = PS.sel ? psItens(PS.sel) : [];
+  var btn = function(t, on, dis) { return '<button class="btn btn-outline pz-b" type="button"' + (dis ? ' disabled' : '') + ' onclick="' + on + '">' + t + '</button>'; };
+  var html = '<div class="pz-head"><div><h4>Parâmetros por máquina (Sopro)</h4><p class="note" style="margin:0;max-width:640px">Cada sopradora tem a sua lista. Renomear, excluir, incluir ou mudar a ordem (↑ ↓) vale para os próximos registros daquela máquina. Os registros já lançados continuam guardados.</p></div>' +
+    '<div class="ps-acoes"><button class="btn btn-outline" type="button" onclick="psDlgCopiar()">Copiar de outra máquina</button><button class="btn btn-accent" type="button" id="psBtnNovo" onclick="psDlgNovo()">+ Novo parâmetro</button></div></div>';
+  html += '<div class="ps-maqs">' + maqs.map(function(m, k) {
+    var n = psItens(m).filter(function(i) { return !i.x; }).length;
+    return '<button class="ps-maq' + (psChave(m) === psChave(PS.sel) ? ' on' : '') + '" type="button" onclick="PS.sel=this.dataset.m;psRender()" data-m="' + escHtml(m) + '">' + escHtml(m) + '<small>' + n + '</small></button>';
+  }).join('') + '</div>';
+  PS.ui = [];
+  if (!itens.length) html += '<div class="ps-vazio"><b>' + escHtml(PS.sel) + ' ainda não tem parâmetros cadastrados.</b><br>Use <b>Copiar de outra máquina</b> para começar de uma lista parecida, ou <b>+ Novo parâmetro</b>.</div>';
+  else {
+    var num = 0;
+    psGruposOrdem(itens).forEach(function(g) {
+      var at = itens.filter(function(i) { return i.g === g && !i.x; }).sort(function(a, b) { return a.o - b.o; });
+      var ex = itens.filter(function(i) { return i.g === g && i.x; });
+      html += '<details class="pz-grp"' + (PS.abertos && PS.abertos[g] === false ? '' : ' open') + ' ontoggle="PS.abertos=PS.abertos||{};PS.abertos[\'' + escHtml(g).replace(/'/g, '') + '\']=this.open"><summary>' + escHtml(g) + '<span class="pz-n">' + at.length + ' ativo' + (at.length === 1 ? '' : 's') + (ex.length ? ' · ' + ex.length + ' excluído' + (ex.length === 1 ? '' : 's') : '') + ' ▾</span></summary>' +
+        at.concat(ex).map(function(i, k) {
+          var u = PS.ui.push(i) - 1; num++;
+          return '<div class="pz-row ps-row' + (i.x ? ' exc' : '') + '" data-param="' + escHtml(i.n) + '"><span class="pz-i">' + num + '</span><span class="pz-nm">' + escHtml(i.n) + '</span>' +
+            (i.x ? '<span class="critpill vazio">Excluído</span><span></span><span class="pz-ac">' + btn('Restaurar', 'psRestaurar(' + u + ')') + '</span>'
+              : '<span class="critpill sim">Ativo</span><span class="ps-setas"><button class="ps-seta" type="button" title="Subir"' + (k === 0 ? ' disabled' : '') + ' onclick="psMover(' + u + ',-1)">↑</button><button class="ps-seta" type="button" title="Descer"' + (k === at.length - 1 ? ' disabled' : '') + ' onclick="psMover(' + u + ',1)">↓</button></span>' +
+                '<span class="pz-ac">' + btn('Renomear', 'psDlgRenomear(' + u + ')') + btn('Excluir', 'psDlgExcluir(' + u + ')') + '</span>') + '</div>';
+        }).join('') + '</details>';
+    });
+  }
+  el.innerHTML = html;
+}
+async function psExec(f, botao, txt, acao) {
+  var erroEl = f ? f.querySelector('.mm-erro') : null;
+  if (PS.ocupado) return;
+  PS.ocupado = true;
+  if (f) { f._salvando = true; botao.disabled = true; botao.textContent = 'Salvando…'; erroEl.hidden = true; }
+  try {
+    var msg = await acao();
+    if (msg && msg.erro) { if (erroEl) { erroEl.textContent = msg.erro; erroEl.hidden = false; } else mostrarToast(msg.erro, true); return; }
+    await psCarregar();
+    if (msg && msg.criterios) await carregarToleranciasSopro(await getToken());
+    if (f) { f._salvando = false; f._fechar(); }
+    psRender();
+    if (msg && msg.ok) mostrarToast(msg.ok);
+  } catch (e) {
+    if (erroEl) { erroEl.textContent = 'Falha ao salvar: ' + ((e && e.message) || e); erroEl.hidden = false; } else mostrarToast('Falha ao salvar: ' + ((e && e.message) || e), true);
+  } finally { PS.ocupado = false; if (f) { f._salvando = false; botao.disabled = false; botao.textContent = txt; } }
+}
+function psRodape(txt, perigo) { return '<div class="mm-erro" hidden></div><div class="mm-rodape"><button class="btn btn-outline" type="button" data-fechar>Cancelar</button><button class="btn btn-accent' + (perigo ? ' pz-red' : '') + '" type="submit" id="psSalvar">' + txt + '</button></div>'; }
+function psOpcoesGrupo(m, sel, comNovo) {
+  var gs = psGruposOrdem(psItens(m)); PS_GRUPOS_BASE.forEach(function(g) { if (gs.indexOf(g) < 0) gs.push(g); });
+  return gs.map(function(g) { return '<option' + (g === sel ? ' selected' : '') + '>' + escHtml(g) + '</option>'; }).join('') + (comNovo ? '<option value="__novo__">+ Novo grupo…</option>' : '');
+}
+function psItemPorId(m, id) { return (PS.porMaq[psChave(m)] || { itens: [] }).itens.filter(function(i) { return i.id === id; })[0]; }
+async function psMover(u, dir) {
+  var i0 = PS.ui[u], m = PS.sel; if (!i0) return;
+  psExec(null, null, '', async function() {
+    var cfg = await psGarantirSeed(m), i = psItemPorId(m, i0.id); if (!i) return { erro: 'Parâmetro não encontrado.' };
+    var at = cfg.itens.filter(function(x) { return x.g === i.g && !x.x; }).sort(function(a, b) { return a.o - b.o; });
+    var k = at.indexOf(i), j = at[k + dir]; if (!j) return;
+    if (i.o === j.o) j.o = i.o + dir;   // ordem repetida: desempata
+    var t = i.o; i.o = j.o; j.o = t;
+    await psSalvar(m, [], [i, j]);
+  });
+}
+function psDlgRenomear(u) {
+  var i0 = PS.ui[u], m = PS.sel; if (!i0) return;
+  var f = mmModal('<h3>Renomear parâmetro — ' + escHtml(m) + '</h3><div class="mm-fld"><label>Nome atual</label><input type="text" value="' + escHtml(i0.n) + '" disabled></div>' +
+    '<div class="mm-fld"><label for="psNome">Novo nome</label><input type="text" id="psNome" maxlength="120" value="' + escHtml(i0.n) + '"></div>' +
+    '<div class="mm-fld"><label for="psGrupo">Grupo</label><select id="psGrupo">' + psOpcoesGrupo(m, i0.g) + '</select></div>' +
+    '<p class="note" style="margin:0">Os critérios desta máquina passam para o novo nome. Nos registros antigos o valor continua guardado e aparece com o novo nome.</p>' + psRodape('Salvar'));
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var novo = f.querySelector('#psNome').value.trim().replace(/\s+/g, ' '), grupo = f.querySelector('#psGrupo').value;
+    psExec(f, f.querySelector('#psSalvar'), 'Salvar', async function() {
+      if (!novo) return { erro: 'Digite o nome.' };
+      var e1 = psNomeOcupado(m, novo, i0.id); if (e1) return { erro: e1 };
+      await psGarantirSeed(m); var i = psItemPorId(m, i0.id); if (!i) return { erro: 'Parâmetro não encontrado.' };
+      var antigo = i.n, nomes = [i.id].concat(i.a || [], [antigo]);
+      if (novo !== antigo) { var vis = {}; i.a = (i.a || []).concat([antigo]).filter(function(v) { var k = psN(v); if (k === psN(novo) || v === i.id || vis[k]) return false; vis[k] = 1; return true; }); i.n = novo; }
+      if (grupo !== i.g) { var mx = -1; psItens(m).forEach(function(x) { if (x.g === grupo && x.o > mx) mx = x.o; }); i.g = grupo; i.o = mx + 0.5; }
+      await psSalvar(m, [], [i]);
+      var nCrit = 0;
+      if (novo !== antigo) {
+        await psGarantirColunaReg(novo);
+        var ks = nomes.map(norm), patches = [];
+        toleranciasSopro.forEach(function(t) { if (t._maquina === psChave(m) && ks.indexOf(t._parametro) > -1 && t.parametro !== novo) patches.push({ _id: t._id, campos: Object.assign(psLinhaCrit(t.maquina, t.frasco, t.volume, novo, t.valor_min, t.valor_max, t.tipo), { gramatura: t.gramatura, cor: t.cor }) }); });
+        if (patches.length) { await psCritGravar([], patches, []); nCrit = patches.length; }
+      }
+      return { ok: novo !== antigo ? '"' + antigo + '" renomeado para "' + novo + '"' + (nCrit ? ' · ' + nCrit + ' critério(s) atualizado(s)' : '') + '.' : 'Grupo alterado.', criterios: nCrit > 0 };
+    });
+  });
+}
+function psDlgExcluir(u) {
+  var i0 = PS.ui[u], m = PS.sel; if (!i0) return;
+  var f = mmModal('<h3>Excluir parâmetro?</h3><p style="margin:0"><b>' + escHtml(i0.n) + '</b> sai do check list da <b>' + escHtml(m) + '</b> a partir do próximo registro.</p><p class="note" style="margin:0">Os registros antigos e os critérios ficam guardados. Dá para restaurar depois.</p>' + psRodape('Excluir', true));
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    psExec(f, f.querySelector('#psSalvar'), 'Excluir', async function() {
+      await psGarantirSeed(m); var i = psItemPorId(m, i0.id); if (!i) return { erro: 'Parâmetro não encontrado.' };
+      i.x = 1; await psSalvar(m, [], [i]);
+      return { ok: '"' + i.n + '" excluído da ' + m + '.' };
+    });
+  });
+}
+function psRestaurar(u) {
+  var i0 = PS.ui[u], m = PS.sel; if (!i0) return;
+  psExec(null, null, '', async function() {
+    await psGarantirSeed(m); var i = psItemPorId(m, i0.id); if (!i) return { erro: 'Parâmetro não encontrado.' };
+    i.x = 0; await psSalvar(m, [], [i]); await psGarantirColunaReg(i.n);
+    return { ok: '"' + i.n + '" restaurado na ' + m + '.' };
+  });
+}
+// Inclui um parâmetro numa máquina (já com a lista gravada). Devolve '' ou o motivo de não incluir.
+async function psIncluirParam(m, nome, grupo) {
+  var e1 = psNomeOcupado(m, nome, null); if (e1) return e1;
+  var cfg = await psGarantirSeed(m), mx = -1, mxAll = -1;
+  cfg.itens.forEach(function(x) { if (x.g === grupo && x.o > mx) mx = x.o; if (x.o > mxAll) mxAll = x.o; });
+  var o = mx >= 0 ? mx + 0.5 : mxAll + 1;
+  await psSalvar(m, [{ id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: nome, g: grupo, o: o, x: 0, a: [] }], []);
+  await psCarregar();
+  return '';
+}
+function psDlgNovo() {
+  var m = PS.sel; if (!m) return;
+  var outras = psMaquinas().filter(function(x) { return psChave(x) !== psChave(m); });
+  var f = mmModal('<h3>Novo parâmetro — ' + escHtml(m) + '</h3><div class="mm-fld"><label for="psNome">Nome</label><input type="text" id="psNome" maxlength="120" placeholder="ex.: Pressão de sopro final"></div>' +
+    '<div class="mm-fld"><label for="psGrupo">Grupo</label><select id="psGrupo" onchange="document.getElementById(\'psGrupoNovoW\').hidden=this.value!==\'__novo__\'">' + psOpcoesGrupo(m, 'Sopradora', true) + '</select></div>' +
+    '<div class="mm-fld" id="psGrupoNovoW" hidden><label for="psGrupoNovo">Nome do grupo novo</label><input type="text" id="psGrupoNovo" maxlength="60" placeholder="ex.: Resfriamento"></div>' +
+    (outras.length ? '<div class="mm-fld"><label>Incluir também em</label><div class="ps-chks">' + outras.map(function(o, k) { return '<label class="pc-chk"><input type="checkbox" class="psOutra" value="' + escHtml(o) + '"> ' + escHtml(o) + '</label>'; }).join('') + '</div></div>' : '') +
+    '<p class="note" style="margin:0">Entra no fim do grupo e aparece no check list da máquina a partir do próximo registro. O critério (mín/máx) é cadastrado por frasco.</p>' + psRodape('Incluir'));
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var nome = f.querySelector('#psNome').value.trim().replace(/\s+/g, ' '), g = f.querySelector('#psGrupo').value;
+    if (g === '__novo__') g = f.querySelector('#psGrupoNovo').value.trim().replace(/\s+/g, ' ');
+    var maqs = [m].concat([].slice.call(f.querySelectorAll('.psOutra:checked')).map(function(x) { return x.value; }));
+    psExec(f, f.querySelector('#psSalvar'), 'Incluir', async function() {
+      if (!nome) return { erro: 'Digite o nome do parâmetro.' };
+      if (!g) return { erro: 'Digite o nome do grupo novo.' };
+      var reserv = COLS_SOPRO.concat(LST_EXTRAS, [LST_CRIT, PARADA_PARAM, 'Title', 'id', 'volume']);
+      if (reserv.some(function(r) { return norm(r) === norm(nome); })) return { erro: 'Esse nome é reservado pelo sistema. Escolha outro.' };
+      var e0 = psNomeOcupado(m, nome, null); if (e0) return { erro: e0 };
+      var feitos = [], pulados = [];
+      for (var k = 0; k < maqs.length; k++) { var mot = await psIncluirParam(maqs[k], nome, g); if (mot) pulados.push(maqs[k]); else feitos.push(maqs[k]); }
+      await psGarantirColunaReg(nome);
+      return { ok: '"' + nome + '" incluído em ' + feitos.join(', ') + (pulados.length ? ' (já existia em ' + pulados.join(', ') + ')' : '') + '.' };
+    });
+  });
+}
+function psDlgCopiar() {
+  var m = PS.sel; if (!m) return;
+  var fontes = psMaquinas().filter(function(x) { return psChave(x) !== psChave(m) && psItens(x).some(function(i) { return !i.x; }); });
+  if (!fontes.length) { mostrarToast('Nenhuma outra máquina com parâmetros para copiar.', true); return; }
+  var tem = psItens(m).length;
+  var f = mmModal('<h3>Copiar parâmetros para ' + escHtml(m) + '</h3><div class="mm-fld"><label for="psFonte">Copiar a lista de</label><select id="psFonte">' + fontes.map(function(x) { return '<option value="' + escHtml(x) + '">' + escHtml(x) + ' (' + psItens(x).filter(function(i) { return !i.x; }).length + ')</option>'; }).join('') + '</select></div>' +
+    '<p class="note" style="margin:0">Copia os parâmetros e os grupos. Depois dá para renomear, excluir ou incluir só na ' + escHtml(m) + '. Os critérios (mín/máx) não são copiados.' + (tem ? ' <b>A lista atual da ' + escHtml(m) + ' (' + tem + ' parâmetros) será substituída.</b>' : '') + '</p>' + psRodape('Copiar'));
+  f.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var fonte = f.querySelector('#psFonte').value;
+    psExec(f, f.querySelector('#psSalvar'), 'Copiar', async function() {
+      await psCarregar();
+      var origem = psItens(fonte).filter(function(i) { return !i.x; }), velhos = (PS.porMaq[psChave(m)] || { itens: [] }).itens.map(function(i) { return i._id; });
+      var gs = psGruposOrdem(origem), o = 0, novos = [];
+      gs.forEach(function(g) { origem.filter(function(i) { return i.g === g; }).sort(function(a, b) { return a.o - b.o; }).forEach(function(i) { novos.push({ id: i.n, n: i.n, g: g, o: o++, x: 0, a: [] }); }); });
+      await psSalvar(m, novos, [], velhos);
+      for (var i of novos) await psGarantirColunaReg(i.n);
+      return { ok: novos.length + ' parâmetro(s) copiados da ' + fonte + ' para a ' + m + '.' };
+    });
+  });
+}
+
+/* ---- importar POPs do Sopro (.docx) ---- */
+const PS_W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+function psXml(cfb, fim) {
+  var out = [];
+  cfb.FullPaths.forEach(function(p, i) { if (fim.test(p) && cfb.FileIndex[i] && cfb.FileIndex[i].content) out.push(new DOMParser().parseFromString(new TextDecoder('utf-8').decode(cfb.FileIndex[i].content), 'application/xml')); });
+  return out;
+}
+function psTabelas(doc) {
+  return [].slice.call(doc.getElementsByTagNameNS(PS_W, 'tbl')).map(function(tb) {
+    return [].slice.call(tb.childNodes).filter(function(n) { return n.localName === 'tr'; }).map(function(tr) {
+      return [].slice.call(tr.childNodes).filter(function(n) { return n.localName === 'tc'; }).map(function(tc) {
+        return [].slice.call(tc.getElementsByTagNameNS(PS_W, 'p')).map(function(p) { return [].slice.call(p.getElementsByTagNameNS(PS_W, 't')).map(function(t) { return t.textContent; }).join(''); }).join('\n').trim();
+      });
+    });
+  });
+}
+function psLimite(t) {
+  t = String(t || '').trim().replace(/[–—]/g, '-');
+  var num = function(x) { return /^\d{1,3}(\.\d{3})+$/.test(x) ? x.replace(/\./g, '') : x; };
+  if (!t || t === '-') return { min: '', max: '', aviso: '' };
+  var m = t.match(/^([≥≤><]=?)\s*([\d.,]+)$/);
+  if (m) return /^[≥>]/.test(m[1]) ? { min: num(m[2]), max: '', aviso: '' } : { min: '', max: num(m[2]), aviso: '' };
+  m = t.match(/^([\d.,]+)\s*-\s*([\d.,]+)$/);
+  if (m) { var a = num(m[1]), b = num(m[2]); return { min: a, max: b, aviso: paraNumero(a) > paraNumero(b) ? 'mínimo maior que o máximo — confira no POP' : '' }; }
+  if (/^[\d.,]+$/.test(t)) return { min: num(t), max: num(t), aviso: '' };
+  return { min: '', max: '', aviso: 'limite não reconhecido: "' + t + '"' };
+}
+// Lê um POP: { arq, cod, maqPop, frascoPop, volumePop, params: [{ g, pop, min, max, tipo, aviso }] }
+function psLerPop(nomeArq, u8) {
+  var cfb = XLSX.CFB.read(u8, { type: 'array' });
+  var doc = psXml(cfb, /\/word\/document\.xml$/i)[0];
+  if (!doc) throw new Error('não é um documento do Word (.docx)');
+  var r = { arq: nomeArq, cod: '', maqPop: '', frascoPop: '', volumePop: '', params: [] };
+  psXml(cfb, /\/word\/header\d*\.xml$/i).forEach(function(h) {
+    psTabelas(h).forEach(function(tb) { tb.forEach(function(lin) {
+      lin.forEach(function(c) { var m = c.match(/^POP-([A-Z0-9]+)/i); if (m && !r.cod) r.cod = m[1].toUpperCase(); });
+      if (!r.frascoPop) { var cand = lin.filter(function(c) { return c && !/^(Unidade|Data|Rev|POP-|Procedimento)/i.test(c) && psSepararFrasco(c); })[0]; if (cand) r.frascoPop = cand; }
+    }); });
+  });
+  var grupo = null, local = false;
+  psTabelas(doc).forEach(function(tb) {
+    tb.forEach(function(cells) {
+      var c0 = cells[0] || '';
+      if (/^2\.\s*LOCAL DE USO/i.test(c0)) { local = true; return; }
+      if (local && c0) { r.maqPop = c0.split('\n')[0].trim(); local = false; return; }
+      if (/^DADOS DE PROCESSO/i.test(c0)) { grupo = psTitulo(c0.split(/[–-]/).pop().trim()); return; }
+      if (/^(ROTULAGEM|INFORMAÇÕES ADICIONAIS)/i.test(c0)) { grupo = null; return; }
+      if (!grupo || cells.length < 3 || cells[1] === 'LIMITES') return;
+      for (var k = 0; k + 2 < cells.length; k += 3) {
+        var nome = cells[k], lim = cells[k + 1], crit = cells[k + 2];
+        if (!nome || /^PAR[ÂA]METROS$/i.test(nome) || ['Principal', 'Referência', '-'].indexOf(crit) < 0) continue;
+        var L = psLimite(lim);
+        r.params.push({ g: grupo, pop: nome, min: L.min, max: L.max, tipo: crit === '-' ? '' : crit, aviso: L.aviso });
+      }
+    });
+  });
+  // nome do arquivo: "POP-MULT1-RV00 - 2000 mL - Gini.docx"
+  var partes = nomeArq.replace(/\.docx$/i, '').split(/\s+-\s+/), iv = partes.findIndex(function(p) { return !isNaN(psVolMl(p)); });
+  r.frascoArq = iv > -1 ? partes.slice(iv + 1).join(' - ').trim() : ''; r.volumeArq = iv > -1 ? psVolFmt(psVolMl(partes[iv])) : '';
+  if (!r.cod) { var mc = nomeArq.match(/POP-([A-Z0-9]+)/i); if (mc) r.cod = mc[1].toUpperCase(); }
+  return r;
+}
+function psAcharEm(lista, chave, fn) { return lista.filter(function(v) { return fn(v) === chave; })[0] || ''; }
+// Palpites de identificação e casamento dos parâmetros
+function psPrepararPop(r) {
+  var maqNome = PS_COD_MAQ[r.cod] || r.maqPop || r.cod;
+  var maqs = psMaquinas();
+  r.maquina = psAcharEm(maqs, psChave(maqNome), psChave) || psAcharEm(maqs, psChave(r.maqPop), psChave);
+  r.maqNova = r.maquina ? '' : (r.maqPop || maqNome);
+  var sepH = psSepararFrasco(r.frascoPop) || {};
+  var nomeF = r.frascoArq && psFr(r.frascoArq) === psFr(sepH.nome || '') ? r.frascoArq : (r.frascoArq || psTitulo(sepH.nome || ''));
+  r.frasco = psAcharEm(lmOpcoesLista('frascos'), psFr(nomeF), psFr) || psAcharEm(lmOpcoesLista('frascos'), psFr(sepH.nome || ''), psFr);
+  r.frascoNovo = r.frasco ? '' : nomeF;
+  var vol = sepH.volume || r.volumeArq;
+  r.volume = psAcharEm(psVolumesLista(), psVolChave(vol), psVolChave);
+  r.volumeNovo = r.volume ? '' : (vol || '');
+  r.salvo = r.salvo || false;
+  psCasarParams(r);
+}
+function psCasarParams(r) {
+  var m = r.maquina || r.maqNova, itens = r.maquina ? psItens(r.maquina) : [];
+  r.params.forEach(function(p) {
+    var k = psN(p.pop), alvo = itens.filter(function(i) { return [i.n, i.id].concat(i.a || []).some(function(v) { return psN(v) === k; }); })[0];
+    p.sel = alvo ? (alvo.x ? '__novo__' : alvo.n) : '__novo__';
+    p.auto = !!(alvo && !alvo.x) || !itens.some(function(i) { return !i.x; });   // máquina sem lista: tudo entra como novo
+    p.decidido = false;
+  });
+}
+function psPendencias(r) {
+  return r.params.filter(function(p) { return (!p.auto && !p.decidido) || p.aviso; }).length;
+}
+function psSituacao(r, p) {
+  if (!r.maquina || !(r.frasco || r.frascoNovo) || !(r.volume || r.volumeNovo) || p.sel === '__ign__') return '';
+  var nome = p.sel === '__novo__' ? psTitulo(p.pop) : p.sel;
+  var t = psBuscarTol(r.maquina, r.frasco || r.frascoNovo, r.volume || r.volumeNovo, nome);
+  if (!t) return p.min || p.max ? 'novo' : '';
+  if (String(t.valor_min) === String(p.min) && String(t.valor_max) === String(p.max)) return 'igual';
+  return 'hoje: <b>' + escHtml(textoLimite(t.valor_min, t.valor_max)) + '</b>';
+}
+function psImpRender() {
+  var el = document.getElementById('psImpCard'); if (!el) return;
+  if (!psAdmin()) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  var I = PS.imp;
+  if (I.atual > -1 && el.dataset.rev === String(I.atual) && document.getElementById('psImpMaq')) psImpLerCampos(I.atual);   // não perde o que foi digitado
+  if (I.atual > -1 && I.arqs[I.atual]) { el.innerHTML = psImpRevisaoHtml(I.arqs[I.atual], I.atual); el.dataset.rev = String(I.atual); return; }
+  el.dataset.rev = '';
+  var html = '<div class="pz-head"><div><h4>Importar POPs do Sopro</h4><p class="note" style="margin:0;max-width:660px">Escolha um ou vários POPs (.docx). O sistema lê a máquina, o frasco, o volume e os limites de cada parâmetro e mostra tudo para você conferir antes de salvar.</p></div>' +
+    '<label class="btn btn-accent" for="psImpArq" style="cursor:pointer">Escolher arquivos (.docx)</label><input type="file" id="psImpArq" accept=".docx" multiple hidden onchange="psImpLer(this)"></div>';
+  if (I.lendo) html += '<div class="loading-row"><div class="spinner"></div> Lendo ' + I.lendo + '…</div>';
+  if (I.arqs.length) {
+    html += '<table class="ps-tab"><thead><tr><th>Arquivo</th><th>Máquina · Frasco · Volume</th><th>Situação</th><th></th></tr></thead><tbody>' + I.arqs.map(function(r, i) {
+      if (r.erro) return '<tr><td><b>' + escHtml(r.arq) + '</b></td><td colspan="2"><span class="critpill nao">Não li: ' + escHtml(r.erro) + '</span></td><td></td></tr>';
+      var pend = psPendencias(r), ex = r.maquina && r.frasco && r.volume && psCritDe(r.maquina, r.frasco, r.volume).length;
+      return '<tr><td><b>' + escHtml(r.arq.replace(/\.docx$/i, '')) + '</b><br><span class="ps-dif">' + r.params.length + ' parâmetros lidos</span></td>' +
+        '<td>' + escHtml([r.maquina || ('+ ' + r.maqNova), r.frasco || ('+ ' + r.frascoNovo), r.volume || ('+ ' + r.volumeNovo)].join(' · ')) + '</td>' +
+        '<td>' + (r.salvo ? '<span class="critpill sim">Salvo</span>' : (pend ? '<span class="critpill aviso">' + pend + ' para conferir</span>' : '<span class="critpill sim">Tudo certo</span>') + (ex ? ' <span class="critpill azul">substitui o atual</span>' : ' <span class="critpill vazio">critério novo</span>')) + '</td>' +
+        '<td style="text-align:right"><button class="btn btn-outline pz-b" type="button" onclick="psImpAbrir(' + i + ')">' + (r.salvo ? 'Ver' : 'Revisar') + '</button></td></tr>';
+    }).join('') + '</tbody></table>';
+    var prontos = I.arqs.filter(function(r) { return !r.erro && !r.salvo && !psPendencias(r); }).length;
+    html += '<div class="ps-nav"><span class="note" style="margin:0">' + I.arqs.length + ' arquivo(s) lido(s) · ' + I.arqs.filter(function(r) { return r.salvo; }).length + ' salvo(s)</span>' +
+      '<div style="display:flex;gap:8px"><button class="btn btn-outline" type="button" onclick="PS.imp={arqs:[],atual:-1};psImpRender()">Limpar lista</button><button class="btn btn-outline" type="button" id="psImpTodos"' + (prontos ? '' : ' disabled') + ' onclick="psImpSalvarTodos()">Salvar todos sem pendência (' + prontos + ')</button></div></div>';
+  }
+  el.innerHTML = html;
+}
+async function psImpLer(inp) {
+  var arqs = [].slice.call(inp.files || []); inp.value = '';
+  if (!arqs.length) return;
+  try { await carregarXlsx(); } catch (e) { mostrarToast(e.message, true); return; }
+  for (var k = 0; k < arqs.length; k++) {
+    PS.imp.lendo = arqs[k].name; psImpRender();
+    var r;
+    try { r = psLerPop(arqs[k].name, new Uint8Array(await arqs[k].arrayBuffer())); if (!r.params.length) throw new Error('não achei os parâmetros (DADOS DE PROCESSO)'); psPrepararPop(r); }
+    catch (e) { r = { arq: arqs[k].name, erro: (e && e.message) || String(e), params: [] }; }
+    PS.imp.arqs = PS.imp.arqs.filter(function(x) { return x.arq !== r.arq; }).concat([r]);
+  }
+  PS.imp.lendo = null; psImpRender();
+}
+function psImpAbrir(i) { PS.imp.atual = i; psImpRender(); var el = document.getElementById('psImpCard'); if (el) el.scrollIntoView({ block: 'start' }); }
+function psImpRevisaoHtml(r, i) {
+  var maqs = psMaquinas(), itens = r.maquina ? psItens(r.maquina).filter(function(x) { return !x.x; }) : [];
+  var sel = function(id, lista, atual, novo, rotNovo, onch) {
+    return '<select id="' + id + '" onchange="' + onch + '">' + (atual ? '' : '<option value="" selected disabled>— escolha —</option>') +
+      lista.map(function(v) { return '<option value="' + escHtml(v) + '"' + (v === atual ? ' selected' : '') + '>' + escHtml(v) + '</option>'; }).join('') +
+      (novo ? '<option value="__novo__"' + (!atual ? ' selected' : '') + '>+ ' + rotNovo + ': ' + escHtml(novo) + '</option>' : '') + '</select>';
+  };
+  var campo = function(rot, html, pop, conf) { return '<div class="ps-f' + (conf ? ' conf' : '') + '"><label>' + rot + '</label>' + html + '<span class="ps-pop">no POP: <b>' + escHtml(pop || '—') + '</b></span>' + (conf ? '<span class="ps-warn">Não achei no cadastro — entra como novo (ou escolha na lista)</span>' : '') + '</div>'; };
+  var ex = r.maquina && r.frasco && r.volume ? psCritDe(r.maquina, r.frasco, r.volume) : [];
+  var html = '<div class="pz-head"><div><h4>Revisar POP — ' + escHtml(r.arq.replace(/\.docx$/i, '')) + '</h4><p class="note" style="margin:0">Arquivo ' + (i + 1) + ' de ' + PS.imp.arqs.length + '. Se o sistema identificou errado, escolha o certo na lista antes de salvar. Linhas em amarelo precisam de conferência.</p></div></div>';
+  if (r.salvo) html += '<div class="ps-aviso ok">Este POP já foi salvo. Salvar de novo regrava o critério.</div>';
+  html += '<div class="ps-grid">' +
+    campo('Máquina', sel('psImpMaq', maqs, r.maquina, r.maqNova, 'Nova máquina', 'psImpMudouIdent(' + i + ')'), (r.cod ? 'POP-' + r.cod : '') + (r.maqPop ? ' · local de uso: ' + r.maqPop : ''), !r.maquina) +
+    campo('Frasco', sel('psImpFr', lmOpcoesLista('frascos'), r.frasco, r.frascoNovo, 'Novo frasco', 'psImpMudouIdent(' + i + ')'), r.frascoPop || r.frascoArq, !r.frasco) +
+    campo('Volume', sel('psImpVol', psVolumesLista(), r.volume, r.volumeNovo, 'Novo volume', 'psImpMudouIdent(' + i + ')'), (psSepararFrasco(r.frascoPop) || {}).volume || r.volumeArq, !r.volume) + '</div>';
+  if (ex.length) html += '<div class="ps-aviso"><b>Já existe critério</b> para ' + escHtml(r.maquina + ' · ' + r.frasco + ' · ' + r.volume) + '. Ao salvar, ele é substituído pelo do POP — as diferenças aparecem na coluna "Situação".</div>';
+  var gruposMaq = {}; itens.forEach(function(x) { (gruposMaq[x.g] = gruposMaq[x.g] || []).push(x); });
+  var opsParam = psGruposOrdem(itens).map(function(g) { return '<optgroup label="' + escHtml(g) + '">' + gruposMaq[g].sort(function(a, b) { return a.o - b.o; }).map(function(x) { return '<option value="' + escHtml(x.n) + '">' + escHtml(x.n) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+  var g0 = '';
+  html += '<div class="ps-tabwrap"><table class="ps-tab ps-rev"><thead><tr><th>No POP</th><th>Parâmetro no sistema</th><th>Mín</th><th>Máx</th><th>Tipo</th><th>Situação</th></tr></thead><tbody>' + r.params.map(function(p, k) {
+    var h = '';
+    if (p.g !== g0) { g0 = p.g; h = '<tr class="grp"><td colspan="6">' + escHtml(p.g) + '</td></tr>'; }
+    var conf = (!p.auto && !p.decidido) || p.aviso;
+    var ops = '<option value="__novo__">+ Incluir como novo parâmetro ("' + escHtml(psTitulo(p.pop)) + '")</option><option value="__ign__">— não importar —</option>' + opsParam;
+    ops = ops.replace('value="' + escHtml(p.sel) + '"', 'value="' + escHtml(p.sel) + '" selected');
+    var sit = !p.auto ? '<span class="ps-dif"><b>' + (p.decidido ? 'escolhido por você' : 'não existe no cadastro da máquina — confira') + '</b></span>' : '';
+    if (p.aviso) sit = '<span class="ps-dif"><b>' + escHtml(p.aviso) + '</b></span>';
+    var st = psSituacao(r, p);
+    return h + '<tr' + (conf ? ' class="conf"' : '') + '><td>' + escHtml(p.pop) + '</td><td><select id="psImpP_' + k + '" onchange="psImpLerCampos(' + i + ');psImpRender()">' + ops + '</select></td>' +
+      '<td><input class="mn" id="psImpMin_' + k + '" value="' + escHtml(p.min) + '" placeholder="—"></td><td><input class="mn" id="psImpMax_' + k + '" value="' + escHtml(p.max) + '" placeholder="—"></td>' +
+      '<td><select id="psImpT_' + k + '"><option value=""' + (!p.tipo ? ' selected' : '') + '>—</option><option' + (p.tipo === 'Principal' ? ' selected' : '') + '>Principal</option><option' + (p.tipo === 'Referência' ? ' selected' : '') + '>Referência</option></select></td>' +
+      '<td>' + (sit || (st ? '<span class="ps-dif">' + st + '</span>' : '')) + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+  var semPop = itens.filter(function(x) { return !r.params.some(function(p) { return p.sel === x.n; }); }).map(function(x) { return x.n; });
+  if (semPop.length) html += '<p class="note" style="margin:10px 0 0">Sem limite no POP (continuam no check list sem critério): ' + escHtml(semPop.join(', ')) + '.</p>';
+  html += '<div class="ps-erro" id="psImpErro" hidden></div><div class="ps-nav"><button class="btn btn-outline" type="button" onclick="psImpLerCampos(' + i + ');PS.imp.atual=-1;psImpRender()">← Voltar à lista</button>' +
+    '<div style="display:flex;gap:8px"><button class="btn btn-outline" type="button" onclick="psImpLerCampos(' + i + ');psImpProximo(' + i + ')">Pular</button><button class="btn btn-accent" type="button" id="psImpSalvar" onclick="psImpSalvarUm(' + i + ')">Salvar critério e ir para o próximo →</button></div></div>';
+  return html;
+}
+function psImpLerCampos(i) {
+  var r = PS.imp.arqs[i]; if (!r || !document.getElementById('psImpMaq')) return;
+  r.params.forEach(function(p, k) {
+    var s = document.getElementById('psImpP_' + k); if (!s) return;
+    if (s.value !== p.sel) { p.sel = s.value; p.decidido = true; }
+    p.min = document.getElementById('psImpMin_' + k).value.trim(); p.max = document.getElementById('psImpMax_' + k).value.trim(); p.tipo = document.getElementById('psImpT_' + k).value;
+    if (p.aviso && !(p.min && p.max && paraNumero(p.min) > paraNumero(p.max))) p.aviso = '';
+  });
+}
+function psImpMudouIdent(i) {
+  var r = PS.imp.arqs[i]; psImpLerCampos(i);
+  var vm = document.getElementById('psImpMaq').value, vf = document.getElementById('psImpFr').value, vv = document.getElementById('psImpVol').value;
+  var trocouMaq = (vm === '__novo__' ? '' : vm) !== r.maquina;
+  r.maquina = vm === '__novo__' ? '' : vm; r.frasco = vf === '__novo__' ? '' : vf; r.volume = vv === '__novo__' ? '' : vv;
+  if (trocouMaq) { psCasarParams(r); document.getElementById('psImpCard').dataset.rev = ''; }
+  psImpRender();
+}
+function psImpProximo(i) {
+  var I = PS.imp, prox = -1;
+  for (var k = i + 1; k < I.arqs.length; k++) if (!I.arqs[k].erro && !I.arqs[k].salvo) { prox = k; break; }
+  I.atual = prox; psImpRender();
+  var el = document.getElementById('psImpCard'); if (el) el.scrollIntoView({ block: 'start' });
+}
+async function psAddLista(tipo, valor) {
+  var T = 'TabelaListas_Sopro', c = await lstColunas(T);
+  await lstIncluirCampos(T, [lstCamposItem(c, { tipo: tipo, valor: valor }, tipo)]); lstInvalidar(T);
+}
+// Grava um POP revisado. Devolve o texto do resultado; lança erro com a mensagem para a tela.
+async function psImpGravar(r) {
+  var maquina = r.maquina || r.maqNova, frasco = r.frasco || r.frascoNovo, volume = r.volume || r.volumeNovo;
+  if (!maquina || !frasco || !volume) throw new Error('Escolha máquina, frasco e volume.');
+  if (isNaN(psVolMl(volume))) throw new Error('Volume "' + volume + '" não reconhecido (ex.: 500 mL).');
+  if (!r.volume) volume = psVolFmt(psVolMl(volume));
+  for (var p of r.params) {
+    if (p.sel === '__ign__') continue;
+    if ((p.min && isNaN(paraNumero(p.min))) || (p.max && isNaN(paraNumero(p.max)))) throw new Error('"' + p.pop + '": mínimo e máximo precisam ser números.');
+    if (p.min && p.max && paraNumero(p.min) > paraNumero(p.max)) throw new Error('"' + p.pop + '": o mínimo está maior que o máximo — corrija antes de salvar.');
+  }
+  var usados = {};
+  for (var q of r.params) { if (q.sel === '__ign__') continue; var nm = q.sel === '__novo__' ? psTitulo(q.pop) : q.sel; if (usados[psN(nm)]) throw new Error('"' + nm + '" foi escolhido para mais de uma linha do POP.'); usados[psN(nm)] = 1; }
+  // listas (máquina, frasco, volume novos)
+  if (!r.maquina && !(listas.maquinasSopro || []).some(function(x) { return psChave(x.valor) === psChave(maquina); })) await psAddLista('maquinasSopro', maquina);
+  if (!r.frasco) await psAddLista('frascosSopro', frasco);
+  if (!r.volume && !psVolumesLista().some(function(v) { return psVolChave(v) === psVolChave(volume); })) await psAddLista('volumesSopro', volume);
+  // parâmetros novos e nomes do POP guardados como "nome antigo" (casa sozinho na próxima importação)
+  var precisaLista = r.params.some(function(p) { return p.sel === '__novo__'; }) || r.params.some(function(p) { return p.sel !== '__ign__' && p.sel !== '__novo__' && psN(p.pop) !== psN(p.sel); });
+  if (precisaLista) {
+    var cfg = await psGarantirSeed(maquina), alterados = [], novos = [], mxPorG = {}, mxAll = -1;
+    cfg.itens.forEach(function(x) { if (mxPorG[x.g] === undefined || x.o > mxPorG[x.g]) mxPorG[x.g] = x.o; if (x.o > mxAll) mxAll = x.o; });
+    r.params.forEach(function(p) {
+      if (p.sel === '__novo__') {
+        var nome = psTitulo(p.pop), ex = cfg.itens.filter(function(x) { return psN(x.n) === psN(nome); })[0];
+        if (ex) { if (ex.x) { ex.x = 0; alterados.push(ex); } p.sel = ex.n; return; }
+        var o;
+        if (mxPorG[p.g] !== undefined) { o = mxPorG[p.g] + 0.01; mxPorG[p.g] = o; } else { mxAll += 1; o = mxAll; mxPorG[p.g] = o; }
+        novos.push({ id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n: nome, g: p.g, o: o, x: 0, a: [] }); p.sel = nome;
+      } else if (p.sel !== '__ign__' && psN(p.pop) !== psN(p.sel)) {
+        var alvo = cfg.itens.filter(function(x) { return x.n === p.sel; })[0], k = psN(p.pop);
+        var conflito = cfg.itens.some(function(x) { return x !== alvo && [x.n, x.id].concat(x.a || []).some(function(v) { return psN(v) === k; }); });
+        if (alvo && !conflito && ![alvo.n, alvo.id].concat(alvo.a || []).some(function(v) { return psN(v) === k; })) { alvo.a = (alvo.a || []).concat([p.pop]); if (alterados.indexOf(alvo) < 0) alterados.push(alvo); }
+      }
+    });
+    if (novos.length || alterados.length) await psSalvar(maquina, novos, alterados);
+    for (var nv of novos) await psGarantirColunaReg(nv.n);
+    await psCarregar();
+  }
+  var desejado = {};
+  r.params.forEach(function(p) { if (p.sel !== '__ign__' && (p.min || p.max)) desejado[p.sel] = { min: p.min, max: p.max, tipo: p.tipo }; });
+  var n = await psGravarCombinacao(maquina, frasco, volume, desejado);
+  var token = await getToken();
+  await carregarListas(token); await carregarToleranciasSopro(token);
+  r.salvo = true; r.maquina = maquina; r.frasco = frasco; r.volume = volume; r.maqNova = r.frascoNovo = r.volumeNovo = '';
+  psCasarParams(r);
+  return maquina + ' · ' + frasco + ' · ' + volume + ': ' + n.novo + ' novo(s), ' + n.mudou + ' atualizado(s), ' + n.saiu + ' removido(s)';
+}
+async function psImpSalvarUm(i) {
+  var r = PS.imp.arqs[i]; psImpLerCampos(i);
+  var btn = document.getElementById('psImpSalvar'), err = document.getElementById('psImpErro');
+  btn.disabled = true; btn.textContent = 'Salvando…'; err.hidden = true;
+  try { var msg = await psImpGravar(r); mostrarToast('POP salvo — ' + msg + '.'); psImpProximo(i); }
+  catch (e) { err.textContent = (e && e.message) || String(e); err.hidden = false; btn.disabled = false; btn.textContent = 'Salvar critério e ir para o próximo →'; }
+}
+async function psImpSalvarTodos() {
+  var btn = document.getElementById('psImpTodos'); btn.disabled = true;
+  var ok = 0, falhas = [];
+  for (var r of PS.imp.arqs.slice()) {
+    if (r.erro || r.salvo || psPendencias(r)) continue;
+    btn.textContent = 'Salvando ' + (ok + 1) + '…';
+    try { await psImpGravar(r); ok++; } catch (e) { falhas.push(r.arq + ': ' + ((e && e.message) || e)); }
+  }
+  psImpRender();
+  mostrarToast(ok + ' POP(s) salvo(s)' + (falhas.length ? ' · ' + falhas.length + ' com erro: ' + falhas.join(' | ') : '') + '.', !!falhas.length);
+}
+
+(function() {
+  var css = document.createElement('style');
+  css.textContent = '.ps-maqs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}.ps-maq{border:1px solid var(--border);background:var(--surface-2);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--text);font:inherit}.ps-maq.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}.ps-maq small{opacity:.75;margin-left:6px}' +
+    '.ps-acoes{display:flex;gap:8px;flex-wrap:wrap}.ps-vazio{border:1px dashed var(--border);border-radius:10px;padding:22px;text-align:center;color:var(--text-dim);font-size:13.5px}.ps-vazio b{color:var(--text)}' +
+    '.ps-row{grid-template-columns:34px 1fr 100px 66px 200px!important}.ps-setas{display:flex;gap:4px}.ps-seta{border:1px solid var(--border);background:var(--surface-2);border-radius:7px;width:28px;height:28px;cursor:pointer;color:var(--text-dim);padding:0}.ps-seta:disabled{opacity:.35;cursor:default}' +
+    '.ps-chks{display:flex;flex-wrap:wrap;gap:4px 16px}.ps-chks .pc-chk{margin:0}' +
+    '.ps-tab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.ps-tab th{font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:8px;border-bottom:1px solid var(--border);background:var(--surface-2)}' +
+    '.ps-tab td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:middle}.ps-tab input,.ps-tab select{border:1px solid var(--border);background:var(--surface-2);border-radius:7px;padding:5px 8px;font:inherit;font-size:13px;width:100%;color:var(--text)}' +
+    '.ps-tab input.mn{width:84px;text-align:center}.ps-tab tr.conf td{background:var(--warn-bg)}.ps-tab tr.grp td{background:var(--surface-2);font-weight:700;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--text-dim)}' +
+    '.ps-tabwrap{overflow-x:auto}.ps-dif{font-size:11.5px;color:var(--text-dim)}.ps-dif b{color:var(--warn)}.ps-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}' +
+    '.ps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 12px}.ps-f label{display:block;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}' +
+    '.ps-f select{width:100%;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--text)}.ps-f.conf select{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn-bg)}' +
+    '.ps-pop{display:block;font-size:11.5px;color:var(--text-dim);margin-top:4px}.ps-pop b{color:var(--text)}.ps-warn{display:block;font-size:11.5px;color:var(--warn);font-weight:600;margin-top:3px}' +
+    '.ps-aviso{border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;padding:9px 12px;font-size:13px;background:var(--warn-bg);margin:0 0 12px}.ps-aviso.neutro{border-left-color:var(--text-dim);background:var(--surface-2)}.ps-aviso.ok{border-left-color:var(--ok);background:var(--ok-bg)}' +
+    '.ps-erro{color:var(--danger);font-weight:600;font-size:13px;margin-top:10px}.ps-sem{color:var(--text-dim)}' +
+    '.ps-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:1px}.ps-tag.p{background:var(--blue-bg);color:var(--blue)}.ps-tag.r{background:var(--dim-bg);color:var(--text-dim)}' +
+    '.ps-fx{font-size:11.5px;color:var(--text-dim);margin-top:2px}' +
+    '.ps-rev td:nth-child(5) select{min-width:122px}#critParamRowsSopro .ps-critrow,#critParamRowsSopro .ps-crit-head{grid-template-columns:1fr 110px 110px 130px}#critParamRowsSopro .ps-critrow select{border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:7px 8px;font:inherit;font-size:13px;color:var(--text)}' +
+    '@media (max-width:760px){.ps-grid{grid-template-columns:1fr}.ps-row{grid-template-columns:26px 1fr!important}.ps-row .critpill,.ps-row .ps-setas,.ps-row .pz-ac{grid-column:2}.ps-row .pz-ac{justify-content:flex-start}}';
+  document.head.appendChild(css);
+  var rl = renderListas;   // listas mudaram (frascos, volumes, máquinas): atualiza os quadros do Sopro
+  renderListas = function() { var r = rl.apply(this, arguments); try { psSepRender(); psRender(); } catch (e) { console.warn('[Sopro] ' + e.message); } return r; };
+})();
+
+/* =============================================================================
    Parâmetros da Injeção — renomear / excluir / incluir (Cleber, 30/11/2026)
    Gravado na lista "CP Listas Injeção": 1 linha por parâmetro alterado ou novo, tipo
    "configParametroInjecao", valor = JSON { id, n (nome atual), g (grupo), x (1 = excluído), a (nomes antigos) }.
@@ -5674,9 +6638,7 @@ function abrirLancamentoManual(processo){
     document.getElementById('lmErroSopro').style.display = 'none';
     var btnS = document.getElementById('lmBtnSalvarSopro');
     btnS.disabled = false; btnS.textContent = 'Confirmar e salvar ✓';
-    var maquinasSopro = ['Multipet 1','Multipet 2','SB01','Unipet 1']; // ordem física, não alfabética das chaves do objeto
-    lmPopularSelect('lmMaquinaS', maquinasSopro, 'Selecione a máquina');
-    document.getElementById('lmMaquinaS').value = 'Multipet 1';
+    psAbrirFormSopro();   // máquinas com parâmetros, Volume, Gramatura e Cor (sopro.js)
     document.getElementById('lmResponsavelS').value = '';
     document.getElementById('lmOperadoresS').innerHTML = lmOpcoesLista('operadoresSopro').map(function(v){ return '<option value="'+escHtml(v)+'">'; }).join('');
     lmPopularSelect('lmFrascoS', lmOpcoesLista('frascos'), 'Selecione o frasco');
@@ -5841,7 +6803,7 @@ function opSessoesPorMaquina(regs){
   regs.forEach(function(r){
     var id = r.id_sessao || (r.data + '|' + r.hora + '|' + r.maquina + '|' + r.criado_em);
     if (!porId[id]){
-      porId[id] = { id: id, data: r.data, hora: r.hora, maquina: r.maquina, responsavel: r.responsavel, gramatura: r.gramatura, cor: r.cor, resina: r.resina, frasco: r.frasco, justificativa: '', criado_em: r.criado_em, valores: {}, nFora: 0, nCrit: 0 };
+      porId[id] = { id: id, data: r.data, hora: r.hora, maquina: r.maquina, responsavel: r.responsavel, gramatura: r.gramatura, cor: r.cor, resina: r.resina, frasco: r.frasco, volume: r.volume || '', justificativa: '', criado_em: r.criado_em, valores: {}, nFora: 0, nCrit: 0 };
       ordem.push(id);
     }
     var s = porId[id];
@@ -5907,7 +6869,7 @@ function opRenderDash(){
     var nf = c.sessoes.filter(function(s){ return s.nFora > 0; }).length;
     var temCrit = c.sessoes.some(function(s){ return s.nCrit > 0; });
     var ultP = c.sessoes.filter(function(x){ return !x.parada; }).pop();
-    var produto = ult && ult.parada ? 'parada' : ultP ? (p === 'inj' ? (ultP.gramatura || '—') + ' · ' + (ultP.resina || '—') : (ultP.frasco || '—') + ' · ' + (ultP.gramatura || '—')) : '';
+    var produto = ult && ult.parada ? 'parada' : ultP ? (p === 'inj' ? (ultP.gramatura || '—') + ' · ' + (ultP.resina || '—') : psProduto(ultP)) : '';
     var selo = !c.sessoes.length ? '' : !temCrit ? '<span class="critpill vazio">sem critério</span>' : nf ? '<span class="critpill nao">' + nf + ' c/ fora</span>' : '<span class="critpill sim">ok</span>';
     var dots = c.slots.map(function(sl){
       var hh = String(sl.h).padStart(2, '0') + 'h';
@@ -5930,7 +6892,7 @@ function opGrupos(maquina){
 function opAbrirRegistro(ci, i){
   var c = OP.cards[ci], s = c.sessoes[i];
   var foras = Object.keys(s.valores).filter(function(p){ return s.valores[p].dentro === 'NÃO'; });
-  var produto = OP.proc === 'inj' ? (s.gramatura || '—') + ' · ' + (s.resina || '—') + (s.cor ? ' · ' + s.cor : '') : (s.frasco || '—') + ' · ' + (s.gramatura || '—') + (s.cor ? ' · ' + s.cor : '');
+  var produto = OP.proc === 'inj' ? (s.gramatura || '—') + ' · ' + (s.resina || '—') + (s.cor ? ' · ' + s.cor : '') : psProduto(s) + (s.cor ? ' · ' + s.cor : '');
   var html = '<div class="op-grab"></div><div class="op-sheethead"><div><h3>' + escHtml(c.nome) + ' · ' + escHtml(s.hora) + '</h3><div class="note" style="margin:0">' + escHtml(s.data) + ' · ' + escHtml(s.responsavel || '—') + ' · ' + escHtml(produto) + '</div></div><button type="button" class="op-back" onclick="opFecharSheet()" aria-label="Fechar">×</button></div><div class="op-sheetbody">';
   if (s.parada){
     html += paradaBox(s);
@@ -5982,12 +6944,12 @@ function lmMontarConferencia(processo){
     });
   } else {
     var maqS = document.getElementById('lmMaquinaS').value, frasco = document.getElementById('lmFrascoS').value;
-    ident = { maquina: maqS, responsavel: document.getElementById('lmResponsavelS').value.trim(), frasco: frasco, gramatura: LM.gramaturaSopro, cor: LM.corSopro,
-      produto: frasco + ' · ' + LM.gramaturaSopro, quando: lmAgora() };
+    ident = { maquina: maqS, responsavel: document.getElementById('lmResponsavelS').value.trim(), frasco: frasco, volume: LM.volumeSopro || '', gramatura: LM.gramaturaSopro, cor: LM.corSopro,
+      produto: frasco + (LM.volumeSopro ? ' ' + LM.volumeSopro : '') + ' · ' + LM.gramaturaSopro, quando: lmAgora() };
     valores = {}; LM.valoresSopro.forEach(function(it){ valores[it.parametro] = it.valor; });
-    var gs = PARAMETROS_SOPRO[maqS] || {};
+    var gs = psGruposMaq(maqS);
     grupos = Object.keys(gs).map(function(k){
-      return [k, gs[k].map(function(p){ var tol = buscarToleranciaSopro(maqS, LM.gramaturaSopro, LM.corSopro, frasco, p); var v = (valores[p] || '').trim(); return { parametro: p, valor: v, tol: tol, status: lmStatus(v, tol) }; })];
+      return [k, gs[k].map(function(p){ var tol = psBuscarTol(maqS, frasco, LM.volumeSopro || '', p); var v = (valores[p] || '').trim(); return { parametro: p, valor: v, tol: tol, status: lmStatus(v, tol) }; })];
     });
   }
   var todos = []; grupos.forEach(function(g){ todos = todos.concat(g[1]); });
@@ -6011,8 +6973,8 @@ function lmConferir(processo){
       erro('Preencha Máquina, Responsável, Gramatura, Cor e Resina antes de salvar.'); return;
     }
   } else {
-    if (!document.getElementById('lmMaquinaS').value || !document.getElementById('lmResponsavelS').value.trim() || !document.getElementById('lmFrascoS').value || !LM.gramaturaSopro || !LM.corSopro){
-      erro('Preencha Máquina, Responsável, Gramatura, Cor e Frasco antes de salvar.'); return;
+    if (!document.getElementById('lmMaquinaS').value || !document.getElementById('lmResponsavelS').value.trim() || !document.getElementById('lmFrascoS').value || ((listas.volumesSopro || []).length && !LM.volumeSopro) || !LM.gramaturaSopro || !LM.corSopro){
+      erro('Preencha Máquina, Responsável, Frasco, Volume, Gramatura e Cor antes de salvar.'); return;
     }
   }
   if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
@@ -6091,7 +7053,7 @@ async function lmGravar(c){
       tolerancia_min_aplicada: x.tol ? x.tol.valor_min : '', tolerancia_max_aplicada: x.tol ? x.tol.valor_max : '', dentro_criterio: dentro, criado_em: agora.isoStr,
       gramatura: id.gramatura, cor: id.cor };
     if (c.processo === 'injecao'){ obj.resina = id.resina; obj.justificativa = c.foras.length ? c.justificativa.trim() : ''; }
-    else { obj.frasco = id.frasco; obj.justificativa = c.foras.length ? String(c.justificativa || '').trim() : ''; }
+    else { obj.frasco = id.frasco; obj.volume = id.volume || ''; obj.justificativa = c.foras.length ? String(c.justificativa || '').trim() : ''; }
     var cols = c.processo === 'injecao' ? COLS_INJ : COLS_SOPRO;
     linhas.push(cols.map(function(campo){ return obj[campo] !== undefined ? String(obj[campo]) : ''; }));
   }); });
@@ -6209,7 +7171,7 @@ function gerarPdfDia(opts){
     body.push([{ content: pdTxt(g[0]).toUpperCase(), colSpan: 2 + cols.length, styles: { fontStyle: 'bold', fillColor: [233, 236, 240], textColor: [31, 45, 61], fontSize: 6.4, cellPadding: { top: 0.4, bottom: 0.4, left: 1.2, right: 1.2 } } }]);
     g[1].forEach(function(p){
       var ref = ultimoComCriterio[p];
-      body.push([pdTxt(p), { content: ref ? pdTxt(pdLimite(ref.min, ref.max)) : '-', styles: { halign: 'center', textColor: [91, 102, 114] } }].concat(cols.map(function(c){
+      body.push([pdTxt(p + (opts.tipoDe ? opts.tipoDe(p) : '')), { content: ref ? pdTxt(pdLimite(ref.min, ref.max)) : '-', styles: { halign: 'center', textColor: [91, 102, 114] } }].concat(cols.map(function(c){
         var v = c.sessao ? c.sessao.valores[p] : null;
         return { content: v && v.valor !== undefined && v.valor !== '' ? pdTxt(v.valor) : (c.sessao ? '-' : ''), _col: c, _fora: !!(v && v.dentro === 'NÃO') };
       })));
@@ -6317,8 +7279,8 @@ async function montarPdfDiaMaquina(processo, maquina, sessoes, destaque, agora){
     var outros = {}; sessoes.forEach(function(s){ Object.keys(s.valores).forEach(function(p){ if (!conhecidos[p]) outros[p] = true; }); });
     if (Object.keys(outros).length) grupos = grupos.concat([['Outros', Object.keys(outros)]]);
   }
-  var r = gerarPdfDia({ JsPDF: JsPDF, processo: ehInj ? 'Injeção' : 'Sopro', maquina: maquina, agora: agora, ini: ini, sessoes: sessoes, grupos: grupos, destaque: destaque || null,
-    rotuloProduto: function(s){ return ehInj ? (s.gramatura || '-') + ' · ' + (s.resina || '-') : (s.frasco || '-') + ' · ' + (s.gramatura || '-'); } });
+  var r = gerarPdfDia({ JsPDF: JsPDF, tipoDe: ehInj ? null : psTipoPdf(maquina, sessoes), processo: ehInj ? 'Injeção' : 'Sopro', maquina: maquina, agora: agora, ini: ini, sessoes: sessoes, grupos: grupos, destaque: destaque || null,
+    rotuloProduto: function(s){ return ehInj ? (s.gramatura || '-') + ' · ' + (s.resina || '-') : psProduto(s, '-'); } });
   var blob = r.doc.output('blob');
   var nome = 'Checklist_' + (ehInj ? 'Injecao' : 'Sopro') + '_' + String(maquina).replace(/[^A-Za-z0-9]+/g, '') + '_' + pdP2(ini.getDate()) + '-' + pdP2(ini.getMonth() + 1) + '-' + ini.getFullYear() + '.pdf';
   return { blob: blob, nome: nome, paginas: r.paginas, kb: Math.max(1, Math.round(blob.size / 1024)), ini: ini,
@@ -6368,7 +7330,7 @@ function pdSessaoLocal(c){
     valores[x.parametro] = { valor: valor, dentro: st === 'ok' ? 'SIM' : st === 'bad' ? 'NÃO' : '', min: x.tol ? x.tol.valor_min : '', max: x.tol ? x.tol.valor_max : '' };
   }); });
   return { id: c.idSessao, t: parseDataHoraBR(id.quando.dataStr, id.quando.horaStr), data: id.quando.dataStr, hora: id.quando.horaStr, maquina: id.maquina, responsavel: id.responsavel,
-    gramatura: id.gramatura, cor: id.cor, resina: id.resina, frasco: id.frasco, justificativa: c.parada ? c.parada.obs : (c.foras.length ? String(c.justificativa || '').trim() : ''), valores: valores, parada: c.parada ? c.parada.motivo : '' };
+    gramatura: id.gramatura, cor: id.cor, resina: id.resina, frasco: id.frasco, volume: id.volume || '', justificativa: c.parada ? c.parada.obs : (c.foras.length ? String(c.justificativa || '').trim() : ''), valores: valores, parada: c.parada ? c.parada.motivo : '' };
 }
 
 function lmTelaConcluido(){
@@ -6411,67 +7373,6 @@ async function opPdfDia(ci){   // escolhe data e turno (já vem o turno atual e 
   relAbrir({ processo: OP.proc === 'inj' ? 'injecao' : 'sopro', maquina: card.nome, formato: 'maquina' });
 }
 
-// ---- Sopro ----
-function lmTrocarMaquinaSopro(){
-  var maquina = document.getElementById('lmMaquinaS').value;
-  LM.maquinaSopro = maquina;
-  var grupos = PARAMETROS_SOPRO[maquina] || {};
-  var lista = [];
-  Object.keys(grupos).forEach(function(grupo){ grupos[grupo].forEach(function(p){ lista.push(p); }); });
-  LM.valoresSopro = lista.map(function(p){ return { parametro:p, valor:'' }; });
-  if (LM.just) LM.just.sopro = {};
-  lmRenderSopro();
-}
-function lmRenderSopro(){
-  var maquina = document.getElementById('lmMaquinaS').value;
-  var frasco = document.getElementById('lmFrascoS').value;
-  var grupos = PARAMETROS_SOPRO[maquina] || {};
-
-  var gramaturaCorHtml =
-    '<div class="prow prow-texto">' +
-      '<div><div class="pname">Gramatura</div></div>' +
-      '<select id="lmGramaturaS" onchange="LM.gramaturaSopro=this.value;lmRenderSopro();">' +
-        '<option value="" '+(LM.gramaturaSopro?'':'selected')+' disabled>Selecione a gramatura</option>' +
-        lmOpcoesLista('gramaturasSopro').map(function(v){ return '<option value="'+escHtml(v)+'"'+(v===LM.gramaturaSopro?' selected':'')+'>'+escHtml(v)+'</option>'; }).join('') +
-      '</select>' +
-    '</div>' +
-    '<div class="prow prow-texto">' +
-      '<div><div class="pname">Cor</div></div>' +
-      '<select id="lmCorS" onchange="LM.corSopro=this.value;lmRenderSopro();">' +
-        '<option value="" '+(LM.corSopro?'':'selected')+' disabled>Selecione a cor</option>' +
-        lmOpcoesLista('coresSopro').map(function(v){ return '<option value="'+escHtml(v)+'"'+(v===LM.corSopro?' selected':'')+'>'+escHtml(v)+'</option>'; }).join('') +
-      '</select>' +
-    '</div>';
-
-  var i = 0;
-  var paramsHtml = Object.keys(grupos).map(function(grupo){
-    var linhas = grupos[grupo].map(function(nome){
-      var item = LM.valoresSopro[i];
-      var tol = buscarToleranciaSopro(maquina, LM.gramaturaSopro, LM.corSopro, frasco, nome);
-      var status = lmStatus(item ? item.valor : '', tol);
-      var linha = lmLinhaParam(nome, item ? item.valor : '', status, i, 'lmAtualizarValorSopro') + (status === 'bad' ? justHtml('sopro', nome) : '');
-      i++;
-      return linha;
-    }).join('');
-    return '<div class="sectiontitle">'+escHtml(grupo)+
-      ' <span style="color:var(--text-dim);font-weight:500;text-transform:none;letter-spacing:0;">— '+grupos[grupo].length+' parâmetros</span></div>' + linhas;
-  }).join('');
-  document.getElementById('lmParamsSopro').innerHTML = gramaturaCorHtml + paramsHtml;
-}
-function lmAtualizarValorSopro(idx, novoValor){
-  LM.valoresSopro[idx].valor = novoValor;
-  var maquina = document.getElementById('lmMaquinaS').value;
-  var frasco = document.getElementById('lmFrascoS').value;
-  var tol = buscarToleranciaSopro(maquina, LM.gramaturaSopro, LM.corSopro, frasco, LM.valoresSopro[idx].parametro);
-  var status = lmStatus(novoValor, tol);
-  var row = document.querySelectorAll('#lmParamsSopro .prow-param')[idx];
-  if (!row) return;
-  var inputEl = row.querySelector('input');
-  inputEl.className = (status==='none'?'':status);
-  var pill = row.querySelector('.flagpill');
-  if (pill){ pill.className = 'flagpill ' + status; pill.textContent = status==='ok'?'OK':status==='bad'?'Fora':'—'; }
-  justSync('sopro', row, LM.valoresSopro[idx].parametro, status);
-}
 
 async function carregarTolerancias(token){
   try {
@@ -6504,28 +7405,6 @@ async function carregarTolerancias(token){
 // sem coluna "processo" (a separação agora é pela própria tabela, não por um filtro). Pode ainda
 // não existir (Cleber criou só a aba) — nesse caso segue com toleranciasSopro vazio, sem erro;
 // a tabela é criada no primeiro "Salvar critérios" (ver garantirTabelaSopro).
-async function carregarToleranciasSopro(token){
-  try {
-    var resp = await fetch('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/' + TABELA_TOLERANCIAS_SOPRO.worksheet + '/tables/' + TABELA_TOLERANCIAS_SOPRO.tabela + '/rows', { headers: { Authorization: 'Bearer ' + token } });
-    if (!resp.ok){ toleranciasSopro = []; if (typeof renderCriteriosSopro === 'function') renderCriteriosSopro(); return; }
-    var json = await resp.json();
-    toleranciasSopro = (json.value || []).map(function(row){
-      var v = row.values[0]; // maquina, gramatura, cor, frasco, parametro, valor_min, valor_max, ativo
-      var ativo = v[7];
-      return {
-        maquina: v[0], gramatura: v[1], cor: v[2], frasco: v[3], parametro: v[4],
-        valor_min: v[5] !== undefined && v[5] !== null ? String(v[5]) : '', valor_max: v[6] !== undefined && v[6] !== null ? String(v[6]) : '',
-        ativoFalso: (ativo === false || ativo === 'FALSE' || ativo === 'Não' || ativo === 'NAO' || ativo === 0 || ativo === '0'),
-        _maquina: norm(v[0]), _gramatura: norm(v[1]), _cor: norm(v[2]), _resina: norm(v[3]), _parametro: norm(v[4]),
-        _index: row.index
-      };
-    });
-  } catch (e) {
-    console.error('Falha ao carregar tolerâncias do Sopro:', e);
-    toleranciasSopro = [];
-  }
-  if (typeof renderCriteriosSopro === 'function') renderCriteriosSopro();
-}
 
 // Lê as listas de apoio de DUAS tabelas separadas — TabelaListas (Injeção, aba Listas_App) e
 // TabelaListas_Sopro (Sopro, aba Listas_App_Sopro) — e junta tudo no mesmo objeto `listas`
@@ -6553,7 +7432,7 @@ async function carregarUmaTabelaListas(worksheet, tabela, token, destino){
 }
 
 async function carregarListas(token){
-  listas = { maquinas: [], gramaturas: [], cores: [], resinas: [], operadores: [], maquinasSopro: [], gramaturasSopro: [], coresSopro: [], frascos: [], operadoresSopro: [] };
+  listas = { maquinas: [], gramaturas: [], cores: [], resinas: [], operadores: [], maquinasSopro: [], gramaturasSopro: [], coresSopro: [], frascos: [], volumesSopro: [], operadoresSopro: [] };
   await carregarUmaTabelaListas(TABELA_LISTAS_INJECAO.worksheet, TABELA_LISTAS_INJECAO.tabela, token, 'injecao');
   await carregarUmaTabelaListas(TABELA_LISTAS_SOPRO.worksheet, TABELA_LISTAS_SOPRO.tabela, token, 'sopro');
   if (typeof renderListas === 'function') renderListas();
@@ -6876,7 +7755,7 @@ function renderListas(){
   Object.keys(LISTA_CHAVE_PARA_TIPO).forEach(function(chave){
     var container = document.getElementById('listaChips_'+chave);
     if (!container) return;
-    var itens = listas[chave].slice().sort(function(a,b){ return String(a.valor).localeCompare(String(b.valor), 'pt-BR', { numeric:true, sensitivity:'base' }); });
+    var itens = listas[chave].slice().sort(chave === 'volumesSopro' ? function(a,b){ return (psVolMl(a.valor) || 0) - (psVolMl(b.valor) || 0); } : function(a,b){ return String(a.valor).localeCompare(String(b.valor), 'pt-BR', { numeric:true, sensitivity:'base' }); });
     var h4 = container.parentNode && container.parentNode.querySelector('h4');
     if (h4) { if (!h4.dataset.titulo) h4.dataset.titulo = h4.textContent; h4.innerHTML = escHtml(h4.dataset.titulo) + ' <span class="lista-qtd">' + itens.length + '</span>'; }
     container.className = 'lista-tabwrap';
@@ -6890,7 +7769,11 @@ async function adicionarItemLista(chave){
   var inputEl = document.getElementById('listaInput_'+chave);
   var valor = inputEl.value.trim();
   if (!valor) return;
-  var jaExiste = listas[chave].some(function(i){ return norm(i.valor) === norm(valor); });
+  if (chave === 'volumesSopro'){   // volume padronizado em mL ("2L" -> "2.000 mL")
+    if (isNaN(psVolMl(valor))){ mostrarToast('Volume não reconhecido — use, por exemplo, 500 mL ou 2L.', true); return; }
+    valor = psVolFmt(psVolMl(valor));
+  }
+  var jaExiste = listas[chave].some(function(i){ return chave === 'volumesSopro' ? psVolChave(i.valor) === psVolChave(valor) : norm(i.valor) === norm(valor); });
   if (jaExiste){ mostrarToast('"'+valor+'" já está cadastrado.', true); return; }
 
   var destino = LISTA_CHAVE_PARA_TABELA[chave] === 'sopro' ? TABELA_LISTAS_SOPRO : TABELA_LISTAS_INJECAO;
@@ -7343,279 +8226,6 @@ async function atualizarCriterios(){
 // Os parâmetros mudam por máquina (Sopradora/Rotuladora/Ensacadeira), por isso o formulário
 // precisa descobrir a lista certa a cada troca de Máquina — ver listaParametrosSopro().
 // =============================================================================
-function listaParametrosSopro(maquina){
-  var grupos = PARAMETROS_SOPRO[maquina];
-  if (!grupos) return null;
-  var lista = [];
-  Object.keys(grupos).forEach(function(grupo){
-    grupos[grupo].forEach(function(p){ lista.push({ param:p, grupo:grupo }); });
-  });
-  return lista;
-}
-
-function agruparToleranciasSopro(){
-  var grupos = {}, ordem = [];
-  toleranciasSopro.forEach(function(t){
-    var chave = t._maquina+'|'+t._gramatura+'|'+t._cor+'|'+t._resina;
-    if (!grupos[chave]){
-      grupos[chave] = { maquina:t.maquina, gramatura:t.gramatura, cor:t.cor, frasco:t.frasco, itens:[] };
-      ordem.push(chave);
-    }
-    grupos[chave].itens.push(t);
-  });
-  return ordem.map(function(c){ return grupos[c]; }).sort(function(a,b){
-    return a.maquina.localeCompare(b.maquina,'pt-BR') || a.gramatura.localeCompare(b.gramatura,'pt-BR') ||
-           a.cor.localeCompare(b.cor,'pt-BR') || a.frasco.localeCompare(b.frasco,'pt-BR');
-  });
-}
-
-var criteriosGruposAtuaisSopro = [];
-
-function renderCriteriosSopro(){
-  var corpo = document.getElementById('criteriosBodySopro');
-  if (!corpo) return; // página ainda não existe no DOM
-  var vazio = document.getElementById('criteriosVazioSopro');
-  var contagem = document.getElementById('criteriosContagemSopro');
-  var tabela = document.getElementById('criteriosTableSopro');
-
-  criteriosGruposAtuaisSopro = agruparToleranciasSopro();
-
-  contagem.textContent = criteriosGruposAtuaisSopro.length + ' combinação(ões) com critérios cadastrados.';
-  vazio.hidden = criteriosGruposAtuaisSopro.length > 0;
-  tabela.style.display = criteriosGruposAtuaisSopro.length > 0 ? '' : 'none';
-
-  corpo.innerHTML = criteriosGruposAtuaisSopro.map(function(g, i){
-    var ativos = g.itens.filter(function(t){ return !t.ativoFalso; }).length;
-    var statusTxt = ativos === g.itens.length ? 'Ativo' : (ativos === 0 ? 'Inativo' : 'Parcial');
-    var statusCls = ativos === g.itens.length ? 'sim' : (ativos === 0 ? 'nao' : 'vazio');
-    var listaParams = listaParametrosSopro(g.maquina);
-    var totalParams = listaParams ? listaParams.length : null;
-    return '<tr>' +
-      '<td>'+escHtml(g.maquina)+'</td>' +
-      '<td>'+escHtml(g.gramatura)+'</td>' +
-      '<td>'+escHtml(corLabelCriterio(g.cor))+'</td>' +
-      '<td>'+escHtml(g.frasco)+'</td>' +
-      '<td>'+g.itens.length+' de '+(totalParams!==null?totalParams:'?')+' parâmetros</td>' +
-      '<td><span class="critpill '+statusCls+'">'+statusTxt+'</span></td>' +
-      '<td class="crit-actioncell">' +
-        '<button class="crit-btn-mini" onclick="abrirFormEditarGrupoSopro('+i+')">Editar</button>' +
-        '<button class="crit-btn-mini excluir" onclick="onCliqueExcluirGrupoSopro(this,'+i+')">Excluir</button>' +
-      '</td>' +
-    '</tr>';
-  }).join('');
-}
-
-var critModoAtualSopro = null; // 'novo' | 'editar'
-var critGrupoOriginalSopro = null;
-var critParamListSoproAtual = []; // lista flatten (param+grupo) da máquina atualmente selecionada no formulário
-
-function renderCritParamRowsSopro(maquina, preenchidos){
-  var el = document.getElementById('critParamRowsSopro');
-  var avisoMaquina = document.getElementById('critAvisoMaquinaDesconhecidaSopro');
-  var lista = listaParametrosSopro(maquina);
-  critParamListSoproAtual = lista || [];
-  if (!maquina || !lista){
-    avisoMaquina.style.display = maquina ? 'block' : 'none';
-    el.innerHTML = '';
-    return;
-  }
-  avisoMaquina.style.display = 'none';
-  var grupoAtual = null;
-  el.innerHTML = '<div class="crit-paramrow-head"><span>Parâmetro</span><span>Mínimo</span><span>Máximo</span></div>' +
-    lista.map(function(item, idx){
-      var ex = preenchidos[item.param] || {};
-      var head = '';
-      if (item.grupo !== grupoAtual){
-        grupoAtual = item.grupo;
-        head = '<div class="sectiontitle"'+(idx===0?' style="margin-top:0;"':'')+'>'+escHtml(item.grupo)+'</div>';
-      }
-      return head + '<div class="prow prow-critrow">' +
-        '<div class="pname">'+escHtml(item.param)+'</div>' +
-        '<input id="critMinS_'+idx+'" class="'+(ex.min?'preenchido':'')+'" value="'+escHtml(ex.min||'')+'" placeholder="sem limite" oninput="this.classList.toggle(\'preenchido\',!!this.value.trim())">' +
-        '<input id="critMaxS_'+idx+'" class="'+(ex.max?'preenchido':'')+'" value="'+escHtml(ex.max||'')+'" placeholder="sem limite" oninput="this.classList.toggle(\'preenchido\',!!this.value.trim())">' +
-        '</div>';
-    }).join('');
-}
-
-function aoTrocarMaquinaCriterioSopro(){
-  var maquina = document.getElementById('critMaquinaSopro').value;
-  renderCritParamRowsSopro(maquina, {});
-}
-
-function abrirFormularioCriterioSopro(){
-  document.getElementById('criteriosListaSecaoSopro').hidden = true;
-  document.getElementById('critFormSecaoSopro').hidden = false;
-  document.getElementById('critErroSopro').style.display = 'none';
-  // Cor não entra aqui: agora é opcional, do mesmo jeito que na Injeção (ver abaixo) — só
-  // Máquina/Gramatura/Frasco são obrigatórios.
-  var listasVazias = !listas.maquinasSopro.length || !listas.gramaturasSopro.length || !listas.frascos.length;
-  document.getElementById('critAvisoListaVaziaSopro').style.display = listasVazias ? 'block' : 'none';
-  document.getElementById('critBtnSalvarSopro').disabled = listasVazias;
-}
-
-function abrirFormNovoCriterioSopro(){
-  critModoAtualSopro = 'novo';
-  critGrupoOriginalSopro = null;
-  document.getElementById('critFormTituloSopro').textContent = 'Novo critério';
-  document.getElementById('critFormDescSopro').textContent = 'Escolha a combinação de Máquina + Gramatura + Cor + Frasco e preencha o Mínimo/Máximo só dos parâmetros que precisam de limite. Deixar Cor em "Todas as cores" faz o critério valer pra qualquer cor dessa Gramatura+Frasco+Máquina, a não ser que exista um critério específico cadastrado pra uma cor em particular — esse específico tem prioridade.';
-  ['critMaquinaSopro','critGramaturaSopro','critCorSopro','critFrascoSopro'].forEach(function(id){ document.getElementById(id).disabled = false; });
-  popularSelectLista('critMaquinaSopro', 'maquinasSopro', '');
-  popularSelectLista('critGramaturaSopro', 'gramaturasSopro', '');
-  popularSelectLista('critCorSopro', 'coresSopro', CRIT_COR_TODAS, 'Todas as cores (sem definir)');
-  popularSelectLista('critFrascoSopro', 'frascos', '');
-  renderCritParamRowsSopro('', {});
-  abrirFormularioCriterioSopro();
-}
-
-function abrirFormEditarGrupoSopro(i){
-  var g = criteriosGruposAtuaisSopro[i];
-  if (!g) return;
-  critModoAtualSopro = 'editar';
-  critGrupoOriginalSopro = g;
-  document.getElementById('critFormTituloSopro').textContent = 'Editar critério — ' + g.maquina + ' · ' + g.gramatura + ' · ' + corLabelCriterio(g.cor) + ' · ' + g.frasco;
-  document.getElementById('critFormDescSopro').textContent = 'Pode ajustar também Máquina/Gramatura/Cor/Frasco — se a combinação nova já tiver outro critério cadastrado, o salvamento é bloqueado com aviso. Trocar a Máquina reinicia a lista de parâmetros abaixo (cada máquina do Sopro tem os seus). Deixar Cor em "Todas as cores" faz o critério valer pra qualquer cor dessa combinação, a não ser que exista um critério específico cadastrado pra uma cor em particular. Ajuste o Mínimo/Máximo de cada parâmetro; deixar os dois em branco remove o critério daquele parâmetro.';
-  ['critMaquinaSopro','critGramaturaSopro','critCorSopro','critFrascoSopro'].forEach(function(id){ document.getElementById(id).disabled = false; });
-  popularSelectLista('critMaquinaSopro', 'maquinasSopro', g.maquina);
-  popularSelectLista('critGramaturaSopro', 'gramaturasSopro', g.gramatura);
-  popularSelectLista('critCorSopro', 'coresSopro', (g.cor === '' ? CRIT_COR_TODAS : g.cor), 'Todas as cores (sem definir)');
-  popularSelectLista('critFrascoSopro', 'frascos', g.frasco);
-  var preenchidos = {};
-  g.itens.forEach(function(t){ preenchidos[t.parametro] = { min: t.valor_min, max: t.valor_max }; });
-  renderCritParamRowsSopro(g.maquina, preenchidos);
-  abrirFormularioCriterioSopro();
-}
-
-function fecharFormCriterioSopro(){
-  document.getElementById('critFormSecaoSopro').hidden = true;
-  document.getElementById('criteriosListaSecaoSopro').hidden = false;
-  critModoAtualSopro = null;
-  critGrupoOriginalSopro = null;
-  renderCriteriosSopro();
-}
-
-async function salvarCriterioLoteSopro(){
-  var maquina = document.getElementById('critMaquinaSopro').value;
-  var gramatura = document.getElementById('critGramaturaSopro').value;
-  var corSel = document.getElementById('critCorSopro').value;
-  var frasco = document.getElementById('critFrascoSopro').value;
-  var erroEl = document.getElementById('critErroSopro');
-  function erro(msg){ erroEl.textContent = msg; erroEl.style.display = 'block'; }
-  erroEl.style.display = 'none';
-
-  if (!maquina || !gramatura || !corSel || !frasco){
-    erro('Selecione Máquina, Gramatura, Cor (ou "Todas as cores") e Frasco.'); return;
-  }
-  // Sentinela de "Todas as cores" vira string vazia de verdade na planilha (ver CRIT_COR_TODAS).
-  var cor = (corSel === CRIT_COR_TODAS) ? '' : corSel;
-  if (!critParamListSoproAtual.length){
-    erro('Essa máquina não tem parâmetros de Sopro cadastrados no sistema — confira o nome (Multipet 1, Multipet 2, SB01 ou Unipet 1).'); return;
-  }
-
-  var chaveM = norm(maquina), chaveG = norm(gramatura), chaveC = norm(cor), chaveF = norm(frasco);
-
-  // Mesma trava da Injeção: em modo "editar", se a Identificação foi alterada pra uma
-  // combinação que já tem outro grupo cadastrado (diferente do que está sendo editado),
-  // bloqueia o salvamento em vez de misturar os dois grupos sem avisar.
-  if (critGrupoOriginalSopro){
-    var indicesGrupoOriginalSopro = {};
-    critGrupoOriginalSopro.itens.forEach(function(t){ indicesGrupoOriginalSopro[t._index] = true; });
-    var colideComOutroGrupoSopro = toleranciasSopro.some(function(t){
-      if (indicesGrupoOriginalSopro[t._index]) return false; // é o próprio grupo sendo editado
-      if (t.ativoFalso) return false;
-      return t._maquina===chaveM && t._gramatura===chaveG && t._cor===chaveC && t._resina===chaveF;
-    });
-    if (colideComOutroGrupoSopro){
-      erro('Já existe um critério cadastrado para "' + maquina + ' · ' + gramatura + ' · ' + corLabelCriterio(cor) + ' · ' + frasco + '". Escolha outra combinação, ou exclua esse grupo existente antes de mudar pra essa.');
-      return;
-    }
-  }
-
-  var existentePorParam = {};
-  (critGrupoOriginalSopro ? critGrupoOriginalSopro.itens : toleranciasSopro.filter(function(t){
-    return t._maquina===chaveM && t._gramatura===chaveG && t._cor===chaveC && t._resina===chaveF;
-  })).forEach(function(t){ existentePorParam[t.parametro] = t; });
-
-  var toPatch = [], toAdd = [], toDelete = [], algumPreenchido = false;
-  var chavesComp = { m: chaveM, g: chaveG, c: chaveC, r: chaveF, mOrig: maquina, gOrig: gramatura, rOrig: frasco };
-  for (var idx = 0; idx < critParamListSoproAtual.length; idx++){
-    var param = critParamListSoproAtual[idx].param;
-    var min = document.getElementById('critMinS_'+idx).value.trim();
-    var max = document.getElementById('critMaxS_'+idx).value.trim();
-    if (min && isNaN(paraNumero(min))){ erro('Mínimo de "'+param+'" precisa ser um número.'); return; }
-    if (max && isNaN(paraNumero(max))){ erro('Máximo de "'+param+'" precisa ser um número.'); return; }
-    if (min && max && !isNaN(paraNumero(min)) && !isNaN(paraNumero(max)) && paraNumero(min) > paraNumero(max)){
-      erro('Em "'+param+'", o mínimo não pode ser maior que o máximo.'); return;
-    }
-    var existente = existentePorParam[param];
-    // ['maquina','gramatura','cor','frasco','parametro','valor_min','valor_max','ativo'] — tabela própria do Sopro, sem "processo".
-    var linha = [maquina, gramatura, cor, frasco, param, min || null, max || null, true];
-    if (min || max){
-      algumPreenchido = true;
-      if (existente){
-        if (criterioMudou(existente, chavesComp, min, max)) toPatch.push({ index: existente._index, linha: linha, min: min, max: max, chaveM: chaveM, chaveG: chaveG, chaveC: chaveC, chaveX: chaveF, chaveP: norm(param) });
-      }
-      else toAdd.push(linha);
-    } else if (existente){
-      toDelete.push(existente._index);
-    }
-  }
-
-  if (!algumPreenchido && !toDelete.length){
-    erro('Preencha o Mínimo ou o Máximo de pelo menos um parâmetro.'); return;
-  }
-  if (!toPatch.length && !toAdd.length && !toDelete.length){
-    fecharFormCriterioSopro(); mostrarToast('Nenhuma alteração para salvar.'); return;
-  }
-
-  var btn = document.getElementById('critBtnSalvarSopro');
-  btn.disabled = true; btn.textContent = 'Salvando…';
-  try {
-    var token = await getToken();
-    await garantirTabelaSopro(TABELA_TOLERANCIAS_SOPRO.worksheet, TABELA_TOLERANCIAS_SOPRO.tabela, ['maquina','gramatura','cor','frasco','parametro','valor_min','valor_max','ativo'], token);
-    await atualizarLinhasTabelaLote(TABELA_TOLERANCIAS_SOPRO.worksheet, TABELA_TOLERANCIAS_SOPRO.tabela, toPatch, token);
-    await incluirLinhasTabelaLote(TABELA_TOLERANCIAS_SOPRO.tabela, toAdd, token);
-    await excluirLinhasTabelaLote(TABELA_TOLERANCIAS_SOPRO.worksheet, TABELA_TOLERANCIAS_SOPRO.tabela, toDelete, token);
-    await carregarToleranciasSopro(token);
-    await confirmarPatchesRecarregados(toPatch, function(){ return toleranciasSopro; }, carregarToleranciasSopro, token);
-    fecharFormCriterioSopro();
-    mostrarToast('Critérios salvos: ' + toAdd.length + ' criado(s), ' + toPatch.length + ' atualizado(s), ' + toDelete.length + ' removido(s).');
-  } catch (err) {
-    erro('Falha de conexão: ' + err.message);
-  }
-  btn.disabled = false; btn.textContent = 'Salvar critérios desta combinação ✓';
-}
-
-function onCliqueExcluirGrupoSopro(botao, i){
-  if (botao.dataset.confirmando === '1'){
-    clearTimeout(botao._confirmT);
-    excluirGrupoSopro(i);
-    return;
-  }
-  botao.dataset.confirmando = '1';
-  botao.classList.add('confirmando');
-  var textoOriginal = botao.textContent;
-  botao.textContent = 'Confirmar?';
-  botao._confirmT = setTimeout(function(){
-    botao.dataset.confirmando = '0';
-    botao.classList.remove('confirmando');
-    botao.textContent = textoOriginal;
-  }, 3000);
-}
-
-async function excluirGrupoSopro(i){
-  var g = criteriosGruposAtuaisSopro[i];
-  if (!g) return;
-  var indices = g.itens.map(function(t){ return t._index; }).sort(function(a,b){ return b - a; });
-  try {
-    var token = await getToken();
-    await excluirLinhasTabelaLote(TABELA_TOLERANCIAS_SOPRO.worksheet, TABELA_TOLERANCIAS_SOPRO.tabela, indices, token);
-    await carregarToleranciasSopro(token);
-    mostrarToast('Critérios de ' + g.maquina + ' · ' + g.gramatura + ' · ' + g.cor + ' · ' + g.frasco + ' removidos.');
-  } catch (err) {
-    mostrarToast('Falha de conexão: ' + err.message, true);
-  }
-}
-
 async function atualizarCriteriosSopro(){
   var btn = document.getElementById('btnAtualizarCriteriosSopro');
   btn.disabled = true; btn.textContent = 'Atualizando…';
@@ -7645,6 +8255,7 @@ async function conectarPlanilha(){
     }
     itemId = 'listas'; driveId = 'listas';
     await pcfgCarregar();   // parâmetros renomeados/excluídos/incluídos
+    await psCarregar();     // parâmetros por máquina do Sopro
     dot.className = 'status-dot online'; label.textContent = 'conectado';
     await carregarTolerancias(token);
     await carregarToleranciasSopro(token);
@@ -9647,7 +10258,7 @@ function relGruposMaq(processo, maquina, sessoes) {
   }
   return grupos;
 }
-function relRotuloProduto(processo) { return function(s) { if (s.parada) return 'PARADA'; return processo === 'injecao' ? (s.gramatura || '-') + ' · ' + (s.resina || '-') : (s.frasco || '-') + ' · ' + (s.gramatura || '-'); }; }
+function relRotuloProduto(processo) { return function(s) { if (s.parada) return 'PARADA'; return processo === 'injecao' ? (s.gramatura || '-') + ' · ' + (s.resina || '-') : psProduto(s, '-'); }; }
 async function relPdfPorMaquina(processo, P, maqs, destaque, agora) {
   const JsPDF = await carregarJsPDF(), ehInj = processo === 'injecao';
   agora = agora || new Date();
@@ -9655,7 +10266,7 @@ async function relPdfPorMaquina(processo, P, maqs, destaque, agora) {
   let nFora = 0, nNao = 0;
   maqs.forEach(function(m, i) {
     const r = gerarPdfDia({ JsPDF: JsPDF, doc: doc, novaPagina: i > 0, semPaginas: true, turno: P, processo: ehInj ? 'Injeção' : 'Sopro', maquina: m.nome, agora: agora, ini: P.ini,
-      sessoes: m.sessoes, grupos: relGruposMaq(processo, m.nome, m.sessoes), destaque: destaque || null, rotuloProduto: relRotuloProduto(processo) });
+      sessoes: m.sessoes, tipoDe: ehInj ? null : psTipoPdf(m.nome, m.sessoes), grupos: relGruposMaq(processo, m.nome, m.sessoes), destaque: destaque || null, rotuloProduto: relRotuloProduto(processo) });
     nFora += r.nFora; nNao += r.nNao;
   });
   relNumerar(doc);
@@ -9958,7 +10569,7 @@ function numAviso(el) {
 async function regGarantirColunasNovas() {
   try {
     await lstIniciar();
-    const pedidos = [['TabelaRegistrosInjecao', [PARADA_PARAM].concat(PARAMETROS_INJECAO)], ['TabelaRegistrosSopro', [PARADA_PARAM, 'justificativa']]];
+    const pedidos = [['TabelaRegistrosInjecao', [PARADA_PARAM].concat(PARAMETROS_INJECAO)], ['TabelaRegistrosSopro', [PARADA_PARAM, 'justificativa', 'volume'].concat(lstParametrosSopro())], ['TabelaTolerancias_Sopro', ['volume', 'tipo']]];
     for (const p of pedidos) {
       if (!LST.listas[p[0]]) continue;
       const c = await lstColunas(p[0]);
