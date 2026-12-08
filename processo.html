@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 08/12/2026 14:04</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 08/12/2026 16:32</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1208,7 +1208,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>08/12/2026 14:04</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>08/12/2026 16:32</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1854,8 +1854,8 @@
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field"><label>Máquina</label><select id="lmMaquinaS" onchange="lmTrocarMaquinaSopro()"></select></div>
             <div class="field"><label for="lmResponsavelS">Responsável</label><input id="lmResponsavelS" list="lmOperadoresS" autocomplete="off" placeholder="Digite o nome do operador"><datalist id="lmOperadoresS"></datalist></div>
-            <div class="field"><label>Frasco</label><select id="lmFrascoS" onchange="lmRenderSopro()"></select></div>
-            <div class="field"><label>Volume</label><select id="lmVolumeS" onchange="LM.volumeSopro=this.value;lmRenderSopro()"></select></div>
+            <div class="field"><label>Frasco</label><select id="lmFrascoS" onchange="psFrascoMudou()"></select><input id="lmFrascoOutroS" class="ps-outro" placeholder="Digite o nome do frasco" autocomplete="off" hidden oninput="lmRenderSopro()"><span class="ps-cont" id="lmFrascoContS"></span></div>
+            <div class="field"><label>Volume</label><select id="lmVolumeS" onchange="psVolumeMudou()"></select><input id="lmVolumeOutroS" class="ps-outro" placeholder="ex.: 600 mL" autocomplete="off" hidden oninput="psVolumeOutroDigitado()"><span class="ps-cont" id="lmVolumeContS"></span></div>
             <div class="field"><label>Gramatura</label><select id="lmGramaturaS" onchange="LM.gramaturaSopro=this.value"></select></div>
             <div class="field"><label>Cor</label><select id="lmCorS" onchange="LM.corSopro=this.value"></select></div>
             <div class="field"><label>Lançado em</label><input id="lmAgoraS" readonly></div>
@@ -4632,6 +4632,7 @@ function lmTrocarMaquinaSopro() {
   LM.maquinaSopro = maquina;
   var val = {}; (LM.valoresSopro || []).forEach(function(i) { val[i.parametro] = i.valor; });
   LM.valoresSopro = psListaPlana(maquina).map(function(x) { return { parametro: x.param, valor: val[x.param] || '' }; });
+  psPreencherVolumes();
   lmRenderSopro();
 }
 function psLinhaParamSopro(nome, valor, status, idx, tol) {
@@ -4641,12 +4642,12 @@ function psLinhaParamSopro(nome, valor, status, idx, tol) {
   return h.replace('<div class="pname">' + escHtml(nome) + '</div>', '<div class="pname">' + escHtml(nome) + tag + '</div>' + fx);
 }
 function lmRenderSopro() {
-  var maquina = document.getElementById('lmMaquinaS').value, frasco = document.getElementById('lmFrascoS').value, volume = LM.volumeSopro || '';
+  var maquina = document.getElementById('lmMaquinaS').value, frasco = psFrascoAtual(), volume = LM.volumeSopro || '';
   var grupos = psGruposMaq(maquina);
   var aviso = '';
   if (maquina && frasco && volume && !psCritDe(maquina, frasco, volume).some(function(t) { return !t.ativoFalso; }))
     aviso = '<div class="ps-aviso">Sem critério cadastrado para <b>' + escHtml(maquina + ' · ' + frasco + ' · ' + volume) + '</b>. Os valores ficam sem comparação (cinza) e o registro pode ser salvo normalmente.</div>';
-  else if (maquina && (!frasco || !volume)) aviso = '<div class="ps-aviso neutro">Escolha o frasco e o volume para ver os critérios.</div>';
+  else if (maquina && (!frasco || !volume)) aviso = '<div class="ps-aviso neutro">Escolha o volume e o frasco para ver os critérios.</div>';
   var i = 0;
   var html = Object.keys(grupos).map(function(grupo) {
     var linhas = grupos[grupo].map(function(nome) {
@@ -4663,7 +4664,7 @@ function lmRenderSopro() {
 }
 function lmAtualizarValorSopro(idx, novoValor) {
   LM.valoresSopro[idx].valor = novoValor;
-  var tol = psBuscarTol(document.getElementById('lmMaquinaS').value, document.getElementById('lmFrascoS').value, LM.volumeSopro || '', LM.valoresSopro[idx].parametro);
+  var tol = psBuscarTol(document.getElementById('lmMaquinaS').value, psFrascoAtual(), LM.volumeSopro || '', LM.valoresSopro[idx].parametro);
   var status = lmStatus(novoValor, tol);
   var row = document.querySelectorAll('#lmParamsSopro .prow-param')[idx];
   if (!row) return;
@@ -4672,14 +4673,64 @@ function lmAtualizarValorSopro(idx, novoValor) {
   if (pill) { pill.className = 'flagpill ' + status; pill.textContent = status === 'ok' ? 'OK' : status === 'bad' ? 'Fora' : '—'; }
   justSync('sopro', row, LM.valoresSopro[idx].parametro, status);
 }
+// Volume e Frasco vêm dos critérios cadastrados: Máquina -> Volumes com critério -> Frascos com critério (Cleber, 08/12/2026)
+const PS_OUTRO = '__outro__';
+function psVolumesComCrit(maq) {
+  var vis = {}, out = [];
+  toleranciasSopro.forEach(function(t) { if (t.ativoFalso || !t.volume || t._maquina !== psChave(maq) || vis[t._volume]) return; vis[t._volume] = 1; out.push(t.volume); });
+  return out.sort(function(a, b) { return (psVolMl(a) || 0) - (psVolMl(b) || 0); });
+}
+function psFrascosComCrit(maq, vol) {
+  var vis = {}, out = [], kv = psVolChave(vol);
+  toleranciasSopro.forEach(function(t) { if (t.ativoFalso || !t.frasco || t._maquina !== psChave(maq) || t._volume !== kv || vis[t._frasco]) return; vis[t._frasco] = 1; out.push(t.frasco); });
+  return out.sort(function(a, b) { return a.localeCompare(b, 'pt-BR'); });
+}
+function psOpcoesComOutro(lista, ph) {
+  return '<option value="" selected disabled>' + ph + '</option>' + lista.map(function(v) { return '<option value="' + escHtml(v) + '">' + escHtml(v) + '</option>'; }).join('') + '<option value="' + PS_OUTRO + '">Outros… (digitar)</option>';
+}
+function psFrascoAtual() {
+  var s = document.getElementById('lmFrascoS'); if (!s) return '';
+  return s.value === PS_OUTRO ? document.getElementById('lmFrascoOutroS').value.trim() : s.value;
+}
+function psVolumeDigitado(v) { var ml = psVolMl(v); return isNaN(ml) ? String(v || '').trim() : psVolFmt(ml); }
+function psPreencherFrascos() {
+  var maq = document.getElementById('lmMaquinaS').value, vol = LM.volumeSopro || '';
+  var lista = maq && vol ? psFrascosComCrit(maq, vol) : [];
+  document.getElementById('lmFrascoS').innerHTML = psOpcoesComOutro(lista, vol ? 'Selecione o frasco' : 'Escolha o volume primeiro');
+  document.getElementById('lmFrascoOutroS').hidden = true; document.getElementById('lmFrascoOutroS').value = '';
+  document.getElementById('lmFrascoContS').textContent = vol ? (lista.length ? lista.length + ' frasco(s) com critério na ' + maq + ' · ' + vol : 'Nenhum frasco com critério na ' + maq + ' · ' + vol + ' — use "Outros"') : '';
+}
+function psPreencherVolumes() {
+  var maq = document.getElementById('lmMaquinaS').value, lista = maq ? psVolumesComCrit(maq) : [];
+  document.getElementById('lmVolumeS').innerHTML = psOpcoesComOutro(lista, maq ? 'Selecione o volume' : 'Escolha a máquina primeiro');
+  document.getElementById('lmVolumeOutroS').hidden = true; document.getElementById('lmVolumeOutroS').value = '';
+  document.getElementById('lmVolumeContS').textContent = maq ? (lista.length ? lista.length + ' volume(s) com critério na ' + maq : 'Nenhum volume com critério na ' + maq + ' — use "Outros"') : '';
+  LM.volumeSopro = '';
+  psPreencherFrascos();
+}
+function psVolumeMudou() {
+  var s = document.getElementById('lmVolumeS'), o = document.getElementById('lmVolumeOutroS');
+  o.hidden = s.value !== PS_OUTRO;
+  LM.volumeSopro = s.value === PS_OUTRO ? psVolumeDigitado(o.value) : s.value;
+  if (s.value === PS_OUTRO) setTimeout(function() { o.focus(); }, 30);
+  psPreencherFrascos(); lmRenderSopro();
+}
+function psVolumeOutroDigitado() { LM.volumeSopro = psVolumeDigitado(document.getElementById('lmVolumeOutroS').value); lmRenderSopro(); }
+function psFrascoMudou() {
+  var s = document.getElementById('lmFrascoS'), o = document.getElementById('lmFrascoOutroS');
+  o.hidden = s.value !== PS_OUTRO;
+  if (s.value === PS_OUTRO) setTimeout(function() { o.focus(); }, 30);
+  lmRenderSopro();
+}
 function psAbrirFormSopro() {   // chamado ao abrir o Registro do Check List do Sopro
+  var grid = document.querySelector('#lmFormSopro .grid-2');
+  ['lmResponsavelS', 'lmMaquinaS', 'lmVolumeS', 'lmFrascoS', 'lmGramaturaS', 'lmCorS', 'lmAgoraS'].forEach(function(id) { var e = document.getElementById(id); if (e && grid) grid.appendChild(e.closest('.field')); });
   var maqs = psMaquinasComParametros();
   lmPopularSelect('lmMaquinaS', maqs, 'Selecione a máquina');
-  document.getElementById('lmMaquinaS').value = maqs[0] || '';
-  document.getElementById('lmVolumeS').innerHTML = psOpcoes(psVolumesLista(), '', 'Selecione o volume');
   document.getElementById('lmGramaturaS').innerHTML = psOpcoes(lmOpcoesLista('gramaturasSopro'), '', 'Selecione a gramatura');
   document.getElementById('lmCorS').innerHTML = psOpcoes(lmOpcoesLista('coresSopro'), '', 'Selecione a cor');
   LM.volumeSopro = ''; LM.valoresSopro = [];
+  psPreencherVolumes();
 }
 // PDF: (P) / (R) depois do nome do parâmetro, pelo critério do último frasco/volume do período
 function psTipoPdf(maquina, sessoes) {
@@ -5202,6 +5253,7 @@ async function psImpSalvarTodos() {
     '.ps-pop{display:block;font-size:11.5px;color:var(--text-dim);margin-top:4px}.ps-pop b{color:var(--text)}.ps-warn{display:block;font-size:11.5px;color:var(--warn);font-weight:600;margin-top:3px}' +
     '.ps-aviso{border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;padding:9px 12px;font-size:13px;background:var(--warn-bg);margin:0 0 12px}.ps-aviso.neutro{border-left-color:var(--text-dim);background:var(--surface-2)}.ps-aviso.ok{border-left-color:var(--ok);background:var(--ok-bg)}' +
     '.ps-erro{color:var(--danger);font-weight:600;font-size:13px;margin-top:10px}.ps-sem{color:var(--text-dim)}' +
+    '.ps-outro{margin-top:6px;width:100%}.ps-cont{display:block;font-size:11.5px;color:var(--text-dim);margin-top:4px}' +
     '.ps-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:1px}.ps-tag.p{background:var(--blue-bg);color:var(--blue)}.ps-tag.r{background:var(--dim-bg);color:var(--text-dim)}' +
     '.ps-fx{font-size:11.5px;color:var(--text-dim);margin-top:2px}' +
     '.ps-rev td:nth-child(5) select{min-width:122px}#critParamRowsSopro .ps-critrow,#critParamRowsSopro .ps-crit-head{grid-template-columns:1fr 110px 110px 130px}#critParamRowsSopro .ps-critrow select{border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:7px 8px;font:inherit;font-size:13px;color:var(--text)}' +
@@ -6943,7 +6995,7 @@ function lmMontarConferencia(processo){
       return [g[0], g[1].map(function(p){ var tol = lmBuscarTolerancia(maquina, gramatura, p); var v = (valores[p] || '').trim(); return { parametro: p, rotulo: pcEf.rotulo[p] || '', valor: v, tol: tol, status: lmStatus(v, tol) }; })];
     });
   } else {
-    var maqS = document.getElementById('lmMaquinaS').value, frasco = document.getElementById('lmFrascoS').value;
+    var maqS = document.getElementById('lmMaquinaS').value, frasco = psFrascoAtual();
     ident = { maquina: maqS, responsavel: document.getElementById('lmResponsavelS').value.trim(), frasco: frasco, volume: LM.volumeSopro || '', gramatura: LM.gramaturaSopro, cor: LM.corSopro,
       produto: frasco + (LM.volumeSopro ? ' ' + LM.volumeSopro : '') + ' · ' + LM.gramaturaSopro, quando: lmAgora() };
     valores = {}; LM.valoresSopro.forEach(function(it){ valores[it.parametro] = it.valor; });
@@ -6973,8 +7025,8 @@ function lmConferir(processo){
       erro('Preencha Máquina, Responsável, Gramatura, Cor e Resina antes de salvar.'); return;
     }
   } else {
-    if (!document.getElementById('lmMaquinaS').value || !document.getElementById('lmResponsavelS').value.trim() || !document.getElementById('lmFrascoS').value || ((listas.volumesSopro || []).length && !LM.volumeSopro) || !LM.gramaturaSopro || !LM.corSopro){
-      erro('Preencha Máquina, Responsável, Frasco, Volume, Gramatura e Cor antes de salvar.'); return;
+    if (!document.getElementById('lmMaquinaS').value || !document.getElementById('lmResponsavelS').value.trim() || !psFrascoAtual() || !LM.volumeSopro || !LM.gramaturaSopro || !LM.corSopro){
+      erro('Preencha Responsável, Máquina, Volume, Frasco, Gramatura e Cor antes de salvar.'); return;
     }
   }
   if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
