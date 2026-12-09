@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 09/12/2026 08:36</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 09/12/2026 09:54</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1209,7 +1209,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>09/12/2026 08:36</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>09/12/2026 09:54</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -8613,7 +8613,7 @@ async function carregarTolerancias(token){
 // sem gerar erro; a tabela é criada sozinha no primeiro "+" clicado em qualquer lista do Sopro
 // (ver garantirTabelaSopro, chamada em adicionarItemLista). O tipo parametrosInjecao (41 linhas
 // fixas) é ignorado aqui porque já vem da constante PARAMETROS_INJECAO, não precisa duplicar.
-async function carregarUmaTabelaListas(worksheet, tabela, token, destino){
+async function carregarUmaTabelaListas(worksheet, tabela, token, destino, alvo){
   try {
     var resp = await fetch('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/' + worksheet + '/tables/' + tabela + '/rows', { headers: { Authorization: 'Bearer ' + token } });
     if (!resp.ok) return; // tabela ainda não existe (ex.: Sopro antes do 1º cadastro) — segue com as listas vazias
@@ -8624,7 +8624,7 @@ async function carregarUmaTabelaListas(worksheet, tabela, token, destino){
       if (!chave || LISTA_CHAVE_PARA_TABELA[chave] !== destino) return;
       var valor = (v[1] === undefined || v[1] === null) ? '' : String(v[1]).trim();
       if (!valor) return;
-      listas[chave].push({ valor: valor, _index: row.index });
+      (alvo || listas)[chave].push({ valor: valor, _index: row.index });
     });
   } catch (e) {
     console.error('Falha ao carregar listas de apoio de ' + worksheet + ':', e);
@@ -8632,9 +8632,10 @@ async function carregarUmaTabelaListas(worksheet, tabela, token, destino){
 }
 
 async function carregarListas(token){
-  listas = { maquinas: [], gramaturas: [], cores: [], resinas: [], operadores: [], maquinasSopro: [], gramaturasSopro: [], coresSopro: [], frascos: [], volumesSopro: [], operadoresSopro: [] };
-  await carregarUmaTabelaListas(TABELA_LISTAS_INJECAO.worksheet, TABELA_LISTAS_INJECAO.tabela, token, 'injecao');
-  await carregarUmaTabelaListas(TABELA_LISTAS_SOPRO.worksheet, TABELA_LISTAS_SOPRO.tabela, token, 'sopro');
+  var novo = { maquinas: [], gramaturas: [], cores: [], resinas: [], operadores: [], maquinasSopro: [], gramaturasSopro: [], coresSopro: [], frascos: [], volumesSopro: [], operadoresSopro: [] };
+  await carregarUmaTabelaListas(TABELA_LISTAS_INJECAO.worksheet, TABELA_LISTAS_INJECAO.tabela, token, 'injecao', novo);
+  await carregarUmaTabelaListas(TABELA_LISTAS_SOPRO.worksheet, TABELA_LISTAS_SOPRO.tabela, token, 'sopro', novo);
+  listas = novo;   // troca de uma vez: quem ler no meio da leitura vê as listas anteriores, não vazias
   if (typeof renderListas === 'function') renderListas();
 }
 
@@ -12072,6 +12073,41 @@ async function dsAtualizarRegistros() {
     '.dcs-in{padding:10px 12px}.dcs-tool{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}' +
     '.dc-pdfbt{align-self:flex-end;margin-left:auto}#dcsConteudo .dv3-filterbar{align-items:flex-end}';
   document.head.appendChild(css);
+})();
+
+/* =============================================================================
+   Correção (09/12/2026): no celular/tablet o check list costuma ser aberto antes de a conexão
+   terminar de ler as listas de apoio (Gramatura, Cor, Responsável… são lidas por último).
+   O formulário era montado com as listas ainda vazias e não se atualizava depois.
+   Agora, quando as listas (e os critérios) chegam, o formulário aberto é preenchido de novo,
+   mantendo o que já foi escolhido.
+   ============================================================================= */
+function lmFormAberto() { var f = document.getElementById('lmFullscreen'); return !!(f && !f.hidden); }
+function lmAtualizarListasAbertas() {
+  if (!lmFormAberto()) return;
+  var digitando = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && document.getElementById('lmFullscreen').contains(document.activeElement);
+  var dl = function(id, chave) { var e = document.getElementById(id); if (e) e.innerHTML = lmOpcoesLista(chave).map(function(v) { return '<option value="' + escHtml(v) + '">'; }).join(''); };
+  if (!document.getElementById('lmFormSopro').hidden) {
+    var g = document.getElementById('lmGramaturaS'), c = document.getElementById('lmCorS');
+    var gv = LM.gramaturaSopro || g.value, cv = LM.corSopro || c.value;
+    g.innerHTML = psOpcoes(lmOpcoesLista('gramaturasSopro'), gv, 'Selecione a gramatura');
+    c.innerHTML = psOpcoes(lmOpcoesLista('coresSopro'), cv, 'Selecione a cor');
+    dl('lmOperadoresS', 'operadoresSopro');
+    var vs = document.getElementById('lmVolumeS');
+    if (document.getElementById('lmMaquinaS').value && !LM.volumeSopro && vs && !vs.value) psPreencherVolumes();
+    if (!digitando) try { lmRenderSopro(); } catch (e) {}
+  } else if (!document.getElementById('lmFormInjecao').hidden) {
+    lmPopularSelect('lmMaquinaI', lmOpcoesLista('maquinas'), 'Selecione a máquina', true);
+    lmPopularSelect('lmGramaturaI', lmOpcoesLista('gramaturas'), 'Selecione a gramatura', true);
+    lmPopularSelect('lmCorI', lmOpcoesLista('cores'), 'Selecione a cor', true);
+    lmPopularSelect('lmResinaI', lmOpcoesLista('resinas'), 'Selecione a resina', true);
+    dl('lmOperadoresI', 'operadores');
+    if (!digitando) try { lmRenderInjecao(); } catch (e) {}
+  }
+}
+(function() {
+  var cl = carregarListas;
+  carregarListas = async function() { var r = await cl.apply(this, arguments); try { lmAtualizarListasAbertas(); } catch (e) {} return r; };
 })();
 
 </script>
