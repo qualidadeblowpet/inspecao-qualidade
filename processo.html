@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 08/12/2026 17:05</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 09/12/2026 08:36</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1209,7 +1209,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>08/12/2026 17:05</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>09/12/2026 08:36</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1221,6 +1221,8 @@
       <div class="a-acts">
         <button class="btn" id="btnCarregarDash" data-acts="dashboard" onclick="carregarRegistrosInjecao()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span class="bt">Carregar registros</span></button>
         <button class="btn" id="btnCarregarTabela" data-acts="dadosCadastrados" onclick="carregarRegistrosInjecao()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span class="bt">Carregar registros</span></button>
+        <button class="btn ds-atualizar" id="btnAtualizarDashSopro" data-acts="dashboardSopro" onclick="dsAtualizarRegistros()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span class="bt">Atualizar registros</span></button>
+        <button class="btn ds-atualizar" id="btnAtualizarTabelaSopro" data-acts="dadosCadastradosSopro" onclick="dsAtualizarRegistros()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span class="bt">Atualizar registros</span></button>
       </div>
       <button type="button" class="a-ic-btn" id="btnTemaTopo" onclick="alternarTema()" title="Tema claro / escuro" aria-label="Trocar tema"></button>
     </header>
@@ -1277,9 +1279,11 @@
     <div id="tabelaConteudo" hidden>
       <div class="dv3-filterbar">
         <div class="dv3-filtergroup"><label>Máquina</label><div class="dv3-msel" id="tMaquinaWrap"></div></div>
+        <div class="dv3-filtergroup"><label>Produto</label><div class="dv3-msel" id="tProdutoWrap"></div></div>
         <div class="dv3-filtergroup"><label>Data inicial</label><input type="date" id="tData_de"></div>
         <div class="dv3-filtergroup"><label>Data final</label><input type="date" id="tData_ate"></div>
         <button class="dv3-filtergroup dv3-btnfiltrar" onclick="aplicarFiltroTabela()">Aplicar filtro</button>
+        <button type="button" class="btn btn-outline dc-pdfbt" id="dcPdfInjBt" onclick="dcPdfInjecao()">📄 Exportar PDF</button>
       </div>
       <p class="note reg-janela" hidden></p>
       <p class="note" id="tabelaContagem"></p>
@@ -1757,9 +1761,18 @@
   </div>
   <div id="pageDadosCadastradosSopro" hidden>
     <h1 class="page-title">Dados Cadastrados — Sopro</h1>
-    <div class="card" style="max-width:560px;">
-      <h3>Ainda em construção</h3>
-      <p class="desc" style="margin-bottom:0;">A tabela de registros do Sopro (igual à de Injeção) ainda não foi construída. Por enquanto, use o <strong>Registro do Check List</strong> do Sopro, no menu ao lado, pra cadastrar os dados.</p>
+    <div id="dcsLoading" class="loading-row" hidden><div class="spinner"></div> Carregando os registros…</div>
+    <div id="dcsConteudo" hidden>
+      <div class="dv3-filterbar">
+        <div class="dv3-filtergroup"><label>Volume</label><select id="dcsFVol" onchange="dcsFiltro('vol', this.value)"></select></div>
+        <div class="dv3-filtergroup"><label>Frasco</label><select id="dcsFFr" onchange="dcsFiltro('fr', this.value)"></select></div>
+        <div class="dv3-filtergroup"><label>Data inicial</label><input type="date" id="dcsDe"></div>
+        <div class="dv3-filtergroup"><label>Data final</label><input type="date" id="dcsAte"></div>
+        <button class="dv3-filtergroup dv3-btnfiltrar" onclick="dcsAplicar()">Aplicar filtro</button>
+        <button type="button" class="btn btn-outline" id="dcsLimpar" style="align-self:flex-end" onclick="dcsLimpar()" hidden>Limpar volume/frasco</button>
+      </div>
+      <p class="note" id="dcsJanela"></p>
+      <div id="dcsMaquinas"></div>
     </div>
   </div>
   <div id="pageCriteriosSopro" hidden>
@@ -7563,6 +7576,7 @@ function construirCabecalhoTabelaLarga(){
 
 function popularFiltroTabela(){
   mselConfigurar('tMaquina', valoresUnicos('maquina'), [], null, 'Todas');
+  mselConfigurar('tProduto', dcProdutosInj(), (MSEL_REGISTRO.tProduto && MSEL_REGISTRO.tProduto.selecionados) || [], null, 'Todos');
   var datasIso = registrosCarregados.map(function(r){ return paraDataISO(r.data); }).filter(Boolean).sort();
   document.getElementById('tData_de').value = datasIso[0] || '';
   document.getElementById('tData_ate').value = datasIso[datasIso.length-1] || '';
@@ -7573,12 +7587,14 @@ var LIMITE_LINHAS_TABELA_LARGA = 300;
 
 function aplicarFiltroTabela(){
   var maquinas = mselValores('tMaquina');
+  var produtos = mselValores('tProduto');
   var de = document.getElementById('tData_de').value;
   var ate = document.getElementById('tData_ate').value;
   if (regPrecisaAmpliar(de)) { regAmpliarTabela(de, ate, maquinas); return; }   // data anterior ao que foi carregado
 
   var filtrados = registrosCarregados.filter(function(r){
     if (!valorBateFiltro(maquinas, r.maquina, 'maquina')) return false;
+    if (!dcProdPassaInj(produtos, r)) return false;
     var iso = paraDataISO(r.data);
     if (de && iso && iso < de) return false;
     if (ate && iso && iso > ate) return false;
@@ -7595,6 +7611,7 @@ function verJustificativaTabela(i){
   mostrarJustificativa(s.maquina + ' · ' + s.data + ' ' + s.hora + ' · ' + (s.responsavel || ''), s.justificativa);
 }
 function renderTabelaLarga(sessoes){
+  DC.injSessoes = sessoes;   // o PDF leva todos os horários do filtro (a tela mostra até 300)
   var wrap = document.getElementById('widetable');
   var body = document.getElementById('widetableBody');
   var vazia = document.getElementById('tabelaVazia');
@@ -11761,6 +11778,301 @@ async function regGarantirColunasNovas() {
   } catch (e) { console.warn('[colunas novas] ' + ((e && e.message) || e)); }
 }
 (function() { let n = 0; const t = setInterval(function() { if ((typeof itemId !== 'undefined' && itemId) || ++n > 120) { clearInterval(t); if (itemId) regGarantirColunasNovas(); } }, 1500); })();
+
+</script>
+<script>
+/* =============================================================================
+   Dados Cadastrados (Cleber, 09/12/2026)
+   - Injeção: filtro "Produto" (Gramatura · Resina) + "Exportar PDF" com todos os horários do filtro.
+   - Sopro: filtros Volume / Frasco / datas e uma aba recolhível por máquina (tabela própria de
+     parâmetros de cada máquina) com "PDF da máquina".
+   - PDF: A4 deitado, todos os parâmetros na largura de 1 folha (nomes na vertical); quebra só na
+     vertical. Valor fora em vermelho; justificativa numerada e listada no fim.
+   - "Atualizar registros" no Dashboard e nos Dados Cadastrados do Sopro.
+   ============================================================================= */
+var DC = { injSessoes: [] };
+function dcTxt(s) { return pdTxt(s).replace(/\s*·\s*/g, ' - '); }
+function dcDataCurta(d) { return String(d || '').replace(/^(\d\d\/\d\d\/)\d\d(\d\d)$/, '$1$2'); }
+
+/* ---------- gerador do PDF (tabela larga) ---------- */
+// o: { titulo, filtros, fixas:[{t, w}], params:[nomes], linhas:[{ fixas:[...], valores:{p:{valor,dentro}}, parada, just }], maqIdx }
+async function dcGerarPdf(o) {
+  var JsPDF = await carregarJsPDF();
+  var doc = new JsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+  var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 7;
+  var larguraFixas = o.fixas.reduce(function(s, f) { return s + f.w; }, 0) + 6;
+  var wp = Math.max(3.2, (W - 2 * M - larguraFixas) / Math.max(1, o.params.length));
+  var just = [];
+  var body = o.linhas.map(function(l) {
+    var nj = '';
+    if (l.just && !l.parada) { just.push([l.fixas[0] + ' ' + l.fixas[1] + (o.maqIdx !== undefined ? ' - ' + l.fixas[o.maqIdx] : ''), l.just]); nj = String(just.length); }
+    var fx = l.fixas.map(function(v) { return dcTxt(v || '—'); });
+    if (l.parada) return fx.concat([{ content: 'MÁQUINA PARADA', colSpan: o.params.length + 1, styles: { halign: 'center', textColor: [84, 110, 138], fontStyle: 'bold' } }]);
+    return fx.concat([nj]).concat(o.params.map(function(p) {
+      var v = l.valores[p];
+      var val = v && v.valor !== undefined && v.valor !== null && v.valor !== '' ? String(v.valor) : '—';
+      return { content: dcTxt(val), _fora: !!(v && v.dentro === 'NÃO') };
+    }));
+  });
+  var head = [o.fixas.map(function(f) { return f.t; }).concat(['Just.']).concat(o.params)];
+  var nFix = o.fixas.length + 1, colStyles = {};
+  o.fixas.forEach(function(f, i) { colStyles[i] = { cellWidth: f.w }; });
+  colStyles[o.fixas.length] = { cellWidth: 6, halign: 'center' };
+  o.params.forEach(function(p, i) { colStyles[nFix + i] = { cellWidth: wp, halign: 'center' }; });
+  var gerado = new Date();
+  var cab = function() {
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(31, 45, 61); doc.text(pdTxt(o.titulo), M, 10);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(91, 102, 114); doc.text(pdTxt(o.filtros), M, 14.5);
+    doc.text('Gerado em ' + pdData(gerado) + ' ' + pdHM(gerado), W - M, 10, { align: 'right' });
+  };
+  doc.autoTable({ head: head, body: body, startY: 18, margin: { left: M, right: M, top: 18, bottom: 10 }, theme: 'grid', tableWidth: W - 2 * M,
+    styles: { font: 'helvetica', fontSize: 4.9, cellPadding: { top: 0.7, bottom: 0.7, left: 0.25, right: 0.25 }, lineColor: [205, 211, 218], lineWidth: 0.1, textColor: [31, 45, 61], overflow: 'linebreak', valign: 'middle' },
+    headStyles: { fillColor: [233, 236, 240], textColor: [31, 45, 61], fontStyle: 'bold', fontSize: 5.6, valign: 'bottom', minCellHeight: 34 },
+    columnStyles: colStyles, showHead: 'everyPage',
+    didParseCell: function(d) {
+      if (d.section === 'head' && d.column.index >= nFix) { d.cell._rot = d.cell.text.join(' '); d.cell.text = ['']; }
+      if (d.section === 'body' && d.cell.raw && d.cell.raw._fora) { d.cell.styles.textColor = [200, 40, 40]; d.cell.styles.fontStyle = 'bold'; d.cell.styles.fillColor = [253, 232, 232]; }
+      else if (d.section === 'body' && d.row.index % 2 === 1) d.cell.styles.fillColor = [248, 249, 251];
+    },
+    didDrawCell: function(d) {
+      if (d.section === 'head' && d.cell._rot) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(5.4); doc.setTextColor(31, 45, 61);
+        var orig = dcTxt(d.cell._rot), t = orig, maxW = d.cell.height - 2.5;
+        while (doc.getTextWidth(t) > maxW && t.length > 4) t = t.slice(0, -2);
+        if (t !== orig) t = t.slice(0, -2) + '...';
+        doc.text(t, d.cell.x + d.cell.width / 2 + 0.9, d.cell.y + d.cell.height - 1.2, { angle: 90 });
+      }
+    },
+    didDrawPage: cab });
+  if (just.length) {
+    var y = doc.lastAutoTable.finalY + 6; if (y > H - 30) { doc.addPage(); cab(); y = 22; }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(31, 45, 61); doc.text('Justificativas', M, y);
+    doc.autoTable({ startY: y + 2, margin: { left: M, right: M, top: 18, bottom: 10 }, theme: 'grid', head: [['Nº', 'Horário', 'Justificativa']],
+      body: just.map(function(j, i) { return [String(i + 1), dcTxt(j[0]), dcTxt(j[1])]; }),
+      styles: { fontSize: 6.5, cellPadding: 1, lineColor: [205, 211, 218], lineWidth: 0.1 }, headStyles: { fillColor: [233, 236, 240], textColor: [31, 45, 61] },
+      columnStyles: { 0: { cellWidth: 8, halign: 'center' }, 1: { cellWidth: 45 } }, didDrawPage: cab });
+  }
+  var n = doc.internal.getNumberOfPages();
+  for (var i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(120); doc.text('Página ' + i + ' de ' + n, W - M, H - 4, { align: 'right' }); }
+  return doc;
+}
+function dcNomeArquivo(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
+function dcPeriodo(de, ate) { return 'Período: ' + (de ? isoParaDataBR(de) : 'início') + ' a ' + (ate ? isoParaDataBR(ate) : 'hoje'); }
+
+/* ---------- Injeção: filtro Produto ---------- */
+function dcProdInj(r) { return (r.gramatura || '—') + ' · ' + (r.resina || '—'); }
+function dcProdChave(v) { return norm(String(v || '').replace(/\s*·\s*/g, '|')); }
+function dcProdutosInj() {
+  var grupos = {}, ordem = [];
+  (registrosCarregados || []).forEach(function(r) {
+    if (!r.gramatura && !r.resina) return;
+    var l = dcProdInj(r), k = dcProdChave(l);
+    if (!grupos[k]) { grupos[k] = {}; ordem.push(k); }
+    grupos[k][l] = (grupos[k][l] || 0) + 1;
+  });
+  return ordem.map(function(k) { var g = grupos[k]; return Object.keys(g).sort(function(a, b) { return g[b] - g[a]; })[0]; })
+    .sort(function(a, b) { return a.localeCompare(b, 'pt-BR', { numeric: true }); });
+}
+function dcProdPassaInj(sel, r) {
+  if (!sel.length) return true;
+  var k = dcProdChave(dcProdInj(r));
+  return sel.some(function(s) { return dcProdChave(s) === k; });
+}
+async function dcPdfInjecao() {
+  var ses = DC.injSessoes || [];
+  if (!ses.length) { mostrarToast('Nenhum horário no filtro para exportar.', true); return; }
+  var bt = document.getElementById('dcPdfInjBt'); if (bt) bt.disabled = true;
+  try {
+    mostrarToast('Gerando o PDF de ' + ses.length + ' horário(s)…');
+    var maqs = mselValores('tMaquina'), prods = mselValores('tProduto');
+    var de = document.getElementById('tData_de').value, ate = document.getElementById('tData_ate').value;
+    var params = pColsTabela();
+    var doc = await dcGerarPdf({ titulo: 'Dados Cadastrados — Injeção', maqIdx: 2,
+      filtros: 'Máquina: ' + (maqs.length ? maqs.join(', ') : 'Todas') + ' · Produto: ' + (prods.length ? prods.join(', ') : 'Todos') + ' · ' + dcPeriodo(de, ate) + ' · ' + ses.length + ' horário(s)',
+      fixas: [{ t: 'Data', w: 11 }, { t: 'Hora', w: 7 }, { t: 'Máquina', w: 10 }, { t: 'Responsável', w: 13 }, { t: 'Produto', w: 18 }, { t: 'Cor', w: 8 }],
+      params: params,
+      linhas: ses.map(function(s) { return { fixas: [dcDataCurta(s.data), s.hora, s.maquina, s.responsavel, (s.gramatura || s.resina) ? dcProdInj(s) : '', s.cor], valores: s.valores, parada: s.parada, just: s.justificativa }; }) });
+    doc.save('Dados_Cadastrados_Injecao' + (de ? '_' + de : '') + (ate ? '_a_' + ate : '') + '.pdf');
+  } catch (e) { mostrarToast('Não consegui gerar o PDF: ' + ((e && e.message) || e), true); }
+  finally { if (bt) bt.disabled = false; }
+}
+
+/* ---------- Sopro: Dados Cadastrados por máquina ---------- */
+var DCS = { vol: '', fr: '', de: '', ate: '', abertas: {}, maqs: [], iniciado: false };
+async function dcsAbrir() {
+  var load = document.getElementById('dcsLoading'), cont = document.getElementById('dcsConteudo');
+  if (!DSREG.regs || Date.now() - DSREG.ts > 30000) {
+    load.hidden = false; if (!DSREG.regs) cont.hidden = true;
+    try { await dsCarregar(DSREG.regs ? DSREG.desde : undefined); }
+    catch (e) { load.hidden = true; mostrarToast('Não consegui carregar os registros do Sopro: ' + ((e && e.message) || e), true); return; }
+  }
+  load.hidden = true; cont.hidden = false;
+  dcsRender();
+}
+function dcsIso(s) { return paraDataISO(s.data); }
+function dcsPassaData(s) { var iso = dcsIso(s); return !(DCS.de && iso && iso < DCS.de) && !(DCS.ate && iso && iso > DCS.ate); }
+function dcsPassaProd(s) {
+  if (!DCS.vol && !DCS.fr) return true;
+  if (s.parada) return false;
+  if (DCS.vol && psVolChave(s.volume) !== psVolChave(DCS.vol)) return false;
+  if (DCS.fr && psFr(s.frasco) !== psFr(DCS.fr)) return false;
+  return true;
+}
+function dcsProduto(s) { return (s.frasco || '—') + (s.volume ? ' · ' + s.volume : ''); }
+function dcsParams(nome, ses) {
+  var out = []; dsGrupos(nome, ses).forEach(function(g) { g[1].forEach(function(p) { if (out.indexOf(p) === -1) out.push(p); }); });
+  return out;
+}
+function dcsFiltrosRender(todas) {
+  var vols = {}, frs = {};
+  todas.forEach(function(s) { if (!s.parada && s.volume && dcsPassaData(s)) vols[psVolChave(s.volume)] = vols[psVolChave(s.volume)] || s.volume; });
+  var listaV = Object.keys(vols).map(function(k) { return vols[k]; }).sort(function(a, b) { return (psVolMl(a) || 0) - (psVolMl(b) || 0); });
+  if (DCS.vol && !listaV.some(function(v) { return psVolChave(v) === psVolChave(DCS.vol); })) listaV.push(DCS.vol);
+  todas.forEach(function(s) { if (!s.parada && s.frasco && dcsPassaData(s) && (!DCS.vol || psVolChave(s.volume) === psVolChave(DCS.vol))) frs[psFr(s.frasco)] = frs[psFr(s.frasco)] || s.frasco; });
+  var listaF = Object.keys(frs).map(function(k) { return frs[k]; }).sort(function(a, b) { return a.localeCompare(b, 'pt-BR'); });
+  if (DCS.fr && !listaF.some(function(v) { return psFr(v) === psFr(DCS.fr); })) listaF.push(DCS.fr);
+  var op = function(lista, sel) { return '<option value="">Todos</option>' + lista.map(function(v) { return '<option value="' + escHtml(v) + '"' + (v === sel ? ' selected' : '') + '>' + escHtml(v) + '</option>'; }).join(''); };
+  document.getElementById('dcsFVol').innerHTML = op(listaV, DCS.vol);
+  document.getElementById('dcsFFr').innerHTML = op(listaF, DCS.fr);
+  document.getElementById('dcsDe').value = DCS.de; document.getElementById('dcsAte').value = DCS.ate;
+  document.getElementById('dcsLimpar').hidden = !(DCS.vol || DCS.fr);
+  var jan = document.getElementById('dcsJanela');
+  jan.innerHTML = DSREG.desde ? 'Registros carregados desde <b>' + regFmtIso(DSREG.desde) + '</b>' + (DSREG.desde === regDesdePadrao() ? ' (últimos ' + REG_MESES + ' meses)' : '') + '. Para ver mais antigos, escolha uma data inicial anterior. Clique numa máquina para abrir a tabela dela.'
+    : 'Todos os registros carregados. Clique numa máquina para abrir a tabela dela.';
+}
+function dcsRender() {
+  var cont = document.getElementById('dcsMaquinas'); if (!cont || !DSREG.regs) return;
+  var maqs = dsMontarMaquinas(), todas = [];
+  maqs.forEach(function(m) { todas = todas.concat(m.sessoes); });
+  if (!DCS.iniciado) {
+    var isos = todas.map(dcsIso).filter(Boolean).sort();
+    DCS.de = isos[0] || ''; DCS.ate = isos[isos.length - 1] || ''; DCS.iniciado = true;
+  }
+  dcsFiltrosRender(todas);
+  DCS.maqs = maqs.map(function(m) {
+    var ses = m.sessoes.filter(function(s) { return dcsPassaData(s) && dcsPassaProd(s); }).sort(function(a, b) { return b.t - a.t; });
+    return { chave: m.chave, nome: m.nome, ses: ses, params: dcsParams(m.nome, ses) };
+  });
+  cont.innerHTML = DCS.maqs.map(function(m, mi) {
+    var n = m.ses.length;
+    return '<details class="dcs-grp" data-mi="' + mi + '"' + (DCS.abertas[m.chave] ? ' open' : '') + '><summary><span class="dcs-seta" aria-hidden="true">▸</span>' + escHtml(m.nome) +
+      '<span class="n">' + (n ? n + ' horário(s) · ' + m.params.length + ' parâmetros' : 'sem registros no filtro') + '</span></summary><div class="dcs-in"></div></details>';
+  }).join('') || '<p class="note">Nenhuma máquina do Sopro cadastrada.</p>';
+  cont.querySelectorAll('details.dcs-grp').forEach(function(d) {
+    var mi = +d.getAttribute('data-mi');
+    if (d.open) dcsTabela(mi, d.querySelector('.dcs-in'));
+    d.addEventListener('toggle', function() {
+      DCS.abertas[DCS.maqs[mi].chave] = d.open;
+      if (d.open) dcsTabela(mi, d.querySelector('.dcs-in'));
+    });
+  });
+}
+function dcsTabela(mi, el) {
+  var m = DCS.maqs[mi]; if (!m || !el) return;
+  if (!m.ses.length) { el.innerHTML = '<p class="note" style="margin:4px 0">Nenhum horário desta máquina no filtro.</p>'; return; }
+  var mostrar = m.ses.slice(0, LIMITE_LINHAS_TABELA_LARGA), adm = typeof regEhAdmin === 'function' && regEhAdmin();
+  var th = (adm ? '<th class="wt-adm">Admin</th>' : '') + ['Data', 'Hora', 'Responsável', 'Frasco · Volume', 'Gramatura', 'Cor'].map(function(c) { return '<th class="wt-fixo">' + c + '</th>'; }).join('') +
+    '<th class="wt-just">Justificativa</th>' + m.params.map(function(p) { return '<th class="wt-param"><div class="wt-paramtxt">' + escHtml(p) + '</div></th>'; }).join('');
+  var rows = mostrar.map(function(s, si) {
+    var tds = (adm ? '<td class="wt-adm"><button type="button" class="wt-admbt" title="Editar registro" aria-label="Editar registro" onclick="regEditar(\'sopro\', DCS.maqs[' + mi + '].ses[' + si + '])">✎</button><button type="button" class="wt-admbt ex" title="Excluir registro" aria-label="Excluir registro" onclick="regExcluir(\'sopro\', DCS.maqs[' + mi + '].ses[' + si + '])">🗑</button></td>' : '') +
+      [s.data, s.hora, s.responsavel, s.parada ? '' : dcsProduto(s), s.gramatura, s.cor].map(function(v) { return '<td class="wt-fixo">' + escHtml(v || '—') + '</td>'; }).join('');
+    if (s.parada) tds += '<td class="wt-just"><span class="wt-parada">Máquina parada</span></td>';
+    else tds += '<td class="wt-just">' + (s.justificativa ? '<button type="button" class="jbtn" onclick="dcsVerJust(' + mi + ',' + si + ')">Ver</button><span class="jtxt">' + escHtml(s.justificativa.length > 34 ? s.justificativa.slice(0, 34) + '…' : s.justificativa) + '</span>' : '') + '</td>';
+    tds += m.params.map(function(p) {
+      var info = s.valores[p];
+      if (!info || info.valor === undefined || info.valor === '' || info.valor === null) return '<td class="wt-param">—</td>';
+      var cls = info.dentro === 'NÃO' ? 'bad' : (info.dentro === 'SIM' ? 'ok' : '');
+      return '<td class="wt-param ' + cls + '">' + escHtml(info.valor) + '</td>';
+    }).join('');
+    return '<tr>' + tds + '</tr>';
+  }).join('');
+  el.innerHTML = '<div class="dcs-tool"><span class="note" style="margin:0">Mostrando ' + mostrar.length + ' de ' + m.ses.length + ' horário(s)' + (m.ses.length > mostrar.length ? ' — o PDF leva todos.' : '') + '</span>' +
+    '<button type="button" class="btn btn-outline dcs-pdfbt" onclick="dcsPdf(' + mi + ', this)">📄 PDF da ' + escHtml(m.nome) + '</button></div>' +
+    '<div class="widetablewrap"><table class="widetable"><thead><tr>' + th + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+function dcsVerJust(mi, si) {
+  var s = DCS.maqs[mi] && DCS.maqs[mi].ses[si]; if (!s) return;
+  mostrarJustificativa(s.maquina + ' · ' + s.data + ' ' + s.hora + ' · ' + (s.responsavel || ''), s.justificativa);
+}
+function dcsFiltro(k, v) {
+  DCS[k] = v;
+  if (k === 'vol') DCS.fr = '';
+  dcsRender();
+}
+function dcsLimpar() { DCS.vol = ''; DCS.fr = ''; dcsRender(); }
+function dcsAplicar() {
+  var de = document.getElementById('dcsDe').value, ate = document.getElementById('dcsAte').value;
+  if (de && ate && de > ate) { mostrarToast('A data inicial está depois da data final.', true); return; }
+  DCS.de = de; DCS.ate = ate;
+  if (DSREG.desde && de && de < DSREG.desde) {
+    var load = document.getElementById('dcsLoading'); load.hidden = false;
+    dsCarregar(de).then(function() { load.hidden = true; dcsRender(); }, function(e) { load.hidden = true; mostrarToast('Não consegui carregar os registros: ' + ((e && e.message) || e), true); });
+    return;
+  }
+  dcsRender();
+}
+async function dcsPdf(mi, bt) {
+  var m = DCS.maqs[mi]; if (!m || !m.ses.length) { mostrarToast('Nenhum horário no filtro para exportar.', true); return; }
+  if (bt) bt.disabled = true;
+  try {
+    mostrarToast('Gerando o PDF da ' + m.nome + ' (' + m.ses.length + ' horário(s))…');
+    var doc = await dcGerarPdf({ titulo: 'Dados Cadastrados — Sopro · ' + m.nome,
+      filtros: 'Volume: ' + (DCS.vol || 'Todos') + ' · Frasco: ' + (DCS.fr || 'Todos') + ' · ' + dcPeriodo(DCS.de, DCS.ate) + ' · ' + m.ses.length + ' horário(s)',
+      fixas: [{ t: 'Data', w: 11 }, { t: 'Hora', w: 7 }, { t: 'Responsável', w: 13 }, { t: 'Frasco · Volume', w: 20 }, { t: 'Gram.', w: 8 }, { t: 'Cor', w: 8 }],
+      params: m.params,
+      linhas: m.ses.map(function(s) { return { fixas: [dcDataCurta(s.data), s.hora, s.responsavel, s.parada ? '' : dcsProduto(s), s.gramatura, s.cor], valores: s.valores, parada: s.parada, just: s.justificativa }; }) });
+    doc.save('Dados_Cadastrados_Sopro_' + dcNomeArquivo(m.nome) + (DCS.de ? '_' + DCS.de : '') + (DCS.ate ? '_a_' + DCS.ate : '') + '.pdf');
+  } catch (e) { mostrarToast('Não consegui gerar o PDF: ' + ((e && e.message) || e), true); }
+  finally { if (bt) bt.disabled = false; }
+}
+
+/* ---------- "Atualizar registros" do Sopro (Dashboard e Dados Cadastrados) ---------- */
+function dsPaginaVisivel(id) { var el = document.getElementById(id); return !!(el && !el.hidden); }
+async function dsAtualizarRegistros() {
+  var bts = document.querySelectorAll('.ds-atualizar'); bts.forEach(function(b) { b.disabled = true; });
+  var load = dsPaginaVisivel('pageDadosCadastradosSopro') ? document.getElementById('dcsLoading') : document.getElementById('dsLoading');
+  if (load) load.hidden = false;
+  try {
+    lstInvalidar('TabelaRegistrosSopro');
+    await dsCarregar(DSREG.regs ? DSREG.desde : undefined);
+    if (dsPaginaVisivel('pageDashboardSopro')) { document.getElementById('dsConteudo').hidden = false; renderDashSopro(); }
+    if (dsPaginaVisivel('pageDadosCadastradosSopro')) { document.getElementById('dcsConteudo').hidden = false; dcsRender(); }
+    mostrarToast('Registros do Sopro atualizados.');
+  } catch (e) { mostrarToast('Não consegui atualizar os registros do Sopro: ' + ((e && e.message) || e), true); }
+  finally { if (load) load.hidden = true; bts.forEach(function(b) { b.disabled = false; }); }
+}
+
+/* ---------- ganchos ---------- */
+(function() {
+  var mp = mudarPagina;
+  mudarPagina = function(p) {
+    var r = mp.apply(this, arguments);
+    if (p === 'dadosCadastradosSopro') dcsAbrir();
+    return r;
+  };
+  // depois de editar/excluir um registro do Sopro: recarrega e redesenha as telas do Sopro
+  var rd = regDepois;
+  regDepois = async function(proc) {
+    await rd.apply(this, arguments);
+    if (proc === 'sopro' && !document.body.classList.contains('modo-op')) {
+      if (typeof dsFecharPainel === 'function') try { dsFecharPainel(); } catch (e) {}
+      try {
+        lstInvalidar('TabelaRegistrosSopro');
+        await dsCarregar(DSREG.regs ? DSREG.desde : undefined);
+        if (dsPaginaVisivel('pageDashboardSopro')) renderDashSopro();
+        if (dsPaginaVisivel('pageDadosCadastradosSopro')) dcsRender();
+      } catch (e) {}
+    }
+  };
+  var css = document.createElement('style');
+  css.textContent = '.dcs-grp{border:1px solid var(--border);border-radius:12px;margin-top:10px;background:var(--surface);overflow:hidden}' +
+    '.dcs-grp>summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:15px;display:flex;align-items:center;gap:10px;background:var(--surface-2);list-style:none}' +
+    '.dcs-grp>summary::-webkit-details-marker{display:none}.dcs-grp .dcs-seta{display:inline-block;transition:transform .15s;color:var(--text-dim);font-size:12px}.dcs-grp[open] .dcs-seta{transform:rotate(90deg)}' +
+    '.dcs-grp>summary .n{font-weight:400;font-size:12.5px;color:var(--text-dim);margin-left:auto;text-align:right}' +
+    '.dcs-in{padding:10px 12px}.dcs-tool{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}' +
+    '.dc-pdfbt{align-self:flex-end;margin-left:auto}#dcsConteudo .dv3-filterbar{align-items:flex-end}';
+  document.head.appendChild(css);
+})();
 
 </script>
 </body>
