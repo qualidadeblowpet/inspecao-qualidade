@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 09/12/2026 09:54</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 10/12/2026 07:45</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1209,7 +1209,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>09/12/2026 09:54</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>10/12/2026 07:45</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -12108,6 +12108,66 @@ function lmAtualizarListasAbertas() {
 (function() {
   var cl = carregarListas;
   carregarListas = async function() { var r = await cl.apply(this, arguments); try { lmAtualizarListasAbertas(); } catch (e) {} return r; };
+})();
+
+/* =============================================================================
+   Sinal negativo no check list da Injeção (Cleber, 10/12/2026 — opção 1 "botão ±").
+   O teclado numérico com vírgula do iPhone não tem o "−". Nos parâmetros que podem ser
+   negativos (critério com mínimo ou máximo negativo, ou valor negativo já lançado — hoje só o
+   Ponto de orvalho) aparece um botão "±" ao lado do campo: um toque troca o sinal do valor e o
+   sistema confere de novo. Campo vazio + "±" = começa com "−" e é só digitar o número.
+   ============================================================================= */
+function lmParamsNegativos() {
+  var neg = {}, ehNeg = function(v) { var n = paraNumero(v); return !isNaN(n) && n < 0; };
+  (tolerancias || []).forEach(function(t) { if (t && (ehNeg(t.valor_min) || ehNeg(t.valor_max))) neg[norm(t.parametro)] = 1; });
+  var regs = [].concat(registrosCarregados || [], (typeof OP !== 'undefined' && OP.dados && OP.dados.inj) || []);
+  regs.forEach(function(r) { if (r && r.parametro && ehNeg(r.valor_medido)) neg[norm(r.parametro)] = 1; });
+  return neg;
+}
+function lmSinalBotoes() {
+  var neg = lmParamsNegativos(), rows = document.querySelectorAll('#lmParamsInjecao .prow-param');
+  (LM.valoresInjecao || []).forEach(function(item, idx) {
+    var row = rows[idx]; if (!row || !neg[norm(item.parametro)] || row.querySelector('.pm-sinal')) return;
+    var inp = row.querySelector('input'); if (!inp) return;
+    row.classList.add('prow-neg');
+    var bt = document.createElement('button');
+    bt.type = 'button'; bt.className = 'pm-sinal'; bt.textContent = '±';
+    bt.title = 'Trocar o sinal (positivo / negativo)'; bt.setAttribute('aria-label', 'Trocar o sinal de ' + item.parametro);
+    bt.addEventListener('pointerdown', function(e) { e.preventDefault(); });   // não fecha o teclado
+    bt.addEventListener('mousedown', function(e) { e.preventDefault(); });
+    bt.addEventListener('click', function() { lmTrocarSinal(idx); });
+    row.insertBefore(bt, inp);
+    inp.addEventListener('blur', function() { if (inp.value.trim() === '-') { inp.value = ''; lmAtualizarValorInjecao(idx, ''); } });
+    lmSinalMarcar(row, inp.value);
+  });
+}
+function lmSinalMarcar(row, v) { var b = row && row.querySelector('.pm-sinal'); if (b) b.classList.toggle('on', String(v || '').trim().charAt(0) === '-'); }
+function lmTrocarSinal(idx) {
+  var row = document.querySelectorAll('#lmParamsInjecao .prow-param')[idx]; if (!row) return;
+  var inp = row.querySelector('input'), v = inp.value.trim();
+  v = v.charAt(0) === '-' ? v.slice(1) : '-' + v;
+  inp.value = v;
+  lmAtualizarValorInjecao(idx, v);
+  lmSinalMarcar(row, v);
+  if (v === '-' || document.activeElement === inp) { inp.focus(); try { inp.setSelectionRange(v.length, v.length); } catch (e) {} }
+}
+(function() {
+  var ri = lmRenderInjecao;
+  lmRenderInjecao = function() { var r = ri.apply(this, arguments); try { lmSinalBotoes(); } catch (e) {} return r; };
+  var av = lmAtualizarValorInjecao;
+  lmAtualizarValorInjecao = function(idx, v) {
+    var r = av.apply(this, arguments);
+    var row = document.querySelectorAll('#lmParamsInjecao .prow-param')[idx];
+    if (row && !row.querySelector('.pm-sinal')) { try { lmSinalBotoes(); } catch (e) {} }   // justificativa nova pode ter redesenhado
+    lmSinalMarcar(row, v);
+    return r;
+  };
+  var css = document.createElement('style');
+  css.textContent = '.prow.prow-neg{grid-template-columns:1fr 40px 100px 74px}' +
+    '.pm-sinal{height:38px;width:40px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:21px;font-weight:700;line-height:1;cursor:pointer;padding:0;touch-action:manipulation}' +
+    '.pm-sinal.on{background:#e8f1ff;border-color:#7aa7f5;color:#1d4ed8}.pm-sinal:active{transform:scale(.96)}' +
+    '@media (max-width:560px){.prow.prow-neg{grid-template-columns:minmax(0,1fr) 40px 92px 58px}}';
+  document.head.appendChild(css);
 })();
 
 </script>
