@@ -455,6 +455,7 @@ table.occ tr:hover td{background:var(--surface-2);}
 .badge-crit.L{background:var(--accent-soft); color:var(--accent);}
 .badge-crit.QA{background:var(--quar-soft); color:var(--quar);}
 .badge-crit.C{background:var(--surface-3); color:var(--fg-dim);}
+.badge-crit.SC{background:transparent; color:var(--fg-faint); border:1px dashed var(--border);}
 table.occ.med-table{min-width:620px;}
 table.occ.med-table td{white-space:normal; vertical-align:middle;}
 .med-table td:first-child{width:1%;}
@@ -1286,7 +1287,7 @@ table.occ.corr-tab td{padding:4px 5px; white-space:nowrap;}
               <tbody id="tbodyMedicoes"></tbody>
             </table>
           </div>
-          <p class="med-note">L = liberativa, obrigatória pra aprovar o lote · QA = valor transcrito do laudo do fornecedor; se lançado e fora, reprova (obrigatório quando a ficha só tem QA) · C = complementar, não decide a aprovação. Parâmetros vêm da EMP vinculada ao produto (cadastro de <a href="#" onclick="fecharModalCadastro(); abrirCadastro('especificacoes'); return false;">EMPs</a>).</p>
+          <p class="med-note">L = liberativa, obrigatória pra aprovar o lote · QA = valor transcrito do laudo do fornecedor; se lançado e fora, reprova (obrigatório quando a ficha só tem QA) · C = complementar, não decide a aprovação · — = sem critério: só registro, não decide a aprovação. Parâmetros vêm da EMP vinculada ao produto (cadastro de <a href="#" onclick="fecharModalCadastro(); abrirCadastro('especificacoes'); return false;">EMPs</a>).</p>
         </div>
 
         <div class="section-title">Resultado <span class="cell-dim" style="font-weight:500; text-transform:none; letter-spacing:0;">calculado pela especificação (L e QA)</span></div>
@@ -2024,7 +2025,7 @@ const COLS_NUM_QTD = ['Quantidade'];
 const COLS_NUM_MED = ['Viscosidade IV Blowpet (dl/g)','Viscosidade IV Laudo (dl/g)','Cor L (CIELAB)','Cor b (CIELAB)','Teor Acetaldeído AA (ppm)','Cristalinidade (% peso)','Densidade (g/cm³)','Ponto de Fusão (°C)'];
 // Botão de volta ao Portal da Qualidade: só aparece neste navegador se ele já abriu o portal
 try { if (localStorage.getItem('portalQualidadeUsado')) document.getElementById('btnPortal').classList.remove('hidden'); } catch (e) {}
-const VERSAO_SISTEMA = '24/11/2026 16:58';   // data/hora desta versão — atualizada a cada entrega
+const VERSAO_SISTEMA = '11/12/2026 15:01';   // data/hora desta versão — atualizada a cada entrega
 document.getElementById('versaoSistema').textContent = VERSAO_SISTEMA;
 const MAT_LABEL = {resina:'Resina PET', rotulo:'Rótulo', pigmento:'Pigmento', cinta:'Caixa de Preforma (Cinta)', tampa:'Caixa de Preforma (Tampa)'};
 const MAT_LABEL_PLANO = {resina:'Resina PET', rotulo:'Rótulo', pigmento:'Pigmento', cinta:'Caixa de Preforma (Cinta)', tampa:'Caixa de Preforma (Tampa)'};
@@ -2550,7 +2551,7 @@ function slugify(s){
 function parseEspecTexto(texto, unidade, criterio){
   texto = String(texto || '').trim();
   if (String(unidade || '').trim().toLowerCase() === 'visual') return { tipoResultado: 'visual' };
-  if (criterio === '-' || !criterio) return { tipoResultado: 'na' };
+  if ((criterio === '-' || !criterio) && !texto) return { tipoResultado: 'na' };   // sem critério e sem especificação: só registro
   if (texto.indexOf('–') > -1) {
     var partes = texto.split('–').map(function(p){ return parseFloat(p.trim().replace(',', '.')); });
     if (partes.length === 2 && !isNaN(partes[0]) && !isNaN(partes[1])) return { tipoResultado: 'faixa', min: partes[0], max: partes[1] };
@@ -3052,16 +3053,18 @@ function abrirDetalhe(mat, index){
     var ficha = fichaDw;
     html += '<div class="section-title">Medições' + (ficha ? ' <span class="cell-dim" style="font-weight:500; text-transform:none; letter-spacing:0;">' + escHtml(rotuloEmp(ficha)) + '</span>' : '') + '</div>';
     if (ficha) {
-      var med = medicoesDeLinha(r), params = ficha.parametros.filter(function(p){ return p.criterio !== '-'; }), rean = lerReanalises(r['Observações']);
+      var med = medicoesDeLinha(r), params = ficha.parametros, rean = lerReanalises(r['Observações']);
       var prog = progressoAnalises(mat, r);
       if (prog) html += '<div class="dw-prog"><span class="bar"><i style="width:' + Math.round(prog.feitas / prog.total * 100) + '%"></i></span>' + prog.feitas + ' de ' + prog.total + ' análises lançadas</div>';
       html += '<div class="table-scroll"><table class="occ" style="min-width:0;"><thead><tr><th>Crit.</th><th>Teste</th><th>Especificação</th><th>Resultado</th></tr></thead><tbody>' +
         params.map(function(p){
           var v = med[p.teste], vv = String(v == null ? '' : v).toLowerCase(), rawN = vv === 'não conforme' || vv === 'nao-conforme' ? 'nao-conforme' : (vv === 'conforme' ? 'conforme' : v), aval = avaliarParametro(p, rawN);
           if (p.tipoResultado === 'visual' && v) v = mostrarValorAnalise(p, rawN) || v;
+          var regs = p.criterio === '-' && rean[p.teste] && rean[p.teste].length > 1 ? rean[p.teste] : null;
+          if (regs) v = registrosTexto(p, regs);
           var cor = aval === 'dentro' ? 'var(--ok)' : aval === 'fora' ? 'var(--danger)' : 'var(--fg)';
-          return '<tr><td><span class="badge-crit ' + p.criterio + '">' + p.criterio + '</span></td><td style="white-space:normal;">' + escHtml(p.teste) + '</td><td class="cell-dim" style="white-space:normal;">' + escHtml(p.especTexto || '') + '</td>' +
-            '<td>' + (v ? '<span style="color:' + cor + '; font-weight:500;">' + (/Viscosidade/.test(PARAM_COL_MAP[p.teste] || '') ? viscosidade3(v) : escHtml(v)) + '</span>' : '<span class="res-pend">pendente</span>') + rotuloReanalise(rean[p.teste]) + '</td></tr>';
+          return '<tr><td>' + badgeCrit(p.criterio) + '</td><td style="white-space:normal;">' + escHtml(p.teste) + '</td><td class="cell-dim" style="white-space:normal;">' + escHtml(p.especTexto || '') + '</td>' +
+            '<td>' + (v ? '<span style="color:' + cor + '; font-weight:500;">' + (/Viscosidade/.test(PARAM_COL_MAP[p.teste] || '') ? viscosidade3(v) : escHtml(v)) + '</span>' : (p.criterio === '-' ? '<span class="cell-dim">—</span>' : '<span class="res-pend">pendente</span>')) + (regs ? '<div class="cell-dim" style="font-size:11px; font-weight:400;">' + regs.length + ' registros</div>' : rotuloReanalise(rean[p.teste])) + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     } else {
       html += '<p class="dw-obs">Este produto não tem EMP vinculada no cadastro de Fornecedores.</p>';
@@ -4371,6 +4374,7 @@ function verificarLoteExistente(){
 /* ---- medições (L / C / QA) ---- */
 var ESPEC_PARAMS_ATUAL = [];
 function parseNum(v){ var n = numeroBR(v, false); return n === null ? NaN : n; }
+function badgeCrit(c){ return c === '-' || !c ? '<span class="badge-crit SC" title="Sem critério: só registro, não decide aprovação">—</span>' : '<span class="badge-crit ' + c + '">' + c + '</span>'; }
 function avaliarParametro(p, valorRaw){
   if (p.tipoResultado === 'visual') { if (valorRaw === 'conforme') return 'dentro'; if (valorRaw === 'nao-conforme') return 'fora'; return null; }
   if (p.tipoResultado === 'na') return null;
@@ -4394,17 +4398,17 @@ function renderMedicoes(entradaExistente){
     sugerirStatusRecebimento();
     return;
   }
-  ESPEC_PARAMS_ATUAL = ficha.parametros.filter(function(p){ return p.criterio !== '-'; });
+  ESPEC_PARAMS_ATUAL = ficha.parametros.slice();
   label.textContent = rotuloEmp(ficha);
   var reanalises = entradaExistente ? lerReanalises(entradaExistente['Observações']) : {};
   tb.innerHTML = ESPEC_PARAMS_ATUAL.map(function(p, idx){
     var lista = reanalises[p.teste];
     var valorPrevio = lista && lista.length ? lista[0].raw : ((entradaExistente ? medicoesDeLinha(entradaExistente)[p.teste] : '') || '');
-    var podeRepetir = p.criterio !== 'QA' && p.tipoResultado !== 'na';
-    return '<tr class="med-main" data-idx="'+idx+'"><td><span class="badge-crit '+p.criterio+'">'+p.criterio+'</span></td><td>'+escHtml(p.teste)+' <span class="cell-dim">('+escHtml(p.unidade||'')+')</span></td>'+
+    var podeRepetir = p.criterio !== 'QA';
+    return '<tr class="med-main" data-idx="'+idx+'"><td>'+badgeCrit(p.criterio)+'</td><td>'+escHtml(p.teste)+' <span class="cell-dim">('+escHtml(p.unidade||'')+')</span></td>'+
       '<td class="cell-dim">'+escHtml(p.especTexto||'')+'</td><td><div class="med-res"><span class="med-n hidden">1ª</span>'+campoResultadoHtml(p, idx, 'medResultado_'+idx, valorPrevio)+'</div></td>'+
       '<td><div class="med-sit"><span id="medStatus_'+idx+'" class="badge nd">—</span>'+
-      (podeRepetir ? '<button type="button" class="icon-btn icon-only med-add" title="Cadastrar mais uma análise deste teste" onclick="adicionarAnalise('+idx+')"><svg><use href="#i-plus"/></svg></button>' : '')+
+      (podeRepetir ? '<button type="button" class="icon-btn icon-only med-add" title="'+(p.criterio === '-' ? 'Cadastrar mais um registro' : 'Cadastrar mais uma análise deste teste')+'" onclick="adicionarAnalise('+idx+')"><svg><use href="#i-plus"/></svg></button>' : '')+
       '</div></td></tr>';
   }).join('');
   ESPEC_PARAMS_ATUAL.forEach(function(p, idx){
@@ -4454,6 +4458,7 @@ function lerReanalises(obs){
   });
   return out;
 }
+function registrosTexto(p, lista){ return (lista || []).map(function(a){ return mostrarValorAnalise(p, a.raw) || a.raw; }).filter(function(x){ return x; }).join(' · '); }
 function mostrarValorAnalise(p, raw){ return p.tipoResultado === 'visual' ? (({ 'conforme': 'Conforme', 'nao-conforme': 'Não conforme' })[raw] || '') : String(raw || '').trim(); }
 // Todas as análises de um teste (1ª = campo principal), na ordem, só as preenchidas
 function analisesDe(idx){
@@ -4472,7 +4477,7 @@ function adicionarAnalise(idx, valor, silencioso){
   var n = linhas.length + 1, uid = 'medExtra_' + idx + '_' + Date.now() + '_' + n;
   var tr = document.createElement('tr');
   tr.className = 'med-sub'; tr.setAttribute('data-idx', idx);
-  tr.innerHTML = '<td></td><td class="cell-dim med-sub-rot">↳ nova análise</td><td></td><td><div class="med-res"><span class="med-n">' + n + 'ª</span>' + campoResultadoHtml(p, idx, uid, valor || '') + '</div></td>' +
+  tr.innerHTML = '<td></td><td class="cell-dim med-sub-rot">' + (p.criterio === '-' ? '↳ novo registro' : '↳ nova análise') + '</td><td></td><td><div class="med-res"><span class="med-n">' + n + 'ª</span>' + campoResultadoHtml(p, idx, uid, valor || '') + '</div></td>' +
     '<td><div class="med-sit"><span class="badge nd med-sub-status">—</span><button type="button" class="icon-btn icon-only danger" title="Remover esta análise" onclick="removerAnalise(this, ' + idx + ')"><svg><use href="#i-x"/></svg></button></div></td>';
   ultima.parentNode.insertBefore(tr, ultima.nextSibling);
   renumerarAnalises(idx);
@@ -4491,7 +4496,7 @@ function linhaReanalise(p, idx, nEscolhida){
   if (lista.length < 2) return '';
   return MARCA_REANALISE + p.teste + ': ' + lista.map(function(a){
     var av = avaliarParametro(p, a.raw), sit = av === 'dentro' ? 'dentro' : av === 'fora' ? 'fora' : '';
-    var extra = [sit, a.n === nEscolhida ? 'considerada' : ''].filter(function(x){ return x; }).join(', ');
+    var extra = [sit, a.n === nEscolhida && p.criterio !== '-' ? 'considerada' : ''].filter(function(x){ return x; }).join(', ');
     return a.n + 'ª ' + mostrarValorAnalise(p, a.raw) + (extra ? ' (' + extra + ')' : '');
   }).join('; ');
 }
@@ -4499,12 +4504,12 @@ function atualizarStatusMedicao(idx){
   var p = ESPEC_PARAMS_ATUAL[idx], el = document.getElementById('medResultado_'+idx); if (!el) return;
   document.querySelectorAll('#tbodyMedicoes tr.med-sub[data-idx="' + idx + '"]').forEach(function(tr){
     var c = tr.querySelector('[data-idx]'), b = tr.querySelector('.med-sub-status'), r = avaliarParametro(p, c.value);
-    b.className = 'badge med-sub-status ' + (r === 'dentro' ? 'aprovado' : r === 'fora' ? 'reprovado' : 'nd'); b.textContent = r === 'dentro' ? 'Dentro' : r === 'fora' ? 'Fora' : '—';
+    b.className = 'badge med-sub-status ' + (r === 'dentro' ? 'aprovado' : r === 'fora' ? 'reprovado' : 'nd'); b.textContent = r === 'dentro' ? 'Dentro' : r === 'fora' ? 'Fora' : (p.criterio === '-' && String(c.value || '').trim() ? 'Registrado' : '—');
   });
   var resultado = avaliarParametro(p, el.value), statusEl = document.getElementById('medStatus_'+idx);
   if (resultado === 'dentro') { statusEl.className = 'badge aprovado'; statusEl.textContent = 'Dentro'; }
   else if (resultado === 'fora') { statusEl.className = 'badge reprovado'; statusEl.textContent = 'Fora'; }
-  else { statusEl.className = 'badge nd'; statusEl.textContent = '—'; }
+  else { statusEl.className = 'badge nd'; statusEl.textContent = (p.criterio === '-' && String(el.value || '').trim()) ? 'Registrado' : '—'; }
   sugerirStatusRecebimento();
 }
 
@@ -4655,7 +4660,7 @@ function concluirRecebimento(manterEscolhas){
   if (!manterEscolhas) escolhasAnaliseConclusao = {};
   var escHtmlBlocos = '';
   ESPEC_PARAMS_ATUAL.forEach(function(p, idx){
-    var lista = analisesDe(idx); if (lista.length < 2) return;
+    var lista = analisesDe(idx); if (lista.length < 2 || p.criterio === '-') return;
     if (escolhasAnaliseConclusao[idx] === undefined || !lista.some(function(a){ return a.n === escolhasAnaliseConclusao[idx]; })) escolhasAnaliseConclusao[idx] = lista[lista.length - 1].n;
     escHtmlBlocos += '<div class="esc-analise"><div class="t">' + escHtml(p.teste) + '</div><div class="e">Especificação: ' + escHtml(p.especTexto || '—') + ' · qual análise vale para a aprovação? As outras ficam registradas nas observações.</div>' +
       lista.map(function(a){
@@ -4697,10 +4702,10 @@ function concluirRecebimento(manterEscolhas){
       html += '<div class="section-title" style="margin-top:18px;">Medições</div><div class="table-scroll"><table class="occ" style="min-width:0;"><thead><tr><th>Crit.</th><th>Teste</th><th>Especificação</th><th>Resultado</th><th>Situação</th></tr></thead><tbody>' +
         ESPEC_PARAMS_ATUAL.map(function(p, idx){
           var raw = analiseVigente(idx, escolhasAnaliseConclusao), a = avaliarParametro(p, raw), nAn = analisesDe(idx).length;
-          var mostra = p.tipoResultado === 'visual' ? ({ 'conforme': 'Conforme', 'nao-conforme': 'Não conforme' })[raw] || '' : String(raw || '').trim();
+          var mostra = p.criterio === '-' && nAn > 1 ? registrosTexto(p, analisesDe(idx)) : p.tipoResultado === 'visual' ? ({ 'conforme': 'Conforme', 'nao-conforme': 'Não conforme' })[raw] || '' : String(raw || '').trim();
           if (p.criterio === 'L') { if (a === 'fora') foraL++; else if (a === null) pendL++; }
-          var sit = a === 'dentro' ? '<span class="badge aprovado">Dentro</span>' : a === 'fora' ? '<span class="badge reprovado">Fora</span>' : '<span class="badge nd">' + (mostra ? '—' : 'Pendente') + '</span>';
-          return '<tr><td><span class="badge-crit ' + p.criterio + '">' + p.criterio + '</span></td><td style="white-space:normal;">' + escHtml(p.teste) + '</td><td class="cell-dim" style="white-space:normal;">' + escHtml(p.especTexto || '') + '</td><td class="mono">' + (mostra ? escHtml(mostra) : '<span class="res-pend">—</span>') + (nAn > 1 ? '<div class="cell-dim" style="font-size:11px; font-family:var(--font-body);">' + escolhasAnaliseConclusao[idx] + 'ª de ' + nAn + ' análises</div>' : '') + '</td><td>' + sit + '</td></tr>';
+          var sit = a === 'dentro' ? '<span class="badge aprovado">Dentro</span>' : a === 'fora' ? '<span class="badge reprovado">Fora</span>' : '<span class="badge nd">' + (p.criterio === '-' ? (mostra ? 'Registrado' : '—') : (mostra ? '—' : 'Pendente')) + '</span>';
+          return '<tr><td>' + badgeCrit(p.criterio) + '</td><td style="white-space:normal;">' + escHtml(p.teste) + '</td><td class="cell-dim" style="white-space:normal;">' + escHtml(p.especTexto || '') + '</td><td class="mono">' + (mostra ? escHtml(mostra) : '<span class="res-pend">—</span>') + (nAn > 1 ? '<div class="cell-dim" style="font-size:11px; font-family:var(--font-body);">' + (p.criterio === '-' ? nAn + ' registros' : escolhasAnaliseConclusao[idx] + 'ª de ' + nAn + ' análises') + '</div>' : '') + '</td><td>' + sit + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     } else avisos.push('Sem ficha de especificação para esse fornecedor/tipo — o recebimento será concluído sem medições.');
   }
@@ -5820,11 +5825,12 @@ async function salvarDest(){
 function resultadosDoRecebimento(mat, r){
   var ficha = fichaDe(mat, String(r['Fornecedor'] || '').trim(), String(r['Tipo'] || '').trim(), r['Modelo do Rótulo']);
   if (!ficha) return null;
-  var med = medicoesDeLinha(r);
-  return { emp: r['EMP'] || rotuloEmp(ficha), linhas: ficha.parametros.filter(function(p){ return p.criterio !== '-'; }).map(function(p){
+  var med = medicoesDeLinha(r), reanR = lerReanalises(r['Observações']);
+  return { emp: r['EMP'] || rotuloEmp(ficha), linhas: ficha.parametros.map(function(p){
     var v = med[p.teste], vv = String(v == null ? '' : v).toLowerCase(), raw = vv === 'não conforme' || vv === 'nao-conforme' ? 'nao-conforme' : (vv === 'conforme' ? 'conforme' : v), aval = avaliarParametro(p, raw);
     if (p.tipoResultado === 'visual' && v) v = mostrarValorAnalise(p, raw) || v;
     if (v && /Viscosidade/.test(PARAM_COL_MAP[p.teste] || '')) v = viscosidade3(v);
+    if (p.criterio === '-' && reanR[p.teste] && reanR[p.teste].length > 1) v = registrosTexto(p, reanR[p.teste]);
     return { crit: p.criterio, teste: p.teste, espec: [p.especTexto, p.unidade && p.unidade !== 'Visual' && String(p.especTexto || '').indexOf(p.unidade) === -1 ? p.unidade : ''].filter(function(x){ return x; }).join(' '), valor: v ? String(v) : '', aval: aval };
   }) };
 }
@@ -5843,7 +5849,7 @@ function modeloRecebimento(mat, r){
     if (h && h['Arquivo da Foto']) { fotos.push({ link: h['Arquivo da Foto'], legenda: 'Rótulo homologado — ' + (h['Nome do Modelo'] || '') + (h['Volume (mL)'] ? ' ' + rotuloVolumeTexto(h['Volume (mL)']) : '') }); anexos.push({ link: h['Arquivo da Foto'], nome: 'Rotulo_homologado_' + nomeArquivoSeguro(h['Nome do Modelo'] || 'rotulo'), tipo: 'img' }); }
   } else if (r['Arquivo do Laudo']) anexos.push({ link: r['Arquivo do Laudo'], nome: 'Laudo_' + nomeArquivoSeguro(id), tipo: ehPdf(r['Arquivo do Laudo']) ? 'pdf' : 'arq' });
   var tituloRes = { resina: 'Resultados', rotulo: 'Dimensionais analisados', pigmento: 'Testes', cinta: 'Análises', tampa: 'Análises' }[mat];
-  var falhas = resultados ? resultados.linhas.filter(function(l){ return l.aval === 'fora'; }) : [];
+  var falhas = resultados ? resultados.linhas.filter(function(l){ return l.aval === 'fora' && l.crit !== '-'; }) : [];
   var wpp = ['*Recebimento ' + MAT_LABEL[mat] + ' — ' + st.toUpperCase() + '*',
     res ? 'Lote interno: *' + id + '*' : (rot ? (r['Modelo do Rótulo'] || '') + ' *' + (r['Tipo'] || '') + '* · ' + (r['Fornecedor'] || '') : (r['Fornecedor'] || '') + (r['Tipo'] ? ' · ' + r['Tipo'] : '')),
     res ? [r['Fornecedor'], r['Tipo']].filter(Boolean).join(' · ') : '',
@@ -5958,7 +5964,7 @@ function emailHtml(m, srcFoto, srcLogo){
   if (m.resultados) {
     h += tit(m.tituloResultados, m.resultados.emp) + '<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:1px solid #e6e9ee"><tr><th style="' + th + '">Teste</th><th style="' + th + '">Especificação</th><th style="' + th + '">Resultado</th><th style="' + th + '">Crit.</th><th style="' + th + '">Situação</th></tr>' +
       m.resultados.linhas.map(function(l){ var c = l.aval === 'dentro' ? '#14804a' : l.aval === 'fora' ? '#c00000' : '#6b7280';
-        return '<tr><td style="' + td + '">' + E(l.teste) + '</td><td style="' + td + 'color:#5b6372">' + E(l.espec) + '</td><td style="' + td + 'font-weight:bold;color:' + c + '">' + E(l.valor || 'pendente') + '</td><td style="' + td + 'color:#5b6372">' + E(l.crit) + '</td><td style="' + td + 'font-weight:bold;color:' + c + '">' + (l.aval === 'dentro' ? 'Dentro' : l.aval === 'fora' ? 'Fora' : '—') + '</td></tr>'; }).join('') + '</table>';
+        return '<tr><td style="' + td + '">' + E(l.teste) + '</td><td style="' + td + 'color:#5b6372">' + E(l.espec) + '</td><td style="' + td + 'font-weight:bold;color:' + c + '">' + E(l.valor || (l.crit === '-' ? '—' : 'pendente')) + '</td><td style="' + td + 'color:#5b6372">' + E(l.crit) + '</td><td style="' + td + 'font-weight:bold;color:' + c + '">' + (l.aval === 'dentro' ? 'Dentro' : l.aval === 'fora' ? 'Fora' : '—') + '</td></tr>'; }).join('') + '</table>';
   } else if (m.tipo !== 'reclamacao' && !m.ctrl) h += tit(m.tituloResultados) + '<p style="margin:0;color:#5b6372">Produto sem EMP vinculada — resultado definido manualmente.</p>';
   if (m.tabelaExtra) h += tit(m.tabelaExtra.titulo) + '<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:1px solid #e6e9ee"><tr>' + m.tabelaExtra.colunas.map(function(c){ return '<th style="' + th + '">' + E(c) + '</th>'; }).join('') + '</tr>' +
     m.tabelaExtra.linhas.map(function(l, li){ return '<tr>' + l.map(function(c, ci){ var k = m.tabelaExtra.cor ? m.tabelaExtra.cor(li, ci) : null; return '<td style="' + td + (m.ctrl ? 'padding:3px 8px;font-size:12px;' : '') + (k ? 'color:#c00000;font-weight:bold;' : '') + '">' + E(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
@@ -6114,7 +6120,7 @@ async function pdfDaFicha(m){
     titulo(m.tituloResultados, m.resultados.emp);
     var cs = { dentro: [20, 128, 74], fora: [192, 0, 0] };
     tabela(['Teste', 'Especificação', 'Resultado', 'Crit.', 'Situação'], [larg * 0.34, larg * 0.28, larg * 0.15, larg * 0.08, larg * 0.15],
-      m.resultados.linhas.map(function(l){ return [l.teste, l.espec, l.valor || 'pendente', l.crit, l.aval === 'dentro' ? 'Dentro' : l.aval === 'fora' ? 'Fora' : '—']; }),
+      m.resultados.linhas.map(function(l){ return [l.teste, l.espec, l.valor || (l.crit === '-' ? '—' : 'pendente'), l.crit === '-' ? '—' : l.crit, l.crit === '-' ? (l.valor ? 'Registro' : '—') : l.aval === 'dentro' ? 'Dentro' : l.aval === 'fora' ? 'Fora' : '—']; }),
       function(li, i){ return (i === 2 || i === 4) ? (cs[m.resultados.linhas[li].aval] || null) : null; });
   }
   if (m.tabelaExtra) { titulo(m.tabelaExtra.titulo); var n = m.tabelaExtra.colunas.length, pesos = m.tabelaExtra.pesos || (n === 5 ? [0.17, 0.17, 0.12, 0.16, 0.38] : [0.2, 0.2, 0.18, 0.42]); tabela(m.tabelaExtra.colunas, pesos.map(function(p){ return larg * p; }), m.tabelaExtra.linhas, m.tabelaExtra.cor); }
