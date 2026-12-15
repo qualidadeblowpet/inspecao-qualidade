@@ -105,7 +105,9 @@ textarea{width:100%;resize:vertical}
 .vazio{display:grid;place-items:center;height:100%;font-size:2.4cqw;color:#9fb0ff;text-align:center}
 .rac{display:grid;grid-template-columns:1.25fr 1fr;gap:2.2cqw;height:100%}
 .ph{border-radius:1cqw;overflow:hidden;position:relative;background:#0d1a44}
-.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050914}
+.ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050914}
+.thumbs .vt{display:grid;place-items:center;color:#fff;font:800 1.2cqw "Red Hat Display";background:#13245e}
+.avf video{width:100%;height:100%;object-fit:cover;display:block}
 .ph .cap{position:absolute;left:1cqw;bottom:1cqw;background:#000a;color:#fff;border-radius:.6cqw;padding:.4cqw .9cqw;font-size:1.2cqw}
 .thumbs{position:absolute;right:1cqw;top:1cqw;display:grid;gap:.7cqw}
 .thumbs div{width:8cqw;aspect-ratio:4/3;border-radius:.6cqw;overflow:hidden;border:.15cqw solid #ffffff55;background:#13245e}
@@ -133,6 +135,8 @@ textarea{width:100%;resize:vertical}
 .lst.duas{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:.7cqw 1.2cqw}
 .li.cp{grid-template-columns:5.2cqw minmax(0,1fr) auto;padding:.85cqw 1.2cqw;font-size:1.55cqw;gap:1cqw}
 .li.cp b{font-size:1.75cqw}.li.cp .d{font-size:1.9cqw}
+.li .d.dim{color:#9fb0ff}.tv.claro .li .d.dim{color:#4a5a8a}
+.li.fe{border-left:.5cqw solid #3ddc84}.tv.claro .li.fe{border-left-color:#0f8a4b}.pill.dim{border:.12cqw solid #9fb0ff;color:#9fb0ff}.tv.claro .pill.dim{border-color:#4a5a8a;color:#4a5a8a}
 .sr{display:flex;flex-direction:column;gap:1.6cqw;height:100%}
 .sr-top{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:2.4cqw;align-items:center}
 .sr-esq{display:flex;align-items:center;gap:2.2cqw}
@@ -158,6 +162,16 @@ textarea{width:100%;resize:vertical}
 .d60l{display:flex;justify-content:space-between;margin-top:.4cqw}
 .tag2{background:#ffc542;color:#0b1433;font:800 1.3cqw "Red Hat Display";border-radius:.5cqw;padding:.3cqw .9cqw;justify-self:start}
 .av3{height:100%;display:flex;align-items:center}
+.avg{display:grid;grid-template-columns:1.25fr 1fr;gap:2.2cqw;height:100%;width:100%}
+.avg .avc{align-self:center;padding:2.4cqw 2.6cqw;gap:1.3cqw}.avg .avc p{font-size:3.9cqw}.avg .avd{font-size:2.1cqw}
+.avfs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.avf{position:relative;width:64px;height:48px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#dfe4ee}
+.avf img{width:100%;height:100%;object-fit:cover;display:block}
+.avf button{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:12px;line-height:18px;padding:0;cursor:pointer}
+.avf i{position:absolute;left:2px;bottom:2px;background:#000a;color:#fff;font:700 9px/12px sans-serif;padding:0 3px;border-radius:3px;font-style:normal}
+label.btn input{display:none}
+.tot{display:inline-flex;flex-direction:column;justify-content:center;min-height:42px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:12px;color:var(--dim);line-height:1.3}
+.tot b{font:800 17px "Red Hat Display",sans-serif;color:var(--ink)}
 .avc{width:100%;background:#ffffff0c;border:.12cqw solid #ffffff1c;border-left:1cqw solid #ffc542;border-radius:1.4cqw;padding:3.2cqw 3.6cqw;display:grid;gap:1.6cqw;animation:in .5s ease}
 .avc p{font:900 5.2cqw/1.08 "Red Hat Display";letter-spacing:-.02em;margin:0}
 .avd{font:600 2.6cqw/1.3 "Red Hat Text";color:#c9d3ff}
@@ -203,7 +217,7 @@ textarea{width:100%;resize:vertical}
       <div class="row"><span class="lbl">TV</span><select id="tvSel"></select><button class="btn mini" type="button" id="btnNovaTv">+ Nova TV</button></div>
       <div class="row" style="margin-top:10px"><span class="lbl">Tema</span><span class="seg" id="tema"><button type="button" data-tema="escuro">Escuro</button><button type="button" data-tema="claro">Claro</button></span></div>
       <div id="cfgApps"></div>
-      <div class="acoes"><button class="btn pri" type="button" id="btnSalvar">Salvar configuração</button><span class="msg" id="msgSalvar"></span></div>
+      <div class="acoes"><button class="btn pri" type="button" id="btnSalvar">Salvar configuração</button><span class="tot" id="totTempo" title="Soma dos tempos dos painéis ligados"></span><span class="msg" id="msgSalvar"></span></div>
       <p class="note">A configuração fica guardada na lista "SQ TV" (site da conta inspetor.qualidade). Qualquer TV com este nome pega as mudanças sozinha em até 3 minutos.</p>
     </div>
     <div class="tvcol">
@@ -222,7 +236,7 @@ textarea{width:100%;resize:vertical}
 <script>
 {
 /* ====================== CONFIGURAÇÃO FIXA ====================== */
-const VERSAO_TV = '11/12/2026 16:50';
+const VERSAO_TV = '15/12/2026 08:58';
 const SITE = 'blowpet2-my.sharepoint.com:/personal/inspetor_qualidade_blowpet_com_br';
 const GRAPH = 'https://graph.microsoft.com/v1.0';
 const SCOPES = ['Files.ReadWrite', 'User.Read', 'Sites.Manage.All'];
@@ -234,7 +248,7 @@ const ATUALIZA_MIN = 3;   // dados e configuração: a cada 3 minutos
 const PAINEIS = {
   sq: { nome: 'Sistema da Qualidade', sigla: 'SQ', itens: [
     { id: 'racDest', nm: 'Reclamação em destaque (com foto)', t: 15, campos: { foto: ['Fotos', 1], cliente: ['Nome do cliente', 0], produto: ['Produto', 1], motivo: ['Motivo', 1], lote: ['Lote / caixas', 1], dias: ['Dias em aberto', 1], etapa: ['Etapa da tratativa', 1], resp: ['Responsável', 0] }, filtro: ['Abertas nos últimos 10 dias', 'Abertas nos últimos 15 dias', 'Abertas nos últimos 30 dias'], fdef: 1 },
-    { id: 'racRes', nm: 'Reclamações — resumo', t: 12, campos: { kpi: ['Totais', 1], lista: ['Lista das abertas', 1], cliente: ['Nome do cliente', 0] }, filtro: ['Mês atual', 'Últimos 3 meses'] }] },
+    { id: 'racRes', nm: 'Reclamações — resumo', t: 12, campos: { kpi: ['Totais', 1], lista: ['Lista das abertas', 1], todas: ['Todas do filtro', 0], cliente: ['Nome do cliente', 0] }, filtro: ['Mês atual', 'Últimos 3 meses'] }] },
   insp: { nome: 'Inspeção da Qualidade', sigla: 'INSP', espera: 'Painéis da Inspeção entram numa próxima etapa.' },
   cp: { nome: 'Controle de Processo', sigla: 'CP', espera: 'Painéis do Controle de Processo entram numa próxima etapa.' },
   av: { nome: 'Avisos', sigla: 'AV', itens: [
@@ -333,7 +347,13 @@ async function baixar(link, mini){
   })().catch(() => '');
   return cache[link];
 }
-function preencherFotos(raiz){ raiz.querySelectorAll('img[data-f]').forEach(async img => { const l = img.dataset.f, mini = img.dataset.mini === '1'; img.removeAttribute('data-f'); const u = await baixar(l, mini); if (u) img.src = u; else img.replaceWith(Object.assign(document.createElement('div'), { className: 'semfoto', textContent: 'foto indisponível' })); }); }
+const AVF = {};
+async function baixarItem(id){ if (AVF[id]) return AVF[id];
+  AVF[id] = (async () => { const r = await fetch(GRAPH + '/sites/' + SITE_ID + '/drive/items/' + encodeURIComponent(id) + '/content', { headers: { Authorization: 'Bearer ' + await token() } }); return r.ok ? URL.createObjectURL(await r.blob()) : ''; })().catch(() => '');
+  return AVF[id]; }
+function preencherVid(raiz){ raiz.querySelectorAll('video[data-vid]').forEach(async v => { const id = v.dataset.vid; v.removeAttribute('data-vid'); const u = await baixarItem(id); if (u) { v.src = u; if (v.autoplay) v.play().catch(() => {}); } }); }
+function preencherAvf(raiz){ preencherVid(raiz); raiz.querySelectorAll('img[data-fid]').forEach(async img => { const id = img.dataset.fid; img.removeAttribute('data-fid'); const u = await baixarItem(id); if (u) img.src = u; }); }
+function preencherFotos(raiz){ preencherAvf(raiz);  raiz.querySelectorAll('img[data-f]').forEach(async img => { const l = img.dataset.f, mini = img.dataset.mini === '1'; img.removeAttribute('data-f'); const u = await baixar(l, mini); if (u) img.src = u; else img.replaceWith(Object.assign(document.createElement('div'), { className: 'semfoto', textContent: 'foto indisponível' })); }); }
 
 /* ====================== CONFIGURAÇÃO (lista SQ TV) ====================== */
 let CFGS = [], tvNome = lsGet('tv_nome', 'TV Produção'), cfg = null, cfgId = null, alterado = false;
@@ -350,6 +370,55 @@ function escolherCfg(){
   const c = CFGS.find(x => x.nome === tvNome);
   cfg = c ? JSON.parse(JSON.stringify(c.cfg)) : (cfg && !CFGS.length ? cfg : completar(null)); cfgId = c ? c.id : null;
 }
+const PASTA_TV = 'Aplicativos/SistemaQualidade_Fotos/TV';
+async function prepararImagem(f){
+  if (/gif$/i.test(f.type) || /\.gif$/i.test(f.name)) {
+    if (f.size > 4 * 1024 * 1024) throw new Error('o GIF "' + f.name + '" tem ' + (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB; o máximo é 4 MB');
+    return { blob: f, ext: 'gif', gif: true };
+  }
+  const bmp = await createImageBitmap(f), e = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
+  cv.width = Math.round(bmp.width * e); cv.height = Math.round(bmp.height * e);
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+  return { blob: await new Promise(r => cv.toBlob(r, 'image/jpeg', .85)), ext: 'jpg', gif: false };
+}
+const ehVideo = f => /^video\//i.test(f.type) || /\.(mp4|m4v|webm|mov)$/i.test(f.name);
+function duracaoVideo(f){ return new Promise((ok, erro) => { const v = document.createElement('video'), u = URL.createObjectURL(f); v.preload = 'metadata'; v.muted = true;
+  v.onloadedmetadata = () => { const d = v.duration; URL.revokeObjectURL(u); isFinite(d) && d > 0 ? ok(d) : erro(new Error('não consegui ler a duração do vídeo')); };
+  v.onerror = () => { URL.revokeObjectURL(u); erro(new Error('este vídeo não abre no navegador; use MP4 (H.264)')); }; v.src = u; }); }
+async function subirArquivo(blob, nome){
+  const base = GRAPH + '/sites/' + SITE_ID + '/drive/root:/' + PASTA_TV + '/' + nome, semPerm = 'sua conta não tem permissão para gravar na pasta de fotos do sistema (OneDrive da conta inspetor.qualidade)';
+  if (blob.size <= 4 * 1024 * 1024) {
+    const r = await fetch(base + ':/content', { method: 'PUT', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': blob.type || 'application/octet-stream' }, body: blob });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(r.status === 403 || r.status === 401 ? semPerm : ((j.error && j.error.message) || 'erro ' + r.status)); return j;
+  }
+  // arquivo grande (vídeo): envio em partes
+  const rs = await fetch(base + ':/createUploadSession', { method: 'POST', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, body: JSON.stringify({ item: { '@microsoft.graph.conflictBehavior': 'rename' } }) });
+  const ss = await rs.json().catch(() => ({})); if (!rs.ok) throw new Error(rs.status === 403 || rs.status === 401 ? semPerm : ((ss.error && ss.error.message) || 'erro ' + rs.status));
+  const PARTE = 320 * 1024 * 12; let ini = 0, j = {};
+  while (ini < blob.size) { const fim = Math.min(blob.size, ini + PARTE);
+    const r = await fetch(ss.uploadUrl, { method: 'PUT', headers: { 'Content-Range': 'bytes ' + ini + '-' + (fim - 1) + '/' + blob.size }, body: blob.slice(ini, fim) });
+    j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || 'erro ' + r.status + ' no envio do vídeo'); ini = fim; }
+  return j;
+}
+async function enviarMidia(f){
+  if (!ehVideo(f)) return enviarImagem(f);
+  if (f.size > 20 * 1024 * 1024) throw new Error('o vídeo "' + f.name + '" tem ' + (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB; o máximo é 20 MB (cerca de 30 s de vídeo de celular)');
+  const dur = await duracaoVideo(f), ext = (f.name.match(/\.(\w+)$/) || [, 'mp4'])[1].toLowerCase();
+  const j = await subirArquivo(f, 'aviso_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + '.' + ext);
+  AVF[j.id] = Promise.resolve(URL.createObjectURL(f));
+  return { id: j.id, nome: f.name, video: true, dur: Math.round(dur * 10) / 10 };
+}
+async function enviarImagem(f){
+  const pr = await prepararImagem(f), nome = 'aviso_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + '.' + pr.ext;
+  const j = await subirArquivo(pr.blob, nome);
+  AVF[j.id] = Promise.resolve(URL.createObjectURL(pr.blob));
+  return { id: j.id, nome: f.name, gif: pr.gif };
+}
+async function apagarImagem(id){ try { await fetch(GRAPH + '/sites/' + SITE_ID + '/drive/items/' + encodeURIComponent(id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + await token() } }); } catch (e) {} }
+// avisos que já passaram do período: as imagens são apagadas do OneDrive e saem da configuração
+const avisoVencido = r => r.fim && r.fim < HOJE();
+async function descartarVencidas(c){ let n = 0; for (const r of c.avisos) if (avisoVencido(r) && r.fotos && r.fotos.length) { for (const f of r.fotos) await apagarImagem(f.id); n += r.fotos.length; r.fotos = []; } return n; }
+let apagarAoSalvar = [];
 async function garantirListaTv(){
   if (LID.tv) return;
   const nova = await gsend('POST', '/sites/' + SITE_ID + '/lists', { displayName: LISTAS.tv, columns: [{ name: 'Config', text: { allowMultipleLines: true, textType: 'plain' } }], list: { template: 'genericList' } });
@@ -359,6 +428,7 @@ async function salvarCfg(){
   const msg = $('msgSalvar'); msg.className = 'msg'; msg.textContent = 'Salvando…';
   try {
     await garantirListaTv();
+    await descartarVencidas(cfg); for (const id of apagarAoSalvar) await apagarImagem(id); apagarAoSalvar = [];
     const fields = { Title: tvNome, Config: JSON.stringify(cfg) };
     if (cfgId) await gsend('PATCH', '/sites/' + SITE_ID + '/lists/' + LID.tv + '/items/' + cfgId + '/fields', fields);
     else cfgId = (await gsend('POST', '/sites/' + SITE_ID + '/lists/' + LID.tv + '/items', { fields })).id;
@@ -384,8 +454,15 @@ function renderCfg(){
         '<div class="row"><span class="lbl">Tempo</span><input type="number" min="5" max="120" value="' + s.t + '" data-t="' + i.id + '" style="width:76px"><span class="lbl">s</span>' + (i.filtro.length > 1 ? '<span class="lbl" style="margin-left:6px">Filtro</span><select data-f="' + i.id + '">' + i.filtro.map((f, n) => '<option value="' + n + '"' + (s.f == n ? ' selected' : '') + '>' + f + '</option>').join('') + '</select>' : '') + '</div>' +
         (i.id === 'racDest' && s.campos.foto ? fotosCfgHtml() : '') + (i.id === 'aviso' ? avisosCfgHtml() : '') + '</div>' : '') + '</div>';
   }).join('') : '<div class="wait">' + a.espera + '</div>') + '</div>').join('');
-  preencherFotos($('cfgApps'));
+  preencherFotos($('cfgApps')); atualizarTotal();
 }
+// soma dos tempos definidos (painéis ligados) e o ciclo real: cada reclamação em destaque usa o tempo inteiro e o vídeo estende o aviso
+const fmtSeg = n => n < 60 ? n + ' s' : Math.floor(n / 60) + ' min' + (n % 60 ? ' ' + (n % 60) + ' s' : '');
+function atualizarTotal(){ const el = $('totTempo'); if (!el || !cfg) return;
+  const on = TODOS.filter(i => cfg.paineis[i.id].on), soma = on.reduce((a, i) => a + (+cfg.paineis[i.id].t || 0), 0);
+  let real = 0; on.forEach(i => { const t = +cfg.paineis[i.id].t || 0; real += i.id === 'racDest' ? t * Math.max(1, racsDestaque().length) : i.id === 'aviso' ? roteiroAvisos(t * 1000).total / 1000 : t; });
+  real = Math.round(real);
+  el.innerHTML = 'Tempo total<b>' + soma + ' s</b>' + (real !== soma ? 'ciclo completo ≈ ' + fmtSeg(real) : ''); }
 function fotosCfgHtml(){
   const l = racsDestaque().filter(r => r.fotos.length);
   return '<div><span class="lbl">Fotos que passam na TV (até 3 por reclamação; se nenhuma for marcada, entram as 3 primeiras)</span><div class="fsel">' + (l.length ? l.map(r => {
@@ -393,10 +470,13 @@ function fotosCfgHtml(){
     return '<div class="frac"><b>' + ESC(r.id) + '</b><div class="fts">' + r.fotos.map(f => { const k = sel.indexOf(f); return '<button type="button" class="ft' + (k > -1 ? ' on' : '') + '" data-n="' + (k + 1) + '" data-ft="' + ESC(r.id) + '" data-link="' + ESC(f) + '"><img alt="" data-f="' + ESC(f) + '" data-mini="1"></button>'; }).join('') + '</div></div>';
   }).join('') : '<span class="lbl">Nenhuma reclamação com foto no período.</span>') + '</div></div>';
 }
+function avisoFotosCfg(r, k){ const fs = r.fotos || [];
+  return '<div class="avfs"><span class="lbl">Imagens</span>' + fs.map((f, j) => '<div class="avf" title="' + ESC(f.nome || '') + '">' + (f.video ? '<video muted preload="metadata" data-vid="' + ESC(f.id) + '"></video><i>VÍDEO ' + Math.round(f.dur || 0) + ' s</i>' : '<img alt="" data-fid="' + ESC(f.id) + '">') + (f.gif ? '<i>GIF</i>' : '') + '<button type="button" data-avfdel="' + k + '|' + j + '" title="Remover imagem">×</button></div>').join('') +
+    (fs.length < 3 ? '<label class="btn mini">+ Imagem ou vídeo<input type="file" accept="image/*,video/mp4,video/webm,.mp4,.m4v,.webm,.mov" multiple data-avfadd="' + k + '"></label>' : '') + '<span class="lbl" id="avfmsg' + k + '">' + (fs.length ? '' : 'foto, GIF ou vídeo, até 3') + '</span></div>'; }
 function avisosCfgHtml(){
   const h = HOJE();
   return '<div><span class="lbl">Avisos (passam um de cada vez, só dentro do período)</span><div class="rcds">' + cfg.avisos.map((r, k) => { const at = r.t.trim() && (!r.ini || r.ini <= h) && (!r.fim || r.fim >= h);
-    return '<div class="rcde' + (at ? '' : ' fora') + '"><input type="text" placeholder="Texto principal" value="' + ESC(r.t) + '" data-rc="' + k + '|t"><input type="text" placeholder="Detalhe (opcional)" value="' + ESC(r.d) + '" data-rc="' + k + '|d">' +
+    return '<div class="rcde' + (at ? '' : ' fora') + '"><input type="text" placeholder="Texto principal" value="' + ESC(r.t) + '" data-rc="' + k + '|t"><input type="text" placeholder="Detalhe (opcional)" value="' + ESC(r.d) + '" data-rc="' + k + '|d">' + avisoFotosCfg(r, k) +
       '<div class="row"><span class="lbl">de</span><input type="date" value="' + r.ini + '" data-rc="' + k + '|ini"><span class="lbl">até</span><input type="date" value="' + r.fim + '" data-rc="' + k + '|fim"><span class="lbl">' + (at ? 'no ar' : 'fora do período') + '</span><button type="button" class="btn mini" data-rcdel="' + k + '">Excluir</button></div></div>'; }).join('') +
     '</div><button type="button" class="btn mini" data-rcadd="1">+ Novo aviso</button></div><div><span class="lbl">Faixa do rodapé (um aviso por linha — passa em todas as telas)</span><textarea rows="3" data-faixa="1">' + ESC(cfg.faixa.join('\n')) + '</textarea></div>';
 }
@@ -426,12 +506,16 @@ const P = {
     const per = s.f == 1 ? MESES[ini.getMonth()] + (ini.getFullYear() !== h.getFullYear() ? ' ' + ini.getFullYear() : '') + ' a ' + MESES[h.getMonth()] + ' ' + h.getFullYear() : MESES[h.getMonth()] + ' ' + h.getFullYear();
     const concl = todas.filter(r => r.conc && r.dConc && r.dConc >= ini).length;
     const kpis = [['Em aberto', n, 'at'], ['Críticas', l.filter(r => r.crit).length, 'nc'], [s.f == 1 ? 'Concluídas no período' : 'Concluídas no mês', concl, 'ok'], ['Média de dias', n ? Math.round(l.reduce((a, r) => a + r.dias, 0) / n) : 0, '']];
-    const duas = n > 5, porPag = duas ? 10 : 5, pags = Math.max(1, Math.ceil(n / porPag)), pg = ctx.pag % pags, parte = l.slice(pg * porPag, (pg + 1) * porPag);
-    const linha = r => '<div class="li' + (duas ? ' cp' : '') + (r.crit ? ' cr' : '') + '"><b>' + ESC(duas ? r.id.replace(/^RAC-/, '') : r.id) + '</b><span>' + ESC(r.prod) + ' — <span class="nc">' + ESC(r.mot) + '</span>' + (c.cliente ? ' · <span class="k">' + ESC(r.cli) + '</span>' : '') + '</span>' +
-      (duas ? '' : '<span class="pill ' + (r.crit ? 'nc' : 'at') + '">' + ESC((r.etapas[r.st] || '').toUpperCase()) + '</span>') + '<span class="d ' + (r.dias > 10 ? 'nc' : 'at') + '">' + r.dias + ' d</span></div>';
-    return { tit: 'Reclamações de Clientes - Resumo - ' + per, sub: n + ' em aberto' + (pags > 1 ? ' · página ' + (pg + 1) + ' de ' + pags : ''), pags, html:
+    // "Todas do filtro": todas as reclamações abertas no período (em aberto ou concluídas); senão, só as em aberto
+    const lt = c.todas ? todas.filter(r => r.ent && r.ent >= ini).sort((a, b) => (a.conc - b.conc) || (a.conc ? b.ent - a.ent : (b.crit - a.crit) || (b.dias - a.dias))) : l, nl = lt.length;
+    const duas = nl > (c.kpi ? 4 : 5), porPag = duas ? 10 : 5, pags = Math.max(1, Math.ceil(nl / porPag)), pg = ctx.pag % pags, parte = lt.slice(pg * porPag, (pg + 1) * porPag);
+    const clsConc = r => { const v = (r.clas || '').toLowerCase(); return v.indexOf('improc') > -1 ? 'ok' : v.indexOf('proced') > -1 ? 'nc' : v.indexOf('alert') > -1 ? 'at' : 'dim'; };
+    const pillR = r => r.conc ? '<span class="pill ' + clsConc(r) + '">' + ESC((r.clas || 'Concluída').toUpperCase()) + '</span>' : '<span class="pill ' + (r.crit ? 'nc' : 'at') + '">' + ESC((r.etapas[r.st] || '').toUpperCase()) + '</span>';
+    const linha = r => '<div class="li' + (duas ? ' cp' : '') + (r.crit && !r.conc ? ' cr' : '') + (r.conc ? ' fe' : '') + '"><b>' + ESC(duas ? r.id.replace(/^RAC-/, '') : r.id) + '</b><span>' + ESC(r.prod) + ' — <span class="nc">' + ESC(r.mot) + '</span>' + (c.cliente ? ' · <span class="k">' + ESC(r.cli) + '</span>' : '') + '</span>' +
+      (duas ? '' : pillR(r)) + (duas && r.conc ? '<span class="d ' + clsConc(r) + '">' + ESC(({ ok: 'IMPROC.', nc: 'PROCED.', at: 'ALERTA' })[clsConc(r)] || 'CONCL.') + '</span>' : '<span class="d ' + (r.conc ? 'ok' : r.dias > 10 ? 'nc' : 'at') + '">' + r.dias + ' d</span>') + '</div>';
+    return { tit: 'Reclamações de Clientes - Resumo - ' + per, sub: (c.todas ? nl + ' no período · ' : '') + n + ' em aberto' + (pags > 1 ? ' · página ' + (pg + 1) + ' de ' + pags : ''), pags, html:
       (c.kpi ? '<div class="cols">' + kpis.map(k => '<div class="kpi"><div class="k">' + k[0] + '</div><div class="big ' + k[2] + '">' + k[1] + '</div></div>').join('') + '</div>' : '') +
-      (c.lista ? (n ? '<div class="lst' + (duas ? ' duas' : '') + '">' + parte.map(linha).join('') + '</div>' : '<div class="k" style="font-size:2.2cqw;margin-top:2cqw">Nenhuma reclamação em aberto.</div>') : '') };
+      (c.lista || c.todas ? (nl ? '<div class="lst' + (duas ? ' duas' : '') + '"' + (duas ? ' style="grid-template-rows:repeat(' + Math.ceil(parte.length / 2) + ',auto)"' : '') + '>' + parte.map(linha).join('') + '</div>' : '<div class="k" style="font-size:2.2cqw;margin-top:2cqw">' + (c.todas ? 'Nenhuma reclamação no período.' : 'Nenhuma reclamação em aberto.') + '</div>') : '') };
   },
   semRac(s){
     const c = s.campos, h = hojeD(), l = racs().filter(r => r.ent).sort((a, b) => b.ent - a.ent);
@@ -455,15 +539,23 @@ const P = {
       '</div><div class="d60l k"><span>' + fmtBR(new Date(h.getFullYear(), h.getMonth(), h.getDate() - 59)) + '</span><span>hoje</span></div></div>' : '';
     return { tit: 'Dias sem reclamação de cliente', sub: 'contagem automática pela data da última reclamação', html: '<div class="sr"><div class="sr-top" style="' + (dir ? '' : 'grid-template-columns:1fr') + '">' + esq + dir + '</div>' + linha + '</div>' };
   },
-  aviso(){ const l = avisosAtivos(); return { tit: 'Avisos', sub: l.length ? l.length + ' aviso' + (l.length > 1 ? 's' : '') + ' no ar' : 'nenhum aviso no período', total: l.length, html: '<div class="av3" data-av="1">' + avisoHtml(0) + '</div>' }; }
+  aviso(s){ const l = avisosAtivos(), ro = roteiroAvisos(s.t * 1000); return { dur: ro.total, rot: ro.itens, tit: 'Avisos', sub: l.length ? l.length + ' aviso' + (l.length > 1 ? 's' : '') + ' no ar' : 'nenhum aviso no período', total: l.length, html: '<div class="av3" data-av="1">' + avisoHtml(0) + '</div>' }; }
 };
 // conclusão da reclamação (no lugar dos dias): improcedente verde, alerta amarelo, procedente vermelho
 function concluHtml(r){ const v = r.clas.toLowerCase(), cls = v.indexOf('improc') > -1 ? 'ok' : v.indexOf('proced') > -1 ? 'nc' : v.indexOf('alert') > -1 ? 'at' : 'dim';
   return '<div class="concl"><span class="k">Conclusão' + (r.dConc ? ' · ' + fmtBR(r.dConc) : '') + '</span><b class="' + cls + '">' + ESC(r.clas) + '</b></div>'; }
 const avisosAtivos = () => { const h = HOJE(); return cfg.avisos.filter(r => r.t.trim() && (!r.ini || r.ini <= h) && (!r.fim || r.fim >= h)); };
-function avisoHtml(k){ const l = avisosAtivos(); if (!l.length) return '<div class="vazio">Nenhum aviso no período.</div>'; const r = l[k % l.length];
-  return '<div class="avc"><span class="tag2">AVISO' + (l.length > 1 ? ' ' + (k % l.length + 1) + ' de ' + l.length : '') + '</span><p>' + ESC(r.t) + '</p>' + (r.d ? '<div class="avd">' + ESC(r.d) + '</div>' : '') +
-    (l.length > 1 ? '<div class="avdots">' + l.map((x, j) => '<i class="' + (j === k % l.length ? 'on' : '') + '"></i>').join('') + '</div>' : '') + '</div>'; }
+function avFotoHtml(r, fk){ const fs = r.fotos, n = fk % fs.length, it = fs[n];
+  return (it.video ? '<video muted loop playsinline autoplay data-vid="' + ESC(it.id) + '"></video>' : '<img alt="" data-fid="' + ESC(it.id) + '">') +
+    (fs.length > 1 ? '<div class="thumbs">' + fs.map((x, j) => '<div class="' + (j === n ? 'on ' : '') + (x.video ? 'vt' : '') + '">' + (x.video ? '▶ VÍDEO' : '<img alt="" data-fid="' + ESC(x.id) + '">') + '</div>').join('') + '</div><span class="cap">' + (it.video ? 'Vídeo' : 'Imagem') + ' ' + (n + 1) + ' de ' + fs.length + '</span>' : ''); }
+// roteiro dos avisos: o tempo do painel é dividido entre os avisos e as imagens; um vídeo mais longo estende o tempo (o aviso espera o vídeo terminar)
+function roteiroAvisos(durMs){ const l = avisosAtivos(), tot = Math.max(1, l.length), slot = durMs / tot, out = []; let t = 0;
+  l.forEach((r, k) => { const fs = r.fotos && r.fotos.length ? r.fotos : [null], cada = slot / fs.length;
+    fs.forEach((f, fk) => { const d = f && f.video ? Math.max(cada, (f.dur || 0) * 1000 + 300) : cada; out.push({ k, fk, ini: t, fim: t + d }); t += d; }); });
+  return { itens: out, total: Math.max(t, durMs) }; }
+function avisoHtml(k, fk){ const l = avisosAtivos(); if (!l.length) return '<div class="vazio">Nenhum aviso no período.</div>'; const r = l[k % l.length], temF = r.fotos && r.fotos.length;
+  return (temF ? '<div class="avg"><div class="ph" data-avph="1">' + avFotoHtml(r, fk || 0) + '</div>' : '') + '<div class="avc"><span class="tag2">AVISO' + (l.length > 1 ? ' ' + (k % l.length + 1) + ' de ' + l.length : '') + '</span><p>' + ESC(r.t) + '</p>' + (r.d ? '<div class="avd">' + ESC(r.d) + '</div>' : '') +
+    (l.length > 1 ? '<div class="avdots">' + l.map((x, j) => '<i class="' + (j === k % l.length ? 'on' : '') + '"></i>').join('') + '</div>' : '') + '</div>' + (temF ? '</div>' : ''); }
 
 /* ====================== PLAYER (o mesmo para a prévia e a TV) ====================== */
 function moldura(el){ el.innerHTML = '<div class="tvtop"><div class="logo" role="img" aria-label="BlowPet"></div><div class="tvtit" data-tit>—</div><div class="clock"><span data-hora>--:--</span><small data-atu></small></div></div><div class="stage" data-stage></div><div class="prog" data-prog></div><div class="foot"><span class="tag">AVISO</span><span class="tk" data-tk></span><span class="dots" data-dots></span></div>'; }
@@ -478,7 +570,7 @@ function Player(el){
     if (!p.ordem.length) { q('tit').innerHTML = '—'; q('stage').innerHTML = '<div class="vazio">Nenhum painel ligado.</div>'; q('dots').innerHTML = ''; return; }
     const id = p.ordem[p.cur], o = P[id](cfg.paineis[id], p.ctx);
     p.info = o; q('tit').innerHTML = ESC(o.tit) + '<small>' + ESC(o.sub) + '</small>';
-    q('stage').innerHTML = '<div class="pane">' + o.html + '</div>'; p.sub = 0;
+    q('stage').innerHTML = '<div class="pane">' + o.html + '</div>'; p.sub = 0; p.sub2 = 0;
     q('dots').innerHTML = p.ordem.map((x, n) => '<i class="' + (n === p.cur ? 'on' : '') + '"></i>').join('');
     preencherFotos(q('stage')); animar(q('stage')); caber(q('stage'));
   };
@@ -492,11 +584,12 @@ function Player(el){
     const d = new Date(); q('hora').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     const at = q('atu'); at.className = offlineDesde ? 'off' : ''; at.textContent = offlineDesde ? 'sem conexão desde ' + offlineDesde.toTimeString().slice(0, 5) : ultimaLeitura ? 'atualizado às ' + ultimaLeitura.toTimeString().slice(0, 5) : '';
     if (!p.ordem.length) return;
-    const id = p.ordem[p.cur], dur = cfg.paineis[id].t * 1000, el2 = Date.now() - p.t0;
+    const id = p.ordem[p.cur], dur = (p.info && p.info.dur) || cfg.paineis[id].t * 1000, el2 = Date.now() - p.t0;
     // trocas dentro do tempo do painel: fotos da reclamação, páginas do resumo e avisos
     if (id === 'racDest') { const ph = q('stage').querySelector('[data-ph]'); if (ph) { const r = racs().find(x => x.id === ph.dataset.ph), nf = r ? fotosDe(r).length : 0; if (nf > 1) { const k = Math.min(nf - 1, Math.floor(el2 / (dur / nf))); if (k !== p.sub) { p.sub = k; ph.innerHTML = fotoHtml(r, k); preencherFotos(ph); } } } }
     if (id === 'racRes' && p.info && p.info.pags > 1) { const k = Math.min(p.info.pags - 1, Math.floor(el2 / (dur / p.info.pags))); if (k !== p.ctx.pag) { p.ctx.pag = k; p.draw(); } }
-    if (id === 'aviso' && p.info && p.info.total > 1) { const b = q('stage').querySelector('[data-av]'), k = Math.min(p.info.total - 1, Math.floor(el2 / (dur / p.info.total))); if (b && k !== p.sub) { p.sub = k; b.innerHTML = avisoHtml(k); } }
+    if (id === 'aviso' && p.info && p.info.total && p.info.rot.length) { const ro = p.info.rot, at = ro.find(x => el2 < x.fim) || ro[ro.length - 1], k = at.k, fk = at.fk, r = avisosAtivos()[k], b = q('stage').querySelector('[data-av]');
+      if (b && (k !== p.sub || fk !== p.sub2)) { const ph = k === p.sub ? b.querySelector('[data-avph]') : null; p.sub = k; p.sub2 = fk; if (ph) { ph.innerHTML = avFotoHtml(r, fk); preencherFotos(ph); } else { b.innerHTML = avisoHtml(k, fk); preencherFotos(b); } } }
     q('prog').style.width = Math.min(100, el2 / dur * 100) + '%';
     if (el2 >= dur) p.ir(1);
   };
@@ -528,6 +621,7 @@ async function atualizar(){
   try {
     await lerDados(); await lerCfgs();
     if (!alterado) escolherCfg();     // se alguém mudou a configuração em outro computador, a TV pega aqui
+    if (!alterado && cfgId && cfg.avisos.some(r => avisoVencido(r) && r.fotos && r.fotos.length)) { await descartarVencidas(cfg); await gsend('PATCH', '/sites/' + SITE_ID + '/lists/' + LID.tv + '/items/' + cfgId + '/fields', { Config: JSON.stringify(cfg) }); }
     const p = rodando ? tv : prev; const id = p.ordem[p.cur]; p.montar(); if (p.ordem[p.cur] !== id) p.t0 = Date.now(); p.draw();
     if (!rodando && !alterado) renderCfg();
   } catch (e) { if (!offlineDesde) offlineDesde = new Date(); console.warn('TV: falha ao atualizar', e); }
@@ -560,23 +654,29 @@ const ca = $('cfgApps');
 ca.addEventListener('click', e => {
   const t = e.target;
   if (t.dataset.rcadd) { cfg.avisos.push({ t: '', d: '', ini: HOJE(), fim: somaDias(HOJE(), 7) }); renderCfg(); marcarAlterado(); const l = ca.querySelectorAll('[data-rc$="|t"]'); l[l.length - 1].focus(); return; }
-  if (t.dataset.rcdel !== undefined) { cfg.avisos.splice(+t.dataset.rcdel, 1); renderCfg(); marcarAlterado(); prev.draw(); return; }
+  if (t.dataset.avfdel) { const [k, j] = t.dataset.avfdel.split('|').map(Number), f = cfg.avisos[k].fotos.splice(j, 1)[0]; if (f) apagarAoSalvar.push(f.id); renderCfg(); marcarAlterado(); prev.draw(); return; }
+  if (t.dataset.rcdel !== undefined) { (cfg.avisos[+t.dataset.rcdel].fotos || []).forEach(f => apagarAoSalvar.push(f.id)); cfg.avisos.splice(+t.dataset.rcdel, 1); renderCfg(); marcarAlterado(); prev.draw(); return; }
   const ft = t.closest('.ft');
   if (ft) { const rid = ft.dataset.ft, link = ft.dataset.link, l = cfg.fotos[rid] = (cfg.fotos[rid] || []).slice(), k = l.indexOf(link);
     if (k > -1) l.splice(k, 1); else if (l.length < 3) l.push(link); else return;
     renderCfg(); marcarAlterado(); prev.cur = Math.max(0, prev.ordem.indexOf('racDest')); prev.ctx.racI = Math.max(0, racsDestaque().findIndex(r => r.id === rid)); prev.t0 = Date.now(); prev.draw(); return; }
   const ch = t.closest('.chip');
-  if (ch) { const [i, c] = ch.dataset.c.split('|'); cfg.paineis[i].campos[c] = !cfg.paineis[i].campos[c]; renderCfg(); marcarAlterado(); prev.cur = Math.max(0, prev.ordem.indexOf(i)); prev.t0 = Date.now(); prev.draw(); return; }
+  if (ch) { const [i, c] = ch.dataset.c.split('|'); cfg.paineis[i].campos[c] = !cfg.paineis[i].campos[c];
+    if (i === 'racRes' && cfg.paineis[i].campos[c]) { if (c === 'todas') cfg.paineis[i].campos.lista = false; if (c === 'lista') cfg.paineis[i].campos.todas = false; } renderCfg(); marcarAlterado(); prev.cur = Math.max(0, prev.ordem.indexOf(i)); prev.t0 = Date.now(); prev.draw(); return; }
   const h = t.closest('.ith'); if (h && !t.closest('.sw')) { const k = prev.ordem.indexOf(h.dataset.tg); if (k > -1) { prev.cur = k; prev.t0 = Date.now(); prev.draw(); } }
 });
 ca.addEventListener('input', e => { const t = e.target;
   if (t.dataset.rc) { const [k, c] = t.dataset.rc.split('|'); cfg.avisos[+k][c] = t.value; marcarAlterado(); if (c === 't' || c === 'd') { const b = prev.el.querySelector('[data-av]'); if (b) b.innerHTML = avisoHtml(0); } }
   if (t.dataset.faixa) { cfg.faixa = t.value.split('\n'); marcarAlterado(); prev.el.querySelector('[data-tk]').textContent = cfg.faixa.filter(x => x.trim()).join(' · '); } });
-ca.addEventListener('change', e => { const t = e.target;
+ca.addEventListener('change', async e => { const t = e.target;
+  if (t.dataset.avfadd) { const k = +t.dataset.avfadd, r = cfg.avisos[k], fs = [...t.files], msg = $('avfmsg' + k); r.fotos = r.fotos || [];
+    for (const f of fs) { if (r.fotos.length >= 3) break; msg.textContent = 'Enviando ' + f.name + (ehVideo(f) ? ' (vídeo, pode levar alguns segundos)' : '') + '…';
+      try { r.fotos.push(await enviarMidia(f)); marcarAlterado(); } catch (er) { renderCfg(); const m2 = $('avfmsg' + k); if (m2) { m2.style.color = '#c00000'; m2.textContent = 'Não enviei: ' + er.message + '.'; } return; } }
+    renderCfg(); const pa = prev.ordem.indexOf('aviso'); if (pa > -1) { prev.cur = pa; prev.t0 = Date.now(); } prev.draw(); return; }
   if (t.dataset.on) { cfg.paineis[t.dataset.on].on = t.checked; prev.montar(); renderCfg(); marcarAlterado(); const k = prev.ordem.indexOf(t.dataset.on); if (k > -1) prev.cur = k; prev.t0 = Date.now(); prev.draw(); }
   if (t.dataset.t) { cfg.paineis[t.dataset.t].t = Math.max(5, Math.min(120, +t.value || 10)); renderCfg(); marcarAlterado(); }
   if (t.dataset.f) { cfg.paineis[t.dataset.f].f = +t.value; prev.ctx.racI = 0; renderCfg(); marcarAlterado(); prev.cur = Math.max(0, prev.ordem.indexOf(t.dataset.f)); prev.t0 = Date.now(); prev.draw(); }
-  if (t.dataset.rc && /\|(ini|fim|t)$/.test(t.dataset.rc)) { renderCfg(); prev.draw(); } });
+  if (t.dataset.rc && /\|(ini|fim)$/.test(t.dataset.rc)) { renderCfg(); prev.draw(); } });
 // cursor e botão de configuração só aparecem quando o mouse mexe / a tela é tocada
 let mt = null; ['mousemove', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { if (!rodando) return; $('telaTV').classList.add('mouse'); clearTimeout(mt); mt = setTimeout(() => $('telaTV').classList.remove('mouse'), 3000); }, { passive: true }));
 document.addEventListener('keydown', e => { if (!rodando) return; if (e.key === 'ArrowRight') tv.ir(1); if (e.key === 'ArrowLeft') tv.ir(-1); });
