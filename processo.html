@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 08:36</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 09:55</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1207,7 +1207,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 08:36</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 09:55</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1921,9 +1921,9 @@
 <script>
 /* =============================================================================
    MICROSOFT LISTS — camada de dados do Controle de Processo (mesmo princípio da Inspeção)
-   O app continua pedindo os dados exatamente como pedia à planilha (endereços .../workbook/...).
-   Esta camada intercepta esses pedidos e os atende nas listas do Microsoft Lists (site da conta
-   inspetor.qualidade). Nenhuma regra do app muda: só o LUGAR onde os dados ficam.
+   Os dados ficam nas listas "CP …" do Microsoft Lists (site da conta inspetor.qualidade). O app lê e grava
+   direto nelas (lstItens/lstLinhas/lstAdicionar/lstExcluirIds/PATCH por ID do item) — desde 15/12/2026
+   não existe mais a "tradução" de pedidos feitos como se fosse a planilha Excel.
 
    Registros (Injeção e Sopro): 1 ITEM POR REGISTRO, com os PARÂMETROS EM COLUNAS (decisão do Cleber,
    23/11/2026). A camada converte cada item de volta nas mesmas linhas (1 por parâmetro) que o app lê
@@ -1955,14 +1955,9 @@ const LISTS_TABELAS = [
 ];
 const LISTS_LONGAS = ['justificativa', 'parametros_fora', LST_CRIT];
 const LISTS_INDEXADAS = ['data_iso', 'maquina'];
-const LST = { siteId: null, iniciado: null, mapeadoEm: 0, migrando: false, listas: {}, colunas: {}, itens: {}, pendHeader: {}, pendColuna: {}, avisado: false, leituras: {}, problemas: [] };
+const LST = { siteId: null, iniciado: null, mapeadoEm: 0, listas: {}, colunas: {}, itens: {}, avisado: false, leituras: {}, problemas: [] };
 const _fetchOriginal = window.fetch.bind(window);
 function lstRede(url, opt) { return (window._fetchRede || _fetchOriginal)(url, opt); }
-window.fetch = function(url, opt) {
-  const u = typeof url === 'string' ? url : (url && url.url) || '';
-  if (/^https:\/\/graph\.microsoft\.com\/v1\.0\/drives\/[^/]+\/items\/[^/]+\/workbook(\/|$|\?)/.test(u)) return lstWorkbook(u, opt || {});
-  return lstRede(url, opt);
-};
 function lstParametrosSopro() {
   const vistos = {}, todos = [];
   Object.keys(PARAMETROS_SOPRO).forEach(function(m) { Object.keys(PARAMETROS_SOPRO[m]).forEach(function(g) {
@@ -1975,8 +1970,6 @@ function lstTabelaPor(chave) {
   return LISTS_TABELAS.find(function(t) { return t.tabela.toLowerCase() === k || t.aba.toLowerCase() === k; }) || null;
 }
 function lstEsperar(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
-function lstResp(obj, status) { return new Response(obj === null ? null : JSON.stringify(obj), { status: status || 200, headers: { 'Content-Type': 'application/json' } }); }
-function lstErroResp(e) { return lstResp({ error: { message: (e && e.message) || String(e) } }, (e && e.status) || 500); }
 function lstTxt(v) { if (v === null || v === undefined) return ''; if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE'; return String(v); }
 
 /* ---- chamadas ao Microsoft Graph ---- */
@@ -2082,27 +2075,6 @@ async function lstColunas(tabela, forcar) {
   LST.colunas[tabela] = info;
   return info;
 }
-// Cabeçalho (colunas) de uma lista de registros: campos fixos, resumo, um por parâmetro e os critérios aplicados.
-function lstCabecalhoLargo(t, extrasParams) {
-  const fixos = t.cols().filter(function(c) { return LST_CAMPOS_PARAM.indexOf(c) === -1; });
-  const params = t.params().concat((extrasParams || []).filter(function(p) { return t.params().indexOf(p) === -1; }));
-  return fixos.concat(LST_EXTRAS, params, [LST_CRIT]);
-}
-async function lstCriarLista(t, cabecalho) {
-  const corpo = function(comIndice) {
-    const usados = { title: 1, id: 1, linktitle: 1, contenttype: 1, attachments: 1, edit: 1, created: 1, modified: 1, author: 1, editor: 1 };
-    return { displayName: lstNomeLista(t), columns: cabecalho.map(function(h, n) { const d = lstDefColuna(h, n + 1, usados); if (!comIndice || !t.largo) delete d.indexed; return d; }), list: { template: 'genericList' } };
-  };
-  let nova;
-  try { nova = await lstG('POST', lstSite() + '/lists', corpo(true)); }
-  catch (e) {
-    if (!t.largo || e.status === 401 || e.status === 403) throw e;   // só as listas de registros pedem índice
-    nova = await lstG('POST', lstSite() + '/lists', corpo(false));   // sem índice (pode ser criado depois pelo próprio Lists)
-    LST.problemas.push(lstNomeLista(t) + ': criada sem coluna indexada (' + e.message + ')');
-  }
-  LST.listas[t.tabela] = nova.id; delete LST.colunas[t.tabela]; LST.itens[t.tabela] = { ts: Date.now(), itens: [] };
-  return nova.id;
-}
 async function lstAdicionarColuna(tabela, nome) {
   const c = await lstColunas(tabela, true);
   if (c.interno[nome]) return;
@@ -2150,7 +2122,7 @@ async function lstItens(tabela, desdeArg) {
     }
     LST.leituras[tabela] = { itens: itens.length, linhas: t.largo ? itens.reduce(function(s, x) { return s + x.linhas.length; }, 0) : itens.length, ms: Date.now() - ini, quando: Date.now(), desde: desde, filtroNoLists: filtrou };
     LST.itens[tabela] = { ts: Date.now(), itens: itens, desde: desde };
-    if (tabela === 'TabelaTolerancias') LST.modCrit = itens.map(function(x) { return x.mod; });   // "Atualizado em" dos Critérios
+    if (tabela === 'TabelaTolerancias') { LST.modCrit = {}; itens.forEach(function(x) { LST.modCrit[x.id] = x.mod; }); }   // "Atualizado em" dos Critérios (por ID do item)
     return itens;
   })();
   LST.itens[tabela] = { ts: 0, promessa: p, desde: desde };
@@ -2277,116 +2249,7 @@ async function lstExcluirIds(tabela, ids) {
   await lstExecutarLotes(ids.map(function(id) { return { method: 'DELETE', url: lstSite() + '/lists/' + lid + '/items/' + id }; }));
   lstInvalidar(tabela);
 }
-async function lstAtualizarLinhas(tabela, inicio, valores) {   // tabelas simples: linhas inicio.. (base 0)
-  const t = lstTabelaPor(tabela);
-  if (t.largo) { const e = new Error('alterar linhas de registro não é suportado no modo Lists'); e.status = 501; throw e; }
-  const itens = await lstItens(tabela), c = await lstColunas(tabela), lid = LST.listas[tabela];
-  const reqs = valores.map(function(v, k) {
-    const it = itens[inicio + k];
-    if (!it) { const e = new Error('linha não encontrada'); e.status = 404; throw e; }
-    const o = {}; c.ordem.forEach(function(h, i) { o[h] = i < v.length ? v[i] : it.valores[i]; });
-    return { method: 'PATCH', url: lstSite() + '/lists/' + lid + '/items/' + it.id + '/fields', body: lstCamposItem(c, o, o[c.ordem[0]]) };
-  });
-  try { await lstExecutarLotes(reqs); } finally { lstInvalidar(tabela); }
-}
 
-/* ---- tradução dos pedidos "de planilha" para as listas ---- */
-function lstLinhaDoEndereco(end) {   // "Aba!A15:L17" -> {ini: 15, fim: 17, col: 'A'}
-  const m = String(decodeURIComponent(end || '')).split('!').pop().match(/^\$?([A-Z]+)\$?(\d+)(?::\$?[A-Z]+\$?(\d+))?$/);
-  return m ? { col: m[1], ini: parseInt(m[2], 10), fim: parseInt(m[3] || m[2], 10) } : null;
-}
-function lstLetra(n) { let s = ''; n++; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; }
-function lstNomesColunas(t, c) { return t.largo ? t.cols().slice() : c.ordem.slice(); }
-async function lstWorkbook(url, opt) {
-  try {
-    await lstIniciar();
-    const metodo = (opt.method || 'GET').toUpperCase();
-    const corpo = opt.body ? JSON.parse(opt.body) : {};
-    let caminho = url.replace(/^.*?\/workbook/, '');
-    const q = caminho.indexOf('?'), query = q > -1 ? caminho.slice(q + 1) : '';
-    if (q > -1) caminho = caminho.slice(0, q);
-    caminho = decodeURIComponent(caminho);
-    const params = {}; query.split('&').forEach(function(p) { const kv = p.split('='); if (kv[0]) params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || ''); });
-    let m;
-    // VERSÃO OFICIAL antes da migração: enquanto faltar alguma lista, o app continua na planilha como sempre
-    // (confere de novo antes de cada gravação e a cada minuto, para trocar sozinho assim que a migração terminar).
-    if (!LISTS_CFG.teste && !LST.migrando) {
-      if (metodo !== 'GET' || Date.now() - LST.mapeadoEm > 60000) await lstMapear();
-      if (LISTS_TABELAS.some(function(t) { return !LST.listas[t.tabela]; })) return lstResp({ error: { code: 'semAcesso', message: MSG_SEM_ACESSO_LISTAS } }, 403);
-    }
-    // sem todas as listas ainda: nada é gravado (quem cria e copia é o "Copiar dados da planilha")
-    if (metodo !== 'GET' && LISTS_TABELAS.some(function(t) { return !LST.listas[t.tabela]; })) {
-      return lstResp({ error: { message: (LISTS_CFG.teste ? 'listas de teste ainda não preparadas' : 'migração para o Microsoft Lists ainda não concluída') + ' — use "Copiar dados da planilha"' } }, 503);
-    }
-    if (caminho === '/worksheets' && metodo === 'GET') return lstResp({ value: LISTS_TABELAS.filter(function(t) { return LST.listas[t.tabela]; }).map(function(t) { return { name: t.aba, id: t.aba }; }) });
-    if (caminho === '/worksheets/add' && metodo === 'POST') return lstResp({ name: corpo.name, id: corpo.name }, 201);
-    if ((m = caminho.match(/^\/tables\/([^/]+)$/)) && metodo === 'PATCH') return lstResp({ name: corpo.name || m[1], id: m[1] });
-    if ((m = caminho.match(/^\/worksheets\/([^/]+)\/tables$/)) && metodo === 'GET') {
-      const t = lstTabelaPor(m[1]); return lstResp({ value: t && LST.listas[t.tabela] ? [{ name: t.tabela, id: t.tabela }] : [] });
-    }
-    if ((m = caminho.match(/^\/worksheets\/([^/]+)\/tables\/add$/)) && metodo === 'POST') {
-      const t = lstTabelaPor(m[1]); if (!t) return lstResp({ error: { message: 'aba desconhecida' } }, 400);
-      if (!LST.listas[t.tabela]) await lstCriarLista(t, LST.pendHeader[t.aba.toLowerCase()] || t.padrao || []);
-      return lstResp({ id: t.tabela, name: t.tabela }, 201);
-    }
-    // intervalos de uma aba: formatação (ignorada), cabeçalho, atualização ou exclusão de linhas
-    if ((m = caminho.match(/^\/worksheets\/([^/]+)\/range\(address='([^']*)'\)(\/delete)?$/))) {
-      const t = lstTabelaPor(m[1]), lin = lstLinhaDoEndereco(m[2]);
-      if (m[3] && metodo === 'POST') {
-        if (!t || !LST.listas[t.tabela] || !lin) return lstResp({}, 200);
-        if (t.largo) return lstResp({ error: { message: 'excluir registros não é suportado no modo Lists' } }, 501);
-        const itens = await lstItens(t.tabela), ids = itens.slice(Math.max(0, lin.ini - 2), Math.max(0, lin.fim - 1)).map(function(x) { return x.id; });
-        if (ids.length) await lstExcluirIds(t.tabela, ids);
-        return lstResp({}, 200);
-      }
-      if (metodo === 'PATCH') {
-        if (!corpo.values) return lstResp({}, 200);                               // só formatação: nada a fazer
-        if (t && lin && lin.ini === 1) {                                           // cabeçalho: nome de coluna nova
-          if (LST.listas[t.tabela] && LST.pendColuna[t.tabela]) { delete LST.pendColuna[t.tabela]; const nome = lstTxt(corpo.values[0][corpo.values[0].length - 1]); if (!t.largo) await lstAdicionarColuna(t.tabela, nome); }
-          else LST.pendHeader[t.aba.toLowerCase()] = corpo.values[0];
-          return lstResp({}, 200);
-        }
-        if (t && lin && LST.listas[t.tabela]) { await lstAtualizarLinhas(t.tabela, lin.ini - 2, corpo.values); return lstResp({}, 200); }
-      }
-      return lstResp({}, 200);
-    }
-    // pedidos sobre uma tabela (com ou sem a aba no caminho)
-    m = caminho.match(/^(?:\/worksheets\/[^/]+)?\/tables\/([^/]+)(\/.*)?$/);
-    if (m) {
-      const t = lstTabelaPor(m[1]), resto = m[2] || '';
-      if (!t || !LST.listas[t.tabela]) return lstResp({ error: { code: 'ItemNotFound', message: 'lista não encontrada: ' + (t ? lstNomeLista(t) : m[1]) } }, 404);
-      const c = await lstColunas(t.tabela), nomes = lstNomesColunas(t, c), ultimaCol = lstLetra(Math.max(0, nomes.length - 1));
-      if (resto === '' && metodo === 'GET') return lstResp({ name: t.tabela, id: t.tabela });
-      if (resto === '/columns' && metodo === 'GET') return lstResp({ value: nomes.map(function(h, i) { return { name: h, index: i }; }) });
-      if (resto === '/headerRowRange' && metodo === 'GET') return lstResp({ address: t.aba + '!A1:' + ultimaCol + '1' });
-      if (resto === '/columns/add' && metodo === 'POST') {
-        const nome = corpo.name || (corpo.values && corpo.values[0] && corpo.values[0][0]);
-        if (t.largo) return lstResp({ name: nome || ('Coluna' + (nomes.length + 1)), index: nomes.length }, 201);   // registros: colunas são fixas
-        if (nome) { await lstAdicionarColuna(t.tabela, lstTxt(nome)); return lstResp({ name: nome, index: nomes.length }, 201); }
-        LST.pendColuna[t.tabela] = true;                                           // o nome chega logo depois, pelo cabeçalho
-        return lstResp({ name: 'Coluna' + (nomes.length + 1), index: nomes.length }, 201);
-      }
-      if (resto === '/rows/add' && metodo === 'POST') { await lstAdicionar(t.tabela, corpo.values || []); return lstResp({}, 201); }
-      if (resto === '/rows' && metodo === 'GET') {
-        const linhas = await lstLinhas(t.tabela);
-        const skip = parseInt(params['$skip'], 10) || 0, top = params['$top'] ? parseInt(params['$top'], 10) : null;
-        const fatia = linhas.slice(skip, top === null ? undefined : skip + top);
-        return lstResp({ value: fatia.map(function(v, k) { return { index: skip + k, values: [v.slice()] }; }) });
-      }
-      if ((resto === '/range' || resto === '/dataBodyRange') && metodo === 'GET') {
-        const n = (await lstLinhas(t.tabela)).length;
-        if (resto === '/dataBodyRange') return lstResp(n ? { address: t.aba + '!A2:' + ultimaCol + (n + 1) } : {});
-        return lstResp({ address: t.aba + '!A1:' + ultimaCol + (n + 1), rowCount: n + 1 });
-      }
-      if ((m = resto.match(/^\/rows\/itemAt\(index=(\d+)\)\/range$/)) && metodo === 'GET') { const r = parseInt(m[1], 10) + 2; return lstResp({ address: t.aba + '!A' + r + ':' + ultimaCol + r }); }
-    }
-    console.warn('[Lists] pedido de planilha não tratado:', metodo, caminho);
-    return lstResp({ error: { message: 'operação não suportada no modo Lists: ' + metodo + ' ' + caminho } }, 501);
-  } catch (e) {
-    console.error('[Lists]', e);
-    return lstErroResp(e);
-  }
-}
 
 /* ---- lista faltando (a migração da planilha foi concluída em 30/11/2026; ferramenta retirada em 15/12/2026) ---- */
 function lstAvisarFaltando() { mostrarToast(MSG_SEM_ACESSO_LISTAS, true); }
@@ -2411,7 +2274,7 @@ const graphScopes = ["Files.ReadWrite", "User.Read", "Sites.Manage.All"];
 
 const COLS_INJ = ['id_sessao','data','hora','maquina','responsavel','gramatura','cor','resina','parametro','valor_medido','tolerancia_min_aplicada','tolerancia_max_aplicada','dentro_criterio','criado_em','justificativa'];
 
-let msalInstance = null, msalPronto = null, contaAtual = null, driveId = null, itemId = null;
+let msalInstance = null, msalPronto = null, contaAtual = null, itemId = null;   // itemId = 'listas' quando a conexão com as listas está pronta
 let tolerancias = []; // { maquina, gramatura, cor, resina, parametro, valor_min, valor_max, ativo, cavidade_ativa } (chaves normalizadas)
 // Listas de apoio (Máquinas/Gramaturas/Cores/Resinas/Operadores cadastradas) — viram <select>
 // no cadastro de Critérios e servem de referência pra destacar nome divergente no Carregar
@@ -2436,9 +2299,7 @@ const TABELA_LISTAS_INJECAO = { worksheet:'Listas_App', tabela:'TabelaListas' };
 const TABELA_LISTAS_SOPRO = { worksheet:'Listas_App_Sopro', tabela:'TabelaListas_Sopro' };
 const TABELA_TOLERANCIAS_INJECAO = { worksheet:'Tolerancias_App', tabela:'TabelaTolerancias' };
 const TABELA_TOLERANCIAS_SOPRO = { worksheet:'Tolerancias_App_Sopro', tabela:'TabelaTolerancias_Sopro' };
-let colunasTextoPreparadas = false;
 let toleranciasSopro = []; // tolerâncias do Sopro — tabela própria (TabelaTolerancias_Sopro), sem coluna "processo"
-var tabelasSoproGarantidas = {}; // cache por tabela, evita checar/criar de novo a cada chamada nesta sessão
 
 // =============================================================================
 // Lógica de leitura da planilha (mesma lógica validada em test-parser.js /
@@ -2527,7 +2388,6 @@ Object.keys(PARAMETROS_SOPRO).forEach(function(k){ var sp = PARAMETROS_SOPRO[k][
 const COLS_SOPRO = ['id_sessao','data','hora','maquina','responsavel','parametro','valor_medido','tolerancia_min_aplicada','tolerancia_max_aplicada','dentro_criterio','criado_em','frasco','gramatura','cor','justificativa','volume'];
 
 function norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' '); }
-function colLetterFromIndex(i){ return String.fromCharCode(65+i); }
 
 // Converte de volta pra número JS pra comparar com tolerância — aceita tanto "," quanto "." como decimal.
 function paraNumero(valorStr){
@@ -4242,15 +4102,10 @@ async function carregarRegistrosInjecao(){
   document.getElementById('dashConteudo').hidden = true;
   document.getElementById('tabelaConteudo').hidden = true;
   try {
-    var token = await getToken();
-    var resp = await fetch('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/TabelaRegistrosInjecao/rows', { headers: { Authorization: 'Bearer ' + token } });
-    if (!resp.ok){
-      mostrarToast('Não consegui carregar os registros (a aba/tabela existe na planilha?).', true);
-      return;
-    }
-    var json = await resp.json();
-    registrosCarregados = (json.value || []).map(function(row){
-      var v = row.values[0];
+    await lstIniciar();
+    if (!LST.listas.TabelaRegistrosInjecao){ mostrarToast(MSG_SEM_ACESSO_LISTAS, true); return; }
+    var linhasReg = await lstLinhas('TabelaRegistrosInjecao');   // últimos REG_MESES meses (ou desde REG_DESDE)
+    registrosCarregados = linhasReg.map(function(v){
       var obj = {};
       COLS_INJ.forEach(function(campo, i){ obj[campo] = normalizarValorDataHora(campo, v[i]); });
       return obj;
@@ -6909,48 +6764,6 @@ function aposLogin(){
   conectarPlanilha().then(function(ok){ if (ok) carregarRegistrosInjecao(); });
 }
 
-function letraColuna(indiceZeroBased){
-  var n = indiceZeroBased + 1, letra = '';
-  while (n > 0){ var resto = (n - 1) % 26; letra = String.fromCharCode(65 + resto) + letra; n = Math.floor((n - 1) / 26); }
-  return letra;
-}
-
-async function prepararColunasTextoRegistrosInjecao(token){
-  await garantirColunaJustificativa(token); // toda gravação manda 15 valores — a coluna precisa existir antes
-  if (colunasTextoPreparadas) return;
-  var camposTexto = ['data', 'hora', 'gramatura', 'criado_em'];
-  for (var i = 0; i < camposTexto.length; i++){
-    var idx = COLS_INJ.indexOf(camposTexto[i]);
-    if (idx === -1) continue;
-    var col = letraColuna(idx);
-    try {
-      await fetch('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/Registros_Injecao/range(address=\'' + col + ':' + col + '\')', {
-        method: 'PATCH', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ numberFormat: [['@']] })
-      });
-    } catch (e) { /* segue mesmo se falhar numa coluna */ }
-  }
-  colunasTextoPreparadas = true;
-}
-
-var colunasTextoPreparadasSopro = false;
-async function prepararColunasTextoRegistrosSopro(token){
-  if (colunasTextoPreparadasSopro) return;
-  var camposTexto = ['data', 'hora', 'criado_em'];
-  for (var i = 0; i < camposTexto.length; i++){
-    var idx = COLS_SOPRO.indexOf(camposTexto[i]);
-    if (idx === -1) continue;
-    var col = letraColuna(idx);
-    try {
-      await fetch('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/Registros_Sopro/range(address=\'' + col + ':' + col + '\')', {
-        method: 'PATCH', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ numberFormat: [['@']] })
-      });
-    } catch (e) { /* segue mesmo se falhar numa coluna */ }
-  }
-  colunasTextoPreparadasSopro = true;
-}
-
 // =============================================================================
 // Lançar Manual — cadastro direto pelo sistema (Injeção e Sopro), sem planilha.
 // Mesma tolerância/salvamento usados pelo Carregar Dados; só a origem dos valores
@@ -7152,29 +6965,13 @@ function opAbrirProcesso(p){
 }
 function opNovoRegistro(){ abrirLancamentoManual(OP.proc === 'inj' ? 'injecao' : 'sopro'); }
 
-// Lê só as últimas N linhas da tabela de registros (no celular, baixar as dezenas de milhares
-// de linhas inteiras seria lento). Usa o endereço da tabela pra saber quantas linhas tem e pede
-// só o final ($skip/$top). Se isso não funcionar, cai na leitura completa e corta o final.
+// Últimos N registros (em linhas, 1 por parâmetro) da lista de registros — usado no celular.
 async function carregarUltimasLinhas(tabela, cols, n, token){
-  var base = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + tabela;
-  var linhas = null;
-  try {
-    var end = await enderecoTabela(tabela, token);
-    if (end && end.linhaFim){
-      var total = end.linhaFim - end.linhaCab;
-      var skip = Math.max(0, total - n);
-      var r = await fetchGraphComRetry(base + '/rows?$skip=' + skip + '&$top=' + n, { headers: { Authorization: 'Bearer ' + token } });
-      if (r.ok){ var j = await r.json(); linhas = j.value || []; }
-    }
-  } catch (e) { linhas = null; }
-  if (!linhas){
-    var r2 = await fetchGraphComRetry(base + '/rows', { headers: { Authorization: 'Bearer ' + token } });
-    if (!r2.ok) throw new Error('não consegui ler os registros (status ' + r2.status + ')');
-    var j2 = await r2.json();
-    linhas = (j2.value || []).slice(-n);
-  }
-  return linhas.map(function(row){
-    var v = row.values[0], obj = {};
+  await lstIniciar();
+  if (!LST.listas[tabela]) throw new Error(MSG_SEM_ACESSO_LISTAS);
+  var linhas = await lstLinhas(tabela);
+  return linhas.slice(-n).map(function(v){
+    var obj = {};
     cols.forEach(function(campo, i){ obj[campo] = normalizarValorDataHora(campo, v[i]); });
     return obj;
   });
@@ -7458,15 +7255,10 @@ async function lmGravar(c){
   }); });
   if (c.parada) linhas = [paradaLinha(c, idSessao, agora)];
   c._linhas = linhas;   // para guardar como rascunho se não salvar
-  var token = await getToken();
-  if (c.processo === 'injecao') await prepararColunasTextoRegistrosInjecao(token); else await prepararColunasTextoRegistrosSopro(token);
   var tabela = c.processo === 'injecao' ? 'TabelaRegistrosInjecao' : 'TabelaRegistrosSopro';
-  var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + tabela + '/rows/add';
-  var resp = await fetch(url, { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: linhas }) });
-  if (!resp.ok){
-    var json = await resp.json().catch(function(){ return {}; });
-    throw new Error((json.error ? json.error.message : 'status ' + resp.status) + (c.processo === 'sopro' ? ' — confira se as colunas "frasco", "gramatura" e "cor" já existem no final da tabela Registros_Sopro.' : ''));
-  }
+  await lstIniciar();
+  if (!LST.listas[tabela]) throw new Error(MSG_SEM_ACESSO_LISTAS);
+  await lstAdicionar(tabela, linhas);
   if (c.processo === 'injecao') registrosCarregados = null; // Dashboard/Dados Cadastrados recarregam já com esse registro
   OP.dados[c.processo === 'injecao' ? 'inj' : 'sop'] = null;
   c.salvoLinhas = linhas.length;
@@ -7773,26 +7565,27 @@ async function opPdfDia(ci){   // escolhe data e turno (já vem o turno atual e 
 }
 
 
+// Critérios da Injeção (lista "CP Critérios Injeção"). _index = ID do item no Lists (usado para editar/excluir).
 async function carregarTolerancias(token){
   try {
-    var resp = await fetch('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/Tolerancias_App/tables/TabelaTolerancias/rows', { headers: { Authorization: 'Bearer ' + token } });
-    if (!resp.ok){ tolerancias = []; return; }
-    var json = await resp.json();
-    tolerancias = (json.value || []).map(function(row){
-      var v = row.values[0]; // processo, maquina, gramatura, cor, resina, parametro, valor_min, valor_max, ativo, cavidade_ativa
-      var ativo = v[8];
-      // v[9] (cavidade_ativa) só existe depois que garantirColunaCavidade() cria a 10ª coluna —
-      // em linhas antigas/sem essa coluna ainda, v[9] vem undefined e cai em ''.
-      var cavidadeAtiva = v[9] !== undefined && v[9] !== null && String(v[9]).trim() !== '' ? String(v[9]).trim() : '';
-      return {
-        processo: v[0], maquina: v[1], gramatura: v[2], cor: v[3], resina: v[4], parametro: v[5],
-        valor_min: v[6] !== undefined && v[6] !== null ? String(v[6]) : '', valor_max: v[7] !== undefined && v[7] !== null ? String(v[7]) : '',
-        ativoFalso: (ativo === false || ativo === 'FALSE' || ativo === 'Não' || ativo === 'NAO' || ativo === 0 || ativo === '0'),
-        cavidade_ativa: cavidadeAtiva,
-        _maquina: norm(v[1]), _gramatura: norm(v[2]), _cor: norm(v[3]), _resina: norm(v[4]), _parametro: norm(v[5]),
-        _index: row.index // posição da linha na tabela do Excel — necessário pra editar/excluir essa linha depois.
-      };
-    });
+    await lstIniciar();
+    if (!LST.listas.TabelaTolerancias){ tolerancias = []; }
+    else {
+      var c = await lstColunas('TabelaTolerancias'), ix = {}; c.ordem.forEach(function(h, i){ ix[h] = i; });
+      var itens = await lstItens('TabelaTolerancias');
+      tolerancias = itens.map(function(it){
+        var g = function(h){ var i = ix[h]; var x = i === undefined ? '' : it.valores[i]; return x === undefined || x === null ? '' : String(x); };
+        var ativo = g('ativo');
+        return {
+          processo: g('processo'), maquina: g('maquina'), gramatura: g('gramatura'), cor: g('cor'), resina: g('resina'), parametro: g('parametro'),
+          valor_min: g('valor_min'), valor_max: g('valor_max'),
+          ativoFalso: (ativo === 'FALSE' || ativo === 'false' || ativo === 'Não' || ativo === 'NAO' || ativo === '0'),
+          cavidade_ativa: g('cavidade_ativa').trim(),
+          _maquina: norm(g('maquina')), _gramatura: norm(g('gramatura')), _cor: norm(g('cor')), _resina: norm(g('resina')), _parametro: norm(g('parametro')),
+          _index: it.id
+        };
+      });
+    }
   } catch (e) {
     console.error('Falha ao carregar tolerâncias (segue sem elas, tudo aparece como "sem tolerância cadastrada"):', e);
     tolerancias = [];
@@ -7800,33 +7593,22 @@ async function carregarTolerancias(token){
   if (typeof renderCriterios === 'function') renderCriterios();
 }
 
-// Tolerâncias do Sopro — tabela própria (TabelaTolerancias_Sopro, aba Tolerancias_App_Sopro),
-// sem coluna "processo" (a separação agora é pela própria tabela, não por um filtro). Pode ainda
-// não existir (Cleber criou só a aba) — nesse caso segue com toleranciasSopro vazio, sem erro;
-// a tabela é criada no primeiro "Salvar critérios" (ver garantirTabelaSopro).
 
-// Lê as listas de apoio de DUAS tabelas separadas — TabelaListas (Injeção, aba Listas_App) e
-// TabelaListas_Sopro (Sopro, aba Listas_App_Sopro) — e junta tudo no mesmo objeto `listas`
-// (10 chaves — 5 da Injeção, 5 do Sopro, ver LISTA_TIPO_PARA_CHAVE). A tabela de Sopro pode
-// ainda nem existir (Cleber criou só a aba vazia) — nesse caso essas 5 chaves ficam vazias,
-// sem gerar erro; a tabela é criada sozinha no primeiro "+" clicado em qualquer lista do Sopro
-// (ver garantirTabelaSopro, chamada em adicionarItemLista). O tipo parametrosInjecao (41 linhas
-// fixas) é ignorado aqui porque já vem da constante PARAMETROS_INJECAO, não precisa duplicar.
+// Listas de apoio (tipo/valor) de uma lista do Lists; _index = ID do item (usado para remover).
 async function carregarUmaTabelaListas(worksheet, tabela, token, destino, alvo){
   try {
-    var resp = await fetch('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/' + worksheet + '/tables/' + tabela + '/rows', { headers: { Authorization: 'Bearer ' + token } });
-    if (!resp.ok) return; // tabela ainda não existe (ex.: Sopro antes do 1º cadastro) — segue com as listas vazias
-    var json = await resp.json();
-    (json.value || []).forEach(function(row){
-      var v = row.values[0]; // tipo, valor
-      var chave = LISTA_TIPO_PARA_CHAVE[v[0]];
+    await lstIniciar();
+    if (!LST.listas[tabela]) return;   // conta sem acesso: segue com as listas vazias
+    var c = await lstColunas(tabela), iT = c.ordem.indexOf('tipo'), iV = c.ordem.indexOf('valor');
+    (await lstItens(tabela)).forEach(function(it){
+      var chave = LISTA_TIPO_PARA_CHAVE[it.valores[iT]];
       if (!chave || LISTA_CHAVE_PARA_TABELA[chave] !== destino) return;
-      var valor = (v[1] === undefined || v[1] === null) ? '' : String(v[1]).trim();
+      var valor = (it.valores[iV] === undefined || it.valores[iV] === null) ? '' : String(it.valores[iV]).trim();
       if (!valor) return;
-      (alvo || listas)[chave].push({ valor: valor, _index: row.index });
+      (alvo || listas)[chave].push({ valor: valor, _index: it.id });
     });
   } catch (e) {
-    console.error('Falha ao carregar listas de apoio de ' + worksheet + ':', e);
+    console.error('Falha ao carregar listas de apoio de ' + tabela + ':', e);
   }
 }
 
@@ -7848,161 +7630,40 @@ function escHtml(s){
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-// Excluir/atualizar uma linha de tabela do Excel pelo índice (PATCH ou DELETE direto em
-// .../rows/{índice}) não funciona nesta planilha — a API do Graph responde "ApiNotFound"
-// ("pode estar disponível numa versão mais nova do Excel"), porque esse arquivo foi gerado
-// por script (openpyxl), não pelo Excel de verdade, e falta um metadado interno que esse
-// endpoint mais novo exige. Contorno: em vez da API de linha de tabela, usamos a API de
-// Intervalo (Range) — mais antiga e sempre suportada, a mesma família já usada em outro
-// ponto do app pra formatar colunas. 1) descobre o endereço da linha na planilha (GET
-// .../rows/itemAt(index=N)/range, que é só leitura e continua funcionando normalmente);
-// 2) aplica a mudança nesse endereço via Range: PATCH pra atualizar valores, POST
-// .../delete com shift:"Up" pra excluir e subir as linhas de baixo.
-// Excluir um grupo de critérios dispara uma sequência longa de chamadas (uma por parâmetro
-// cadastrado — até 41, duas chamadas HTTP cada: descobrir o endereço + aplicar a mudança). Nessa
-// sequência, principalmente em grupos com muitos parâmetros, o Excel Online às vezes devolve um
-// erro transitório de sessão no meio do caminho (ex.: "We're sorry. We ran into a problem
-// completing your request.", geralmente com status 5xx, ou às vezes a própria chamada de rede
-// falha) — não é um erro de verdade do nosso lado nem da planilha, é a sessão do Excel
-// engasgando com o volume de chamadas em sequência. Por isso toda chamada de Range (GET do
-// endereço, PATCH de atualizar, POST de excluir) passa por este wrapper, que tenta de novo
-// (com pausa crescente) antes de desistir e mostrar o erro de verdade pro usuário.
-async function fetchGraphComRetry(url, opcoes, tentativas){
-  tentativas = tentativas || 4;
-  var ultimoErro;
-  for (var t = 0; t < tentativas; t++){
-    try {
-      var resp = await fetch(url, opcoes);
-      // 429 (limite de requisições) e 5xx (erro transitório do servidor) valem a pena tentar de
-      // novo; qualquer outro erro (4xx que não seja 429, como "linha não encontrada") é erro de
-      // verdade — tentar de novo não resolve, então devolve na hora.
-      if (resp.ok || resp.status === 429 || (resp.status >= 500 && resp.status < 600)){
-        if (resp.ok) return resp;
-        ultimoErro = resp;
-      } else {
-        return resp;
-      }
-    } catch (e){
-      ultimoErro = e;
-    }
-    if (t < tentativas - 1) await new Promise(function(r){ setTimeout(r, 400 + t * 500); });
-  }
-  if (ultimoErro && ultimoErro.status !== undefined) return ultimoErro;
-  throw ultimoErro;
+// ---- Gravação nos critérios e nas listas de apoio, pelo ID do item do Lists ----
+// (antes era pela posição da linha na planilha; se outra pessoa incluísse/excluísse uma linha no meio-tempo,
+// a posição mudava. Com o ID isso não acontece.) worksheet/token ficam só por compatibilidade de quem chama.
+async function lstCamposDaLinha(tabela, linha) {   // linha na ordem das colunas -> campos do item
+  var c = await lstColunas(tabela), o = {};
+  c.ordem.forEach(function(h, i){ if (i < linha.length) o[h] = linha[i]; });
+  var b = lstCamposItem(c, o, ''); delete b.Title;
+  return b;
+}
+async function excluirLinhaTabela(worksheet, tabela, id, token){
+  await lstExcluirIds(tabela, [id]);
 }
 
-async function enderecoLinhaTabela(tabela, idx, token){
-  var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + tabela + '/rows/itemAt(index=' + idx + ')/range';
-  var resp = await fetchGraphComRetry(url, { headers: { Authorization: 'Bearer ' + token } });
-  if (!resp.ok){
-    var json = await resp.json().catch(function(){ return {}; });
-    throw new Error(json.error ? json.error.message : ('não achei a linha ' + idx + ' de ' + tabela + ' (status ' + resp.status + ')'));
-  }
-  var dados = await resp.json();
-  var endereco = dados.address || '';
-  return endereco.indexOf('!') >= 0 ? endereco.split('!')[1] : endereco;
+async function atualizarLinhaTabela(worksheet, tabela, id, valores, token){
+  await atualizarLinhasTabelaLote(worksheet, tabela, [{ index: id, linha: valores }], token);
 }
 
-async function excluirLinhaTabela(worksheet, tabela, idx, token){
-  var local = await enderecoLinhaTabela(tabela, idx, token);
-  var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/' + worksheet + "/range(address='" + local + "')/delete";
-  var resp = await fetchGraphComRetry(url, { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ shift: 'Up' }) });
-  if (!resp.ok){
-    var json = await resp.json().catch(function(){ return {}; });
-    throw new Error(json.error ? json.error.message : ('status ' + resp.status));
-  }
-}
-
-async function atualizarLinhaTabela(worksheet, tabela, idx, valores, token){
-  var local = await enderecoLinhaTabela(tabela, idx, token);
-  var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/' + worksheet + "/range(address='" + local + "')";
-  var resp = await fetchGraphComRetry(url, { method:'PATCH', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: [valores] }) });
-  if (!resp.ok){
-    var json = await resp.json().catch(function(){ return {}; });
-    throw new Error(json.error ? json.error.message : ('status ' + resp.status));
-  }
-}
-
-// ---- Gravação em lote (mais rápida) ----
-// Antes, cada linha alterada custava 2 chamadas em sequência (descobrir o endereço da linha +
-// PATCH/DELETE), e cada inclusão era um POST separado — editar um grupo de ~30 parâmetros dava
-// ~60 chamadas, uma esperando a outra. Agora: 1) o endereço da tabela é lido UMA vez (GET
-// .../tables/{t}/range) e o endereço de cada linha é calculado (linha de dados N = linha do
-// cabeçalho + 1 + N, porque a Tabela do Excel é sempre um bloco contínuo); 2) linhas com índices
-// consecutivos viram UM só PATCH (ou um só delete) de várias linhas; 3) todas as inclusões vão
-// num único POST rows/add. Se a leitura do endereço da tabela falhar, cai no caminho antigo,
-// linha a linha (mais lento, mas já validado).
-function colunaParaNumero(letras){ var n = 0; for (var i = 0; i < letras.length; i++) n = n * 26 + (letras.charCodeAt(i) - 64); return n; }
-async function enderecoTabela(tabela, token){
-  var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + tabela + '/range';
-  var resp = await fetchGraphComRetry(url, { headers: { Authorization: 'Bearer ' + token } });
-  if (!resp.ok) return null;
-  var j = await resp.json();
-  var m = String(j.address || '').split('!').pop().match(/^\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)$/);
-  if (!m) return null;
-  return { colIni: m[1], linhaCab: parseInt(m[2], 10), colFim: m[3], linhaFim: parseInt(m[4], 10), largura: colunaParaNumero(m[3]) - colunaParaNumero(m[1]) + 1 };
-}
-function agruparConsecutivos(indicesOrdenados){
-  var runs = [];
-  indicesOrdenados.forEach(function(i){
-    var u = runs[runs.length - 1];
-    if (u && i === u.fim + 1) u.fim = i; else runs.push({ ini: i, fim: i });
-  });
-  return runs;
-}
-// itens: [{ index, linha }] — atualiza as linhas; consecutivas vão num PATCH só.
+// itens: [{ index: ID do item, linha: valores na ordem das colunas }] — tudo em lotes de 20
 async function atualizarLinhasTabelaLote(worksheet, tabela, itens, token){
   if (!itens.length) return;
-  var end = await enderecoTabela(tabela, token);
-  if (!end || itens.some(function(it){ return it.linha.length !== end.largura; })){
-    for (var k = 0; k < itens.length; k++) await atualizarLinhaTabela(worksheet, tabela, itens[k].index, itens[k].linha, token);
-    return;
-  }
-  var porIndice = {};
-  itens.forEach(function(it){ porIndice[it.index] = it.linha; });
-  var runs = agruparConsecutivos(Object.keys(porIndice).map(Number).sort(function(a,b){ return a - b; }));
-  for (var r = 0; r < runs.length; r++){
-    var ini = runs[r].ini, fim = runs[r].fim, valores = [];
-    for (var i = ini; i <= fim; i++) valores.push(porIndice[i]);
-    var local = end.colIni + (end.linhaCab + 1 + ini) + ':' + end.colFim + (end.linhaCab + 1 + fim);
-    var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/' + worksheet + "/range(address='" + local + "')";
-    var resp = await fetchGraphComRetry(url, { method:'PATCH', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: valores }) });
-    if (!resp.ok){
-      var json = await resp.json().catch(function(){ return {}; });
-      throw new Error(json.error ? json.error.message : ('status ' + resp.status));
-    }
-  }
+  var lid = LST.listas[tabela], reqs = [];
+  for (var k = 0; k < itens.length; k++) reqs.push({ method: 'PATCH', url: lstSite() + '/lists/' + lid + '/items/' + itens[k].index + '/fields', body: await lstCamposDaLinha(tabela, itens[k].linha) });
+  try { await lstExecutarLotes(reqs); } finally { lstInvalidar(tabela); }
 }
-// Exclui as linhas pelos índices; blocos consecutivos saem num delete só, do fim pro começo
-// (excluir desloca pra cima só as linhas de baixo, então os blocos de cima não mudam de lugar).
-async function excluirLinhasTabelaLote(worksheet, tabela, indices, token){
-  if (!indices.length) return;
-  var ordenados = indices.slice().sort(function(a,b){ return a - b; });
-  var end = await enderecoTabela(tabela, token);
-  if (!end){
-    for (var k = ordenados.length - 1; k >= 0; k--) await excluirLinhaTabela(worksheet, tabela, ordenados[k], token);
-    return;
-  }
-  var runs = agruparConsecutivos(ordenados).reverse();
-  for (var r = 0; r < runs.length; r++){
-    var local = end.colIni + (end.linhaCab + 1 + runs[r].ini) + ':' + end.colFim + (end.linhaCab + 1 + runs[r].fim);
-    var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/worksheets/' + worksheet + "/range(address='" + local + "')/delete";
-    var resp = await fetchGraphComRetry(url, { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ shift: 'Up' }) });
-    if (!resp.ok){
-      var json = await resp.json().catch(function(){ return {}; });
-      throw new Error(json.error ? json.error.message : ('status ' + resp.status));
-    }
-  }
+// Exclui os itens pelos IDs (a ordem não importa mais)
+async function excluirLinhasTabelaLote(worksheet, tabela, ids, token){
+  if (!ids.length) return;
+  await lstExcluirIds(tabela, ids);
 }
-// Todas as linhas novas num POST só.
+// Linhas novas (valores na ordem das colunas), em lotes
 async function incluirLinhasTabelaLote(tabela, linhas, token){
   if (!linhas.length) return;
-  var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + tabela + '/rows/add';
-  var resp = await fetchGraphComRetry(url, { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: linhas }) });
-  if (!resp.ok){
-    var json = await resp.json().catch(function(){ return {}; });
-    throw new Error('não consegui incluir os critérios novos: ' + (json.error ? json.error.message : ('status ' + resp.status)));
-  }
+  try { await lstAdicionar(tabela, linhas); }
+  catch (e) { throw new Error('não consegui incluir os critérios novos: ' + ((e && e.message) || e)); }
 }
 // Critério existente mudou? (compara número com número — "4,0" e 4 são o mesmo valor)
 function mesmoNumeroOuVazio(a, b){
@@ -8045,41 +7706,6 @@ async function confirmarPatchesRecarregados(toPatch, obterArr, recarregarFn, tok
   }
 }
 
-// Garante que a Tabela do Excel exista na aba de Sopro (Tolerancias_App_Sopro / Listas_App_Sopro)
-// antes do primeiro cadastro — o Cleber criou as abas vazias, sem tabela ainda ("pode ser criado
-// no primeiro cadastro"). Se a tabela já existe (checagem simples por GET), não faz nada. Se não
-// existe, escreve o cabeçalho na primeira linha e transforma esse intervalo numa Tabela do Excel
-// via API (tables/add), depois renomeia pro nome esperado pelo resto do app. Cacheia por tabela
-// pra não checar de novo a cada chamada na mesma sessão. Se a criação falhar (ex.: permissão,
-// ou algo específico desse arquivo gerado por script), o erro sobe pra quem chamou, que mostra
-// uma mensagem pedindo pra criar a tabela manualmente (Inserir → Tabela) com esse mesmo nome.
-async function garantirTabelaSopro(worksheet, tabela, headers, token){
-  if (tabelasSoproGarantidas[tabela]) return;
-  var base = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook';
-  var check = await fetch(base + '/worksheets/' + worksheet + '/tables/' + tabela, { headers: { Authorization: 'Bearer ' + token } });
-  if (check.ok){ tabelasSoproGarantidas[tabela] = true; return; }
-
-  var endereco = 'A1:' + colLetterFromIndex(headers.length - 1) + '1';
-  var urlRange = base + "/worksheets/" + worksheet + "/range(address='" + endereco + "')";
-  var respHeader = await fetch(urlRange, { method:'PATCH', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: [headers] }) });
-  if (!respHeader.ok){
-    throw new Error('Não consegui escrever o cabeçalho em ' + worksheet + ' (confira se a aba "' + worksheet + '" existe exatamente com esse nome).');
-  }
-
-  var respAdd = await fetch(base + '/worksheets/' + worksheet + '/tables/add', {
-    method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' },
-    body: JSON.stringify({ address: endereco, hasHeaders: true })
-  });
-  if (!respAdd.ok){
-    throw new Error('Não consegui criar a tabela "' + tabela + '" em ' + worksheet + ' automaticamente — crie manualmente: selecione ' + endereco + ' nessa aba, Inserir → Tabela, e nomeie a tabela (Design da Tabela → Nome da Tabela) exatamente como "' + tabela + '".');
-  }
-  var tableJson = await respAdd.json();
-  await fetch(base + '/tables/' + tableJson.id, {
-    method:'PATCH', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' },
-    body: JSON.stringify({ name: tabela })
-  });
-  tabelasSoproGarantidas[tabela] = true;
-}
 
 // Garante que uma Tabela do Excel que JÁ existe tenha uma coluna a mais no fim (ex.: a 10ª coluna
 // "cavidade_ativa" da TabelaTolerancias, ou a 15ª "justificativa" da TabelaRegistrosInjecao).
@@ -8090,52 +7716,14 @@ async function garantirTabelaSopro(worksheet, tabela, headers, token){
 // cabeçalho certo na última célula da linha de cabeçalho via API de Intervalo — barato mesmo
 // em tabela grande (Registros_Injecao tem dezenas de milhares de linhas); 2) columns/add com a
 // coluna inteira (cabeçalho + uma célula vazia por linha), se a 1ª não for aceita.
+// Garante uma coluna na lista (ex.: "cavidade_ativa" dos Critérios Injeção); cria se faltar.
 var colunasGarantidas = {};
 async function garantirColunaTabela(cfg, token){
   var chave = cfg.tabela + '|' + cfg.nome;
   if (colunasGarantidas[chave]) return;
-  var base = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + cfg.tabela;
-  var hdrs = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
-  var check = await fetchGraphComRetry(base + '/columns', { headers: { Authorization: 'Bearer ' + token } });
-  if (!check.ok) throw new Error('Não consegui ler as colunas da ' + cfg.tabela + ' (status ' + check.status + ').');
-  var jc = await check.json();
-  var colunas = (jc.value || []).map(function(c){ return norm(c.name); });
-  if (colunas.indexOf(norm(cfg.nome)) >= 0){ colunasGarantidas[chave] = true; return; }
-
-  async function escreverCabecalho(){
-    var respH = await fetchGraphComRetry(base + '/headerRowRange', { headers: { Authorization: 'Bearer ' + token } });
-    var jh = respH.ok ? await respH.json() : {};
-    var endH = (jh.address || '').split('!').pop(); // ex.: A1:O1
-    var ultima = endH.indexOf(':') >= 0 ? endH.split(':')[1] : '';
-    if (!ultima) return null;
-    return fetchGraphComRetry('https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + "/workbook/worksheets/" + cfg.worksheet + "/range(address='" + ultima + "')", { method:'PATCH', headers: hdrs, body: JSON.stringify({ values: [[cfg.nome]] }) });
-  }
-
-  // Sobra de uma tentativa anterior que criou a coluna mas não conseguiu renomear ("Coluna10"/
-  // "Column10" logo depois das esperadas): só renomeia, sem criar outra.
-  var ultimaCol = colunas[colunas.length - 1] || '';
-  if (colunas.length === cfg.colunasAntes + 1 && /^(coluna|column)\s*\d+$/.test(ultimaCol)){
-    var rr = await escreverCabecalho();
-    if (rr && rr.ok){ colunasGarantidas[chave] = true; return; }
-  }
-  if (colunas.length !== cfg.colunasAntes) throw new Error('A ' + cfg.tabela + ' tem ' + colunas.length + ' colunas (esperado ' + cfg.colunasAntes + ' antes de criar "' + cfg.nome + '") — confira a aba ' + cfg.worksheet + ' antes de continuar.');
-
-  var resp = await fetchGraphComRetry(base + '/columns/add', { method:'POST', headers: hdrs, body: JSON.stringify({}) });
-  if (resp.ok){
-    var rh = await escreverCabecalho();
-    resp = rh || resp;
-  } else {
-    var nLinhas = 0;
-    var respRows = await fetchGraphComRetry(base + '/rows', { headers: { Authorization: 'Bearer ' + token } });
-    if (respRows.ok){ var jr = await respRows.json(); nLinhas = (jr.value || []).length; }
-    var valores = [[cfg.nome]];
-    for (var i = 0; i < nLinhas; i++) valores.push(['']);
-    resp = await fetchGraphComRetry(base + '/columns/add', { method:'POST', headers: hdrs, body: JSON.stringify({ values: valores }) });
-  }
-  if (!resp.ok){
-    var json = await resp.json().catch(function(){ return {}; });
-    throw new Error('Não consegui criar a coluna "' + cfg.nome + '" em ' + cfg.worksheet + ' automaticamente — crie manualmente: abra a planilha, na aba ' + cfg.worksheet + ' digite "' + cfg.nome + '" na célula logo à direita do último cabeçalho (a tabela deve crescer sozinha) e tente de novo. Detalhe: ' + (json.error ? json.error.message : resp.status));
-  }
+  await lstIniciar();
+  var c = await lstColunas(cfg.tabela);
+  if (!c.interno[cfg.nome]) await lstAdicionarColuna(cfg.tabela, cfg.nome);
   colunasGarantidas[chave] = true;
 }
 
@@ -8143,11 +7731,6 @@ async function garantirColunaTabela(cfg, token){
 // batidas por Cavidades ativas (ver buscarToleranciaCavidade).
 async function garantirColunaCavidade(token){
   await garantirColunaTabela({ worksheet:'Tolerancias_App', tabela:'TabelaTolerancias', nome:'cavidade_ativa', colunasAntes:9 }, token);
-}
-// 15ª coluna da TabelaRegistrosInjecao: justificativa obrigatória quando o lançamento tem algum
-// parâmetro fora do critério (ver pedirJustificativa). Chamada antes de toda gravação de registro.
-async function garantirColunaJustificativa(token){
-  await garantirColunaTabela({ worksheet:'Registros_Injecao', tabela:'TabelaRegistrosInjecao', nome:'justificativa', colunasAntes:14 }, token);
 }
 
 // ---- Listas de apoio (Máquinas/Gramaturas/Cores/Resinas) ----
@@ -8182,19 +7765,14 @@ async function adicionarItemLista(chave){
   btn.disabled = true;
   try {
     var token = await getToken();
-    if (destino === TABELA_LISTAS_SOPRO) await garantirTabelaSopro(destino.worksheet, destino.tabela, ['tipo','valor'], token);
-    var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + destino.tabela + '/rows/add';
-    var resp = await fetch(url, { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: [[LISTA_CHAVE_PARA_TIPO[chave], valor]] }) });
-    if (resp.ok){
-      inputEl.value = '';
-      await carregarListas(token);
-      mostrarToast('"'+valor+'" adicionado.');
-    } else {
-      var json = await resp.json().catch(function(){ return {}; });
-      mostrarToast('Erro ao adicionar: ' + (json.error ? json.error.message : resp.status), true);
-    }
+    await lstIniciar();
+    if (!LST.listas[destino.tabela]) throw new Error(MSG_SEM_ACESSO_LISTAS);
+    await lstAdicionar(destino.tabela, [[LISTA_CHAVE_PARA_TIPO[chave], valor]]);
+    inputEl.value = '';
+    await carregarListas(token);
+    mostrarToast('"'+valor+'" adicionado.');
   } catch (err) {
-    mostrarToast('Falha de conexão: ' + err.message, true);
+    mostrarToast('Erro ao adicionar: ' + err.message, true);
   }
   btn.disabled = false;
 }
@@ -8260,7 +7838,7 @@ var criteriosGruposAtuais = [];
 
 // Última alteração da combinação = a mais recente entre os itens (parâmetros) dela no Lists
 function critAtualizadoEm(g){
-  var mods = (typeof LST !== 'undefined' && LST.modCrit) || [], max = '';
+  var mods = (typeof LST !== 'undefined' && LST.modCrit) || {}, max = '';
   g.itens.forEach(function(t){ var m = mods[t._index]; if (m && m > max) max = m; });
   if (!max) return '—';
   var d = new Date(max), p = function(n){ return String(n).padStart(2, '0'); };
@@ -8643,13 +8221,13 @@ async function conectarPlanilha(){
   label.textContent = 'conectando…';
   try {
     var token = await getToken();
-    // O app NÃO abre mais a planilha (30/11/2026): entra direto nas listas "CP …". driveId/itemId viram só a
-    // "chave" interna dos pedidos que a camada lstWorkbook atende no Microsoft Lists.
+    // O app NÃO abre mais a planilha (30/11/2026): entra direto nas listas "CP …". itemId = 'listas' só
+    // sinaliza que a conexão com as listas está pronta.
     await lstIniciar();
     if (LISTS_TABELAS.some(function(t){ return !LST.listas[t.tabela]; })){
       dot.className = 'status-dot offline'; label.textContent = 'sem acesso às listas'; mostrarToast(MSG_SEM_ACESSO_LISTAS, true); return false;
     }
-    itemId = 'listas'; driveId = 'listas';
+    itemId = 'listas';
     await pcfgCarregar();   // parâmetros renomeados/excluídos/incluídos
     await psCarregar();     // parâmetros por máquina do Sopro
     dot.className = 'status-dot online'; label.textContent = 'conectado';
@@ -10425,10 +10003,9 @@ async function rascEnviar(id, bt) {
         rascRemover(id); rascAviso(); mostrarToast('Este check list já estava salvo — rascunho removido.'); return;
       }
     }
-    const token = await getToken();
-    const url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/' + r.tabela + '/rows/add';
-    const resp = await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ values: r.linhas }) });
-    if (!resp.ok) { const j = await resp.json().catch(function() { return {}; }); throw new Error(j.error ? j.error.message : 'status ' + resp.status); }
+    await lstIniciar();
+    if (!LST.listas[r.tabela]) throw new Error(MSG_SEM_ACESSO_LISTAS);
+    await lstAdicionar(r.tabela, r.linhas);
     rascRemover(id); rascAviso();
     if (r.processo === 'injecao') registrosCarregados = null;
     if (typeof OP !== 'undefined' && OP.dados) { OP.dados[r.processo === 'injecao' ? 'inj' : 'sop'] = null; if (document.body.classList.contains('modo-op') && OP.proc && !document.getElementById('opDash').hidden) opCarregar(OP.proc); }
