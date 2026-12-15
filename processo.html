@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 08:01</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 08:11</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1201,15 +1201,13 @@
         <button type="button" class="nav-sist-toggle" id="navSistToggle" aria-expanded="false" aria-controls="navSistema" onclick="navSistemaAbrir()"><span>Sistema</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         <div class="nav-sist" id="navSistema" hidden>
           <button class="nav-item" data-page="configuracoes" onclick="mudarPagina('configuracoes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Configurações</span></button>
-          <button class="nav-item" data-page="carregarDados" onclick="mudarPagina('carregarDados')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span>Carregar Dados - Injetora</span></button>
           <button class="nav-item" data-page="criterios" onclick="mudarPagina('criterios')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3"/><path d="M14 2v4M8 10v4M16 18v4"/></svg><span>Critérios - Injetoras</span></button>
-          <button class="nav-item" data-page="carregarDadosSopro" onclick="mudarPagina('carregarDadosSopro')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span>Carregar Dados - Sopro</span></button>
           <button class="nav-item" data-page="criteriosSopro" onclick="mudarPagina('criteriosSopro')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3"/><path d="M14 2v4M8 10v4M16 18v4"/></svg><span>Critérios - Sopro</span></button>
           <button class="nav-item" data-page="mapaObsoleto" onclick="mudarPagina('mapaObsoleto')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg><span>Mapa Obsoleto</span></button>
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 08:01</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 08:11</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1304,7 +1302,7 @@
     <div id="criteriosListaSecao">
       <div class="card" style="margin-bottom:16px;">
         <div class="crit-toolbar" style="margin-bottom:14px;">
-          <p class="note" style="margin:0;max-width:560px;">Máquinas, Gramaturas, Cores e Resinas cadastradas aqui viram lista suspensa no cadastro de critérios — e, no Carregar Dados, um nome fora dessas listas aparece destacado pra você conferir antes de salvar.</p>
+          <p class="note" style="margin:0;max-width:560px;">Máquinas, Gramaturas, Cores e Resinas cadastradas aqui viram lista suspensa no cadastro de critérios e no Registro do Check List.</p>
         </div>
         <div class="listas-grid">
           <div class="lista-col">
@@ -1419,105 +1417,6 @@
     </div><!-- /#pageCriterios -->
 
     <!-- ===== PÁGINA: CARREGAR DADOS ===== -->
-    <div id="pageCarregarDados" hidden>
-    <div class="wrap" style="padding:0;margin:0;max-width:640px;">
-  <p class="sub">Cadastro por Planilha — Injeção</p>
-
-  <div class="steps">
-    <div class="step" id="stepA">1. Planilha</div>
-    <div class="step" id="stepB">2. Lendo</div>
-    <div class="step" id="stepC">3. Revisão</div>
-  </div>
-
-  <!-- ===== TELA 1: UPLOAD ===== -->
-  <div id="viewUpload">
-    <div class="card">
-      <h3>Enviar planilha preenchida</h3>
-      <p class="desc">Envie o arquivo .xlsx no formato do Checklist de Parâmetros (Injetoras) — o mesmo gerado pela transcrição da foto do checklist. O app identifica automaticamente máquina, preforma, operadores por horário e os valores de cada parâmetro, já comparando com as tolerâncias cadastradas.</p>
-      <div class="drop" id="dropZone">
-        <div class="icon">📄</div>
-        <div id="dropLabel">Nenhuma planilha selecionada</div>
-        <div class="hint">.xlsx — mesma estrutura de célula da skill de transcrição</div>
-      </div>
-      <input type="file" id="fileInput" accept=".xlsx">
-      <button class="btn btn-outline btn-block" style="margin-bottom:10px;" onclick="document.getElementById('fileInput').click()">Escolher arquivo</button>
-      <button class="btn btn-accent btn-block" id="btnLer" disabled onclick="lerPlanilha()">Ler planilha</button>
-    </div>
-  </div>
-
-  <!-- ===== TELA 2: PROCESSANDO ===== -->
-  <div id="viewProcessing" hidden>
-    <div class="card">
-      <h3>Lendo a planilha…</h3>
-      <div class="loading-row"><div class="spinner"></div> Lendo cabeçalho (data, máquina, preforma)…</div>
-      <div class="loading-row"><div class="spinner"></div> Localizando os horários preenchidos…</div>
-      <div class="loading-row"><div class="spinner"></div> Comparando os parâmetros com as tolerâncias cadastradas…</div>
-    </div>
-  </div>
-
-  <!-- ===== TELA 2b: ERRO DE FORMATO ===== -->
-  <div id="viewError" hidden>
-    <div class="card">
-      <h3>Não foi possível ler essa planilha</h3>
-      <p class="desc">A estrutura do arquivo não bate com o formato esperado. Confira os pontos abaixo (o guia completo está na skill de transcrição, <code>transcrever-checklist-injecao</code>):</p>
-      <ul class="errlist" id="errList"></ul>
-      <button class="btn btn-outline btn-block" onclick="voltarUpload()">Escolher outro arquivo</button>
-    </div>
-  </div>
-
-  <!-- ===== TELA 3: RESUMO ===== -->
-  <div id="viewSummary" hidden>
-    <div class="card">
-      <h3 id="summaryTitle">Registros identificados</h3>
-      <p class="desc">Confira os dados do cabeçalho e depois revise cada horário antes de salvar. Nenhum registro é gravado até você confirmar.</p>
-      <div class="header-info">
-        <div class="hi"><div class="hl">Data</div><div class="hv" id="hData">—</div></div>
-        <div class="hi"><div class="hl">Máquina</div><div class="hv" id="hMaquina">—</div></div>
-        <div class="hi"><div class="hl">Preforma (gramatura)</div><div class="hv" id="hGramatura">—</div></div>
-        <div class="hi"><div class="hl">Cor / Resina</div><div class="hv" id="hCorResina">—</div></div>
-      </div>
-      <ul class="warnlist" id="avisoList" hidden></ul>
-      <div class="slot-list" id="slotList"></div>
-      <button class="btn btn-accent btn-block" style="margin-top:14px;" id="btnSalvarTodos" onclick="salvarTodosPendentes()">Confirmar e salvar todos ✓</button>
-      <button class="btn btn-outline btn-block" style="margin-top:10px;" onclick="voltarUpload()">Ler outra planilha</button>
-    </div>
-  </div>
-
-  <!-- ===== TELA 4: REVISÃO DE UM HORÁRIO ===== -->
-  <div id="viewDetail" hidden>
-    <div class="backlink" onclick="goSummary()">← Ver os outros horários</div>
-    <div class="card">
-      <h3 id="detailTitle">Revisar</h3>
-      <p class="desc">Os valores abaixo foram lidos da planilha e comparados com a tolerância cadastrada (Máquina + Gramatura + Cor + Resina). Toque em qualquer campo para corrigir antes de salvar.</p>
-
-      <div class="sectiontitle">Identificação</div>
-      <div class="grid-2" style="margin-bottom:14px;">
-        <div class="field"><label>Máquina</label><input id="dMaquina" value="" oninput="resultado.cabecalho.maquina=this.value" onchange="renderParams()"><div class="campo-aviso" id="avisoMaquina"></div></div>
-        <div class="field"><label>Responsável</label><input id="dOperador" value="" oninput="registroAtual.operador=this.value"></div>
-        <div class="field"><label>Gramatura</label><input id="dGramatura" value="" oninput="resultado.cabecalho.gramatura=this.value" onchange="renderParams()"><div class="campo-aviso" id="avisoGramatura"></div></div>
-        <div class="field"><label>Hora</label><input id="dHora" value="" oninput="registroAtual.horario=this.value"></div>
-      </div>
-
-      <div class="legend">
-        <span class="ok"><i></i>Dentro do limite</span>
-        <span class="bad"><i></i>Fora do limite</span>
-        <span class="warn"><i></i>Baixa confiança — conferir</span>
-        <span class="none"><i></i>Sem tolerância cadastrada</span>
-      </div>
-
-      <div class="sectiontitle">Parâmetros</div>
-      <div id="paramRows"></div>
-
-      <div class="actions">
-        <button class="btn btn-outline" onclick="goSummary()">Ajustar depois</button>
-        <button class="btn btn-accent" id="btnSalvarDetail" onclick="salvarRegistro()">Confirmar e salvar ✓</button>
-      </div>
-      <p class="note">Ao salvar, tanto o valor medido quanto o limite (mín/máx) usado na comparação são gravados juntos na planilha — para permitir montar gráficos depois comparando o histórico com o critério vigente em cada momento.</p>
-    </div>
-  </div>
-
-  </div><!-- /.wrap -->
-  </div><!-- /#pageCarregarDados -->
 
   <!-- ===== PÁGINA: IQR / INTERVALO INTERQUARTIL (só Injeção) =====
        Faixa sugerida (mínimo-máximo) calculada automaticamente em cima de registrosCarregados
@@ -1892,14 +1791,6 @@
       </div>
     </div>
   </div>
-  <div id="pageCarregarDadosSopro" hidden>
-    <h1 class="page-title">Carregar Dados — Sopro</h1>
-    <div class="card" style="max-width:560px;">
-      <h3>Ainda em construção</h3>
-      <p class="desc" style="margin-bottom:0;">O envio de planilha do Sopro (igual ao de Injeção) ainda depende de definir o formato .xlsx do checklist transcrito. Por enquanto, use o <strong>Registro do Check List</strong> do Sopro, no menu ao lado, pra cadastrar os dados direto pelo sistema.</p>
-    </div>
-  </div>
-
   <!-- ===== PÁGINA: CONFIGURAÇÕES ===== -->
   <div id="pageConfiguracoes" hidden>
   <h1 class="page-title">Configurações</h1>
@@ -2892,29 +2783,6 @@ const COLS_SOPRO = ['id_sessao','data','hora','maquina','responsavel','parametro
 function norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' '); }
 function colLetterFromIndex(i){ return String.fromCharCode(65+i); }
 
-function cellStr(ws, addr){
-  var c = ws[addr];
-  if (!c) return '';
-  var v = (c.w !== undefined ? c.w : (c.v !== undefined && c.v !== null ? c.v : ''));
-  return String(v).trim();
-}
-
-function celulaInfo(ws, addr){
-  var c = ws[addr];
-  if (!c) return { duvidosa:false, nota:'' };
-  var hasComment = Array.isArray(c.c) && c.c.length > 0;
-  var nota = hasComment ? c.c.map(function(x){return x.t;}).join(' ') : '';
-  var fill = c.s && c.s.patternType === 'solid' && c.s.fgColor && c.s.fgColor.rgb;
-  var yellow = !!(fill && fill.toUpperCase().endsWith('FFF2CC'));
-  return { duvidosa: hasComment || yellow, nota: nota };
-}
-
-// "23.4" (formatado pelo SheetJS com ponto) -> "23,4" (padrão BR usado no resto da planilha).
-// Só converte quando o valor é claramente um número decimal; texto (ex: "BAR", "—") não muda.
-function paraBR(valorStr){
-  if (/^-?\d+\.\d+$/.test(valorStr)) return valorStr.replace('.', ',');
-  return valorStr;
-}
 // Converte de volta pra número JS pra comparar com tolerância — aceita tanto "," quanto "." como decimal.
 function paraNumero(valorStr){
   if (valorStr === undefined || valorStr === null) return NaN;
@@ -2925,72 +2793,6 @@ function paraNumero(valorStr){
   return isNaN(n) ? NaN : n;
 }
 
-function parseChecklist(ws){
-  var erros = [];
-  var avisos = [];
-  var data = cellStr(ws,'B2');
-  var maquina = cellStr(ws,'B3');
-  var preformaRaw = cellStr(ws,'B4');
-  var gramMatch = preformaRaw.match(/-?\d+(?:[.,]\d+)?/);
-  var gramatura = gramMatch ? gramMatch[0] : '';
-
-  var paramColStart = 8, paramColEnd = 48;
-  var nomeParaLinha = {};
-  var linhasVistas = [];
-  for (var r = paramColStart; r <= paramColEnd; r++){
-    var nome = cellStr(ws, 'A'+r);
-    linhasVistas.push({ linha:r, nome:nome });
-    if (!nome) continue;
-    var chave = norm(nome);
-    if (nomeParaLinha[chave] !== undefined){
-      avisos.push('Nome de parâmetro repetido em A8:A48: "'+nome+'" aparece mais de uma vez (linha '+nomeParaLinha[chave]+' e linha '+r+').');
-    }
-    nomeParaLinha[chave] = r;
-  }
-
-  PARAMETROS_INJECAO.forEach(function(nomeParam){
-    if (pLinhaPlanilha(nomeParaLinha, nomeParam) === undefined && pEhOriginal(nomeParam)){
-      erros.push('Parâmetro "'+nomeParam+'" não foi encontrado em A8:A48 (procurado por nome, não por posição).');
-    }
-  });
-
-  linhasVistas.forEach(function(lv){
-    if (!lv.nome) return;
-    var achou = pConhecido(lv.nome);
-    if (!achou) avisos.push('Linha '+lv.linha+' tem um nome ("'+lv.nome+'") que não corresponde a nenhum parâmetro cadastrado.');
-  });
-
-  var registros = [];
-  if (erros.length === 0){
-    for (var ci = 2; ci <= 9; ci++){
-      var colL = colLetterFromIndex(ci);
-      var horario = cellStr(ws, colL+'7');
-      var operador = cellStr(ws, colL+'6');
-      var temDado = false;
-      for (var rr = paramColStart; rr <= paramColEnd; rr++){
-        if (cellStr(ws, colL+rr) !== ''){ temDado = true; break; }
-      }
-      if (!temDado) continue;
-
-      var valores = PARAMETROS_INJECAO.map(function(nomeParam){
-        var row = pLinhaPlanilha(nomeParaLinha, nomeParam);
-        if (row === undefined) return { parametro: nomeParam, valor: '—', confianca: 'alta', nota: '' };   // parâmetro novo: não existe no formulário impresso
-        var addr = colL+row;
-        var valor = cellStr(ws, addr);
-        if (valor === '') valor = '—';
-        valor = paraBR(valor);
-        var info = celulaInfo(ws, addr);
-        return { parametro: nomeParam, valor: valor, confianca: info.duvidosa ? 'baixa' : 'alta', nota: info.nota };
-      });
-
-      var cor = cellStr(ws, colL+'49');
-      var resina = cellStr(ws, colL+'50');
-      registros.push({ horario:horario, operador:operador, cor:cor, resina:resina, valores:valores, salvo:false });
-    }
-  }
-
-  return { cabecalho:{ data:data, maquina:maquina, gramatura:gramatura, preformaRaw:preformaRaw }, registros:registros, erros:erros, avisos:avisos };
-}
 
 // =============================================================================
 // Tolerâncias — busca por Máquina + Gramatura + Cor + Resina + Parâmetro
@@ -3051,44 +2853,11 @@ function buscarToleranciaSopro(maquina, gramatura, cor, frasco, parametro){
   return generico;
 }
 
-// status: 'warn' (baixa confiança, precisa conferir antes de tudo) > 'bad'/'ok' (comparação com tolerância) > 'none' (sem tolerância cadastrada ou valor não numérico)
-function statusDoValor(reg, v, cabecalho){
-  if (v.confianca === 'baixa') return { status:'warn', tol:null };
-  var tol;
-  if (ehParametroCavidadeDependente(v.parametro)){
-    var cavidadeAtiva = buscarValorIrmao(reg.valores, pNome('Cavidades ativas'));
-    tol = buscarToleranciaCavidade(cabecalho.maquina, cabecalho.gramatura, v.parametro, cavidadeAtiva);
-  } else {
-    tol = buscarTolerancia(cabecalho.maquina, cabecalho.gramatura, reg.cor, reg.resina, v.parametro);
-  }
-  if (!tol) return { status:'none', tol:null };
-  var n = paraNumero(v.valor);
-  if (isNaN(n)) return { status:'none', tol:tol };
-  var min = paraNumero(tol.valor_min), max = paraNumero(tol.valor_max);
-  var dentro = true;
-  if (!isNaN(min) && n < min) dentro = false;
-  if (!isNaN(max) && n > max) dentro = false;
-  return { status: dentro ? 'ok' : 'bad', tol:tol };
-}
 
 // =============================================================================
 // UI — estado
 // =============================================================================
-var resultado = null;
-var registroAtual = null;
 
-var fileInput, btnLer, dropZone, dropLabel, arquivoEscolhido = null;
-
-function show(id){
-  ['viewUpload','viewProcessing','viewError','viewSummary','viewDetail'].forEach(function(v){
-    document.getElementById(v).hidden = (v !== id);
-  });
-}
-function setSteps(a,b,c){
-  document.getElementById('stepA').className = 'step' + (a?' '+a:'');
-  document.getElementById('stepB').className = 'step' + (b?' '+b:'');
-  document.getElementById('stepC').className = 'step' + (c?' '+c:'');
-}
 function mostrarToast(msg, isErr){
   var t = document.getElementById('toast');
   t.textContent = msg;
@@ -3096,179 +2865,6 @@ function mostrarToast(msg, isErr){
   t.hidden = false;
   clearTimeout(t._h);
   t._h = setTimeout(function(){ t.hidden = true; }, 4500);
-}
-
-function voltarUpload(){
-  arquivoEscolhido = null;
-  fileInput.value = '';
-  dropLabel.textContent = 'Nenhuma planilha selecionada';
-  dropZone.classList.remove('hasfile');
-  btnLer.disabled = true;
-  show('viewUpload'); setSteps('active','','');
-}
-
-function lerPlanilha(){
-  if (!arquivoEscolhido) return;
-  show('viewProcessing'); setSteps('done','active','');
-  if (typeof XLSX === 'undefined') {   // leitor de Excel baixado só agora (não pesa na abertura do sistema)
-    carregarXlsx().then(lerPlanilha).catch(function(err){
-      document.getElementById('errList').innerHTML = '<li>' + escHtml(err.message) + ' — confira a internet e tente de novo.</li>';
-      show('viewError'); setSteps('done','','');
-    });
-    return;
-  }
-
-  var reader = new FileReader();
-  reader.onload = function(e){
-    setTimeout(function(){
-      try {
-        var data = new Uint8Array(e.target.result);
-        var wb = XLSX.read(data, { type:'array', cellStyles:true, cellComment:true, cellNF:true });
-        var ws = wb.Sheets[wb.SheetNames[0]];
-        resultado = parseChecklist(ws);
-      } catch (err) {
-        resultado = { cabecalho:{}, registros:[], erros:['Não consegui abrir o arquivo como planilha Excel: ' + err.message], avisos:[] };
-      }
-
-      if (resultado.erros.length > 0){
-        document.getElementById('errList').innerHTML = resultado.erros.map(function(e){ return '<li>'+e+'</li>'; }).join('');
-        show('viewError'); setSteps('done','',''); return;
-      }
-      if (resultado.registros.length === 0){
-        resultado.erros = ['Nenhum horário com dados foi encontrado (colunas C:J da tabela de parâmetros vieram todas vazias).'];
-        document.getElementById('errList').innerHTML = resultado.erros.map(function(e){ return '<li>'+e+'</li>'; }).join('');
-        show('viewError'); setSteps('done','',''); return;
-      }
-
-      renderSummary();
-      show('viewSummary'); setSteps('done','done','active');
-    }, 300);
-  };
-  reader.readAsArrayBuffer(arquivoEscolhido);
-}
-
-function renderSummary(){
-  var c = resultado.cabecalho;
-  document.getElementById('summaryTitle').textContent = resultado.registros.length + ' registro(s) identificado(s)';
-  document.getElementById('hData').textContent = c.data || '—';
-  document.getElementById('hMaquina').textContent = c.maquina || '—';
-  document.getElementById('hGramatura').textContent = c.preformaRaw || c.gramatura || '—';
-  var primeiro = resultado.registros[0];
-  document.getElementById('hCorResina').textContent = (primeiro.cor || '—') + ' / ' + (primeiro.resina || '—');
-
-  var avisoEl = document.getElementById('avisoList');
-  if (resultado.avisos.length > 0){
-    avisoEl.hidden = false;
-    avisoEl.innerHTML = resultado.avisos.map(function(a){ return '<li>'+a+'</li>'; }).join('');
-  } else {
-    avisoEl.hidden = true;
-  }
-
-  var el = document.getElementById('slotList');
-  el.innerHTML = resultado.registros.map(function(reg, idx){
-    var flag, label;
-    if (reg.salvo){
-      flag = 'salvo'; label = 'Salvo ✓';
-    } else {
-      var nBad = 0, nWarn = 0;
-      reg.valores.forEach(function(v){
-        var r = statusDoValor(reg, v, resultado.cabecalho);
-        if (r.status === 'bad') nBad++; else if (r.status === 'warn') nWarn++;
-      });
-      if (nBad > 0){ flag = 'bad'; label = nBad + ' fora do limite'; }
-      else if (nWarn > 0){ flag = 'warn'; label = nWarn + ' p/ conferir'; }
-      else { flag = 'ok'; label = 'OK'; }
-    }
-    return '<div class="slot" onclick="goDetail('+idx+')">' +
-      '<div class="hora">'+reg.horario+'</div>' +
-      '<div class="op"><div class="opname">'+(reg.operador||'—')+'</div><div class="opsub">'+(reg.valores||[]).length+' parâmetros lidos</div></div>' +
-      '<span class="flagpill '+flag+'">'+label+'</span>' +
-      '<span class="chev">›</span>' +
-    '</div>';
-  }).join('');
-
-  var pendentes = resultado.registros.filter(function(r){ return !r.salvo; }).length;
-  var btnTodos = document.getElementById('btnSalvarTodos');
-  if (btnTodos){
-    if (pendentes === 0){
-      btnTodos.disabled = true; btnTodos.textContent = 'Todos os horários já estão salvos ✓';
-    } else {
-      btnTodos.disabled = false; btnTodos.textContent = 'Confirmar e salvar todos ('+pendentes+') ✓';
-    }
-  }
-}
-
-function goSummary(){ renderSummary(); show('viewSummary'); setSteps('done','done','active'); }
-
-function goDetail(idx){
-  registroAtual = resultado.registros[idx];
-  var c = resultado.cabecalho;
-  document.getElementById('detailTitle').textContent = 'Revisar — ' + registroAtual.horario + ' (' + (registroAtual.operador||'—') + ')';
-  document.getElementById('dMaquina').value = c.maquina || '';
-  document.getElementById('dOperador').value = registroAtual.operador || '';
-  document.getElementById('dGramatura').value = c.gramatura || '';
-  document.getElementById('dHora').value = registroAtual.horario || '';
-  renderParams();
-  var btn = document.getElementById('btnSalvarDetail');
-  btn.disabled = false; btn.textContent = 'Confirmar e salvar ✓';
-  show('viewDetail'); setSteps('done','done','active');
-}
-
-// Atualiza só a linha de um parâmetro (valor + selo) sem re-renderizar a lista toda,
-// pra não perder o foco/cursor de quem está digitando.
-function atualizarValorParametro(idx, novoValor){
-  registroAtual.valores[idx].valor = novoValor;
-  var c = resultado.cabecalho;
-  var v = registroAtual.valores[idx];
-  var r = statusDoValor(registroAtual, v, c);
-  var status = r.status;
-  var label = status==='ok'?'OK':status==='bad'?'Fora':status==='warn'?'Conferir':'—';
-  var row = document.querySelectorAll('#paramRows .prow-param')[idx];
-  if (!row) return;
-  var inputEl = row.querySelector('input');
-  inputEl.className = (status==='none'?'':status);
-  var pill = row.querySelector('.flagpill');
-  if (pill){ pill.className = 'flagpill ' + status; pill.textContent = label; }
-}
-
-function renderParams(){
-  var c = resultado.cabecalho;
-  var el = document.getElementById('paramRows');
-
-  var avisoMaquinaEl = document.getElementById('avisoMaquina');
-  var avisoGramaturaEl = document.getElementById('avisoGramatura');
-  if (avisoMaquinaEl) avisoMaquinaEl.innerHTML = avisoCampoNaoCadastrado('maquinas', c.maquina, 'Máquinas');
-  if (avisoGramaturaEl) avisoGramaturaEl.innerHTML = avisoCampoNaoCadastrado('gramaturas', c.gramatura, 'Gramaturas');
-
-  var corResinaHtml =
-    '<div class="prow prow-texto">' +
-      '<div><div class="pname">Cor</div>'+avisoCampoNaoCadastrado('cores', registroAtual.cor, 'Cores')+'</div>' +
-      '<input id="dCor" value="'+(registroAtual.cor||'').replace(/"/g,'&quot;')+'" oninput="registroAtual.cor=this.value" onchange="renderParams()">' +
-    '</div>' +
-    '<div class="prow prow-texto">' +
-      '<div><div class="pname">Resina</div>'+avisoCampoNaoCadastrado('resinas', registroAtual.resina, 'Resinas')+'</div>' +
-      '<input id="dResina" value="'+(registroAtual.resina||'').replace(/"/g,'&quot;')+'" oninput="registroAtual.resina=this.value" onchange="renderParams()">' +
-    '</div>';
-
-  var paramsHtml = registroAtual.valores.map(function(v, idx){
-    var r = statusDoValor(registroAtual, v, c);
-    var status = r.status;
-    var label = status==='ok'?'OK':status==='bad'?'Fora':status==='warn'?'Conferir':'—';
-    var limiteTxt = '';
-    if (r.tol){
-      var mn = r.tol.valor_min === '' ? '—' : r.tol.valor_min;
-      var mx = r.tol.valor_max === '' ? '—' : r.tol.valor_max;
-      limiteTxt = '<div class="plimite">Limite: '+mn+' a '+mx+'</div>';
-    }
-    var titulo = v.nota ? ' title="'+v.nota.replace(/"/g,'&quot;')+'"' : '';
-    return '<div class="prow prow-param">' +
-      '<div><div class="pname">'+v.parametro+'</div>'+limiteTxt+'</div>' +
-      '<input class="'+(status==='none'?'':status)+'"'+titulo+' value="'+v.valor+'" oninput="atualizarValorParametro('+idx+',this.value)">' +
-      '<div class="statuswrap"><span class="flagpill '+status+'">'+label+'</span></div>' +
-    '</div>';
-  }).join('');
-
-  el.innerHTML = corResinaHtml + paramsHtml;
 }
 
 // =============================================================================
@@ -3289,41 +2885,6 @@ function textoLimite(vmin, vmax){
   return 'sem critério';
 }
 
-// Janela obrigatória de justificativa (pedido do Cleber, 29/10/2026): ao salvar um lançamento com
-// algum parâmetro fora do critério, abre antes de gravar listando os parâmetros fora e pedindo o
-// motivo. Uma justificativa por lançamento (horário). Devolve uma Promise com o texto digitado,
-// ou null se a pessoa voltar sem salvar. Feita na própria página (sem window.prompt/confirm).
-// foras: [{ parametro, valor, limite }]
-function pedirJustificativa(foras, titulo){
-  return new Promise(function(resolve){
-    var ov = document.createElement('div');
-    ov.className = 'modal-overlay';
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    ov.innerHTML = '<div class="modal-card just-card">' +
-      '<h4>' + foras.length + ' parâmetro' + (foras.length > 1 ? 's' : '') + ' fora do critério</h4>' +
-      '<p class="just-sub">' + escHtml(titulo || '') + (titulo ? ' · ' : '') + 'Para salvar, explique por que está sendo trabalhado fora do critério.</p>' +
-      '<div class="just-lista">' + foras.map(function(f){
-        return '<div class="just-item"><span>' + escHtml(f.parametro) + '</span><span class="jv">' + escHtml(f.valor) + '</span><span class="jf">' + escHtml(f.limite) + '</span></div>';
-      }).join('') + '</div>' +
-      '<label for="justTexto">Justificativa (obrigatória)</label>' +
-      '<textarea id="justTexto" placeholder="Ex.: troca de lote de resina, ajustando conforme orientação do líder"></textarea>' +
-      '<p class="just-erro" id="justErro" hidden>Escreva a justificativa para poder salvar.</p>' +
-      '<div class="modal-actions"><button type="button" class="btn btn-outline" id="justVoltar">Voltar e corrigir</button>' +
-      '<button type="button" class="btn btn-accent" id="justOk">Salvar com justificativa</button></div></div>';
-    document.body.appendChild(ov);
-    var ta = ov.querySelector('#justTexto');
-    setTimeout(function(){ ta.focus(); }, 0);
-    function fechar(valor){ document.removeEventListener('keydown', onKey); ov.remove(); resolve(valor); }
-    function onKey(e){ if (e.key === 'Escape') fechar(null); }
-    document.addEventListener('keydown', onKey);
-    ov.querySelector('#justVoltar').onclick = function(){ fechar(null); };
-    ov.querySelector('#justOk').onclick = function(){
-      var t = ta.value.trim();
-      if (!t){ ov.querySelector('#justErro').hidden = false; ta.focus(); return; }
-      fechar(t);
-    };
-  });
-}
 
 // Só mostra um texto (justificativa já gravada) numa janela simples.
 function mostrarJustificativa(titulo, texto){
@@ -3341,125 +2902,6 @@ function mostrarJustificativa(titulo, texto){
   b.onclick = fechar;
 }
 
-// Lista os parâmetros fora do critério de um horário (Carregar Dados), no formato da janela de justificativa.
-function forasDoRegistro(reg, cabecalho){
-  var out = [];
-  reg.valores.forEach(function(v){
-    var r = statusDoValor(reg, v, cabecalho);
-    if (r.status === 'bad') out.push({ parametro: v.parametro, valor: v.valor, limite: textoLimite(r.tol.valor_min, r.tol.valor_max) });
-  });
-  return out;
-}
-
-function montarLinhasParaSalvar(reg, cabecalho, justificativa){
-  var idSessao = gerarIdSessao();
-  var criadoEm = new Date().toISOString();
-  return reg.valores.map(function(v){
-    var r = statusDoValor(reg, v, cabecalho);
-    var dentro = r.status === 'ok' ? 'SIM' : r.status === 'bad' ? 'NÃO' : '';
-    var obj = {
-      id_sessao: idSessao, data: cabecalho.data, hora: reg.horario, maquina: cabecalho.maquina,
-      responsavel: reg.operador, gramatura: cabecalho.gramatura, cor: reg.cor, resina: reg.resina,
-      parametro: v.parametro, valor_medido: v.valor,
-      tolerancia_min_aplicada: r.tol ? r.tol.valor_min : '', tolerancia_max_aplicada: r.tol ? r.tol.valor_max : '',
-      dentro_criterio: dentro, criado_em: criadoEm, justificativa: justificativa || ''
-    };
-    return COLS_INJ.map(function(campo){ return obj[campo] !== undefined ? String(obj[campo]) : ''; });
-  });
-}
-
-async function salvarRegistro(){
-  if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
-  var justificativa = '';
-  var foras = forasDoRegistro(registroAtual, resultado.cabecalho);
-  if (foras.length){
-    justificativa = await pedirJustificativa(foras, (resultado.cabecalho.maquina || '') + ' · horário ' + registroAtual.horario);
-    if (justificativa === null) return; // voltou pra corrigir — nada é gravado
-  }
-  var btn = document.getElementById('btnSalvarDetail');
-  btn.disabled = true; btn.textContent = 'Salvando…';
-  try {
-    var linhas = montarLinhasParaSalvar(registroAtual, resultado.cabecalho, justificativa);
-    var token = await getToken();
-    await prepararColunasTextoRegistrosInjecao(token);
-    var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/TabelaRegistrosInjecao/rows/add';
-    var resp = await fetch(url, { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: linhas }) });
-    if (resp.ok){
-      registroAtual.salvo = true;
-      mostrarToast(linhas.length + ' parâmetro(s) salvos — horário ' + registroAtual.horario + ' ✓');
-      btn.textContent = 'Salvo ✓';
-      goSummary();
-    } else {
-      var json = await resp.json().catch(function(){ return {}; });
-      mostrarToast('Erro ao salvar: ' + (json.error ? json.error.message : resp.status), true);
-      btn.disabled = false; btn.textContent = 'Confirmar e salvar ✓';
-    }
-  } catch (err) {
-    mostrarToast('Falha de conexão: ' + err.message, true);
-    btn.disabled = false; btn.textContent = 'Confirmar e salvar ✓';
-  }
-}
-
-// Salva de uma vez todos os horários da planilha atual que ainda não estão "Salvo ✓"
-// (um POST por horário, pra planilha ficar consistente mesmo se algum falhar no meio).
-async function salvarTodosPendentes(){
-  if (!itemId){ mostrarToast('Ainda conectando com as listas, aguarde um instante e tente de novo.', true); return; }
-  var pendentes = resultado.registros.filter(function(r){ return !r.salvo; });
-  if (pendentes.length === 0){ mostrarToast('Todos os horários já estão salvos.'); return; }
-
-  // Antes de gravar qualquer coisa, pede a justificativa de cada horário que tem parâmetro fora
-  // (uma janela por horário). Se a pessoa voltar sem justificar, aquele horário fica de fora
-  // desta gravação (continua pendente, dá pra corrigir e salvar depois); os demais seguem.
-  var justificativas = {}, pulados = [];
-  for (var j = 0; j < pendentes.length; j++){
-    var foras = forasDoRegistro(pendentes[j], resultado.cabecalho);
-    if (!foras.length) continue;
-    var t = await pedirJustificativa(foras, (resultado.cabecalho.maquina || '') + ' · horário ' + pendentes[j].horario);
-    if (t === null) pulados.push(pendentes[j]); else justificativas[j] = t;
-  }
-  var paraSalvar = pendentes.filter(function(r){ return pulados.indexOf(r) < 0; });
-  if (!paraSalvar.length){ mostrarToast('Nada foi salvo — falta justificar os horários com parâmetro fora.', true); return; }
-
-  var btn = document.getElementById('btnSalvarTodos');
-  btn.disabled = true; btn.textContent = 'Salvando ' + paraSalvar.length + ' horário(s)…';
-
-  var token;
-  try {
-    token = await getToken();
-    await prepararColunasTextoRegistrosInjecao(token);
-  } catch (err) {
-    mostrarToast('Falha de conexão: ' + err.message, true);
-    renderSummary();
-    return;
-  }
-
-  var okCount = 0, falhas = [];
-  for (var i = 0; i < pendentes.length; i++){
-    var reg = pendentes[i];
-    if (pulados.indexOf(reg) >= 0) continue;
-    try {
-      var linhas = montarLinhasParaSalvar(reg, resultado.cabecalho, justificativas[i] || '');
-      var url = 'https://graph.microsoft.com/v1.0/drives/' + driveId + '/items/' + itemId + '/workbook/tables/TabelaRegistrosInjecao/rows/add';
-      var resp = await fetch(url, { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify({ values: linhas }) });
-      if (resp.ok){
-        reg.salvo = true; okCount++;
-      } else {
-        var json = await resp.json().catch(function(){ return {}; });
-        falhas.push(reg.horario + ' (' + (json.error ? json.error.message : resp.status) + ')');
-      }
-    } catch (err) {
-      falhas.push(reg.horario + ' (' + err.message + ')');
-    }
-  }
-
-  renderSummary();
-  if (falhas.length === 0){
-    mostrarToast(okCount + ' horário(s) salvos com sucesso ✓' + (pulados.length ? ' — ' + pulados.length + ' ficaram pendentes sem justificativa (' + pulados.map(function(r){ return r.horario; }).join(', ') + ')' : ''), pulados.length > 0);
-  } else {
-    mostrarToast(okCount + ' salvo(s), ' + falhas.length + ' falharam: ' + falhas.join('; '), true);
-  }
-}
-
 // =============================================================================
 // Registros de Injeção carregados (TabelaRegistrosInjecao) — usados pelo Dashboard por
 // máquina (ver renderDashMaquinas), pela tabela Dados Cadastrados e pela página IQR.
@@ -3467,8 +2909,8 @@ async function salvarTodosPendentes(){
 var registrosCarregados = null; // array de objetos {id_sessao,data,hora,maquina,responsavel,gramatura,cor,resina,parametro,valor_medido,tolerancia_min_aplicada,tolerancia_max_aplicada,dentro_criterio,criado_em,justificativa}
 
 var PAGINAS_IDS = {
-  dashboard:'pageDashboard', dadosCadastrados:'pageDadosCadastrados', criterios:'pageCriterios', carregarDados:'pageCarregarDados', iqr:'pageIqr', iqrSopro:'pageIqrSopro',
-  dashboardSopro:'pageDashboardSopro', dadosCadastradosSopro:'pageDadosCadastradosSopro', criteriosSopro:'pageCriteriosSopro', carregarDadosSopro:'pageCarregarDadosSopro',
+  dashboard:'pageDashboard', dadosCadastrados:'pageDadosCadastrados', criterios:'pageCriterios', iqr:'pageIqr', iqrSopro:'pageIqrSopro',
+  dashboardSopro:'pageDashboardSopro', dadosCadastradosSopro:'pageDadosCadastradosSopro', criteriosSopro:'pageCriteriosSopro',
   configuracoes:'pageConfiguracoes', listasTeste:'pageListasTeste', mapaMolde:'pageMapaMolde', mapaObsoleto:'pageMapaObsoleto'
 };
 
@@ -3507,9 +2949,9 @@ var ICONE_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 // Faixa superior: "Grupo / Página" e as ações pequenas que fazem sentido em cada tela.
 var CRUMB_PAGINAS = {
   dashboard:['Check List - Injeção','Dashboard'], dadosCadastrados:['Check List - Injeção','Dados Cadastrados'], criterios:['Sistema','Critérios - Injetoras'],
-  carregarDados:['Sistema','Carregar Dados - Injetora'], iqr:['Analítico','IQR / Intervalo Interquartil (Injeção)'], iqrSopro:['Analítico','IQR / Intervalo Interquartil (Sopro)'],
+  iqr:['Analítico','IQR / Intervalo Interquartil (Injeção)'], iqrSopro:['Analítico','IQR / Intervalo Interquartil (Sopro)'],
   dashboardSopro:['Check List - Sopro','Dashboard'], dadosCadastradosSopro:['Check List - Sopro','Dados Cadastrados'], criteriosSopro:['Sistema','Critérios - Sopro'],
-  carregarDadosSopro:['Sistema','Carregar Dados - Sopro'], configuracoes:['Sistema','Configurações'], listasTeste:['Sistema','Banco de Dados'], mapaMolde:['Molde - Injeção','Mapa do Molde'], mapaObsoleto:['Sistema','Mapa Obsoleto']
+  configuracoes:['Sistema','Configurações'], listasTeste:['Sistema','Banco de Dados'], mapaMolde:['Molde - Injeção','Mapa do Molde'], mapaObsoleto:['Sistema','Mapa Obsoleto']
 };
 // "Sistema" fica recolhido; abre ao clicar ou quando a página aberta é dele.
 function navSistemaAbrir(abrir){
@@ -3547,7 +2989,6 @@ function mudarPagina(pagina){
     btn.classList.toggle('active', btn.getAttribute('data-page') === pagina);
   });
   if ((pagina === 'dashboard' || pagina === 'dadosCadastrados') && registrosCarregados === null) carregarRegistrosInjecao();
-  if (pagina === 'carregarDados' && typeof carregarXlsx === 'function') carregarXlsx().catch(function(){});   // já vai baixando
   if (pagina === 'criterios') renderCriterios();
   if (pagina === 'criteriosSopro') renderCriteriosSopro();
   if (pagina === 'iqr') iqrAbrirPagina();
@@ -6457,12 +5898,6 @@ function pcfgEntrada(nome) {
 }
 function pEhOriginal(nome) { var e = pcfgEntrada(nome); return e ? e.orig >= 0 : PCFG_ORIG.some(function(p) { return norm(p) === norm(nome); }); }
 function pConhecido(nome) { return !!pcfgEntrada(nome) || PCFG_ORIG.some(function(p) { return norm(p) === norm(nome); }); }
-// Linha do formulário impresso (Carregar Dados) pelo nome atual ou por um nome antigo
-function pLinhaPlanilha(mapa, nome) {
-  var e = pcfgEntrada(nome), nomes = e ? [e.n, e.id].concat(e.a) : [nome];
-  for (var i = 0; i < nomes.length; i++) if (mapa[norm(nomes[i])] !== undefined) return mapa[norm(nomes[i])];
-  return undefined;
-}
 
 function pcfgMontar(linhas) {
   var porId = {};
@@ -9047,10 +8482,6 @@ function valorNaLista(chave, valor){
   var alvo = norm(valor);
   return listas[chave].some(function(i){ return norm(i.valor) === alvo; });
 }
-function avisoCampoNaoCadastrado(chave, valor, rotulo){
-  if (valorNaLista(chave, valor)) return '';
-  return '<div class="campo-aviso">⚠ "'+escHtml(valor)+'" não está na lista de '+rotulo+' cadastrada em Critérios — confira o nome.</div>';
-}
 
 // ---- Lista de critérios agrupada por combinação (Máquina+Gramatura+Cor+Resina) ----
 function agruparTolerancias(){
@@ -9493,19 +8924,6 @@ async function conectarPlanilha(){
 // Boot
 // =============================================================================
 function iniciarUI(){
-  fileInput = document.getElementById('fileInput');
-  btnLer = document.getElementById('btnLer');
-  dropZone = document.getElementById('dropZone');
-  dropLabel = document.getElementById('dropLabel');
-  fileInput.addEventListener('change', function(){
-    var f = fileInput.files[0];
-    if (!f) return;
-    arquivoEscolhido = f;
-    dropLabel.textContent = f.name;
-    dropZone.classList.add('hasfile');
-    btnLer.disabled = false;
-  });
-  show('viewUpload'); setSteps('active','','');
   atualizarBotoesTema();
   atualizarFaixaSuperior('dashboard');
   mostrarBotaoPortal();
@@ -11307,7 +10725,6 @@ function appOcupado() {
   if (typeof MM !== 'undefined' && MM.multi) return true;                               // selecionando cavidades
   const a = document.activeElement;
   if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'search') return true;
-  const pc = document.getElementById('pageCarregarDados'); if (pc && !pc.hidden && typeof arquivoEscolhido !== 'undefined' && arquivoEscolhido) return true;
   return false;
 }
 function appTalvezRecarregar() {
