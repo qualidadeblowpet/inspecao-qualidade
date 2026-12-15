@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 10/12/2026 07:45</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 08:01</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1209,7 +1209,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>10/12/2026 07:45</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 08:01</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1527,6 +1527,15 @@
     <h1 class="page-title">IQR / Intervalo Interquartil (Injeção)</h1>
     <p class="page-sub">Faixa estatística (mínimo–máximo) observada em cada produto já registrado na Injeção, calculada automaticamente a partir dos lançamentos reais — e comparada com o critério hoje cadastrado em Critérios, quando existir. Só nesta seção da Injeção (o Sopro não entra aqui).</p>
 
+    <div class="dv3-filterbar iqp-bar" id="iqpBar_inj">
+      <div class="iqp-tit">Período da análise</div>
+      <div class="dv3-filtergroup"><label>Data inicial</label><input type="date" id="iqpDe_inj"></div>
+      <div class="dv3-filtergroup"><label>Data final</label><input type="date" id="iqpAte_inj"></div>
+      <button class="dv3-filtergroup dv3-btnfiltrar" id="iqpAplicar_inj" onclick="iqpAplicar('inj')">Aplicar período</button>
+      <div class="iqp-ats"><button type="button" class="iqp-at" data-d="30" onclick="iqpAtalho('inj',30)">Últimos 30 dias</button><button type="button" class="iqp-at" data-d="90" onclick="iqpAtalho('inj',90)">Últimos 90 dias</button><button type="button" class="iqp-at" data-d="0" onclick="iqpAtalho('inj',0)">Tudo carregado</button></div>
+      <p class="note iqp-info" id="iqpInfo_inj"></p>
+    </div>
+
     <div class="viewtoggle">
       <button id="btnViewSemCor" class="ativo" onclick="iqrTrocarView('semCor')">Sem Cor (padrão)</button>
       <button id="btnViewComCor" onclick="iqrTrocarView('comCor')">Comparar por Cor</button>
@@ -1624,6 +1633,15 @@
     <h1 class="page-title">IQR / Intervalo Interquartil (Sopro)</h1>
     <p class="page-sub">Faixa estatística (mínimo–máximo) observada em cada produto do Sopro, calculada a partir dos lançamentos reais — e comparada com o critério cadastrado (Máquina + Frasco + Volume), quando existir. Valores digitados como texto ficam fora do cálculo.</p>
 
+    <div class="dv3-filterbar iqp-bar" id="iqpBar_sop">
+      <div class="iqp-tit">Período da análise</div>
+      <div class="dv3-filtergroup"><label>Data inicial</label><input type="date" id="iqpDe_sop"></div>
+      <div class="dv3-filtergroup"><label>Data final</label><input type="date" id="iqpAte_sop"></div>
+      <button class="dv3-filtergroup dv3-btnfiltrar" id="iqpAplicar_sop" onclick="iqpAplicar('sop')">Aplicar período</button>
+      <div class="iqp-ats"><button type="button" class="iqp-at" data-d="30" onclick="iqpAtalho('sop',30)">Últimos 30 dias</button><button type="button" class="iqp-at" data-d="90" onclick="iqpAtalho('sop',90)">Últimos 90 dias</button><button type="button" class="iqp-at" data-d="0" onclick="iqpAtalho('sop',0)">Tudo carregado</button></div>
+      <p class="note iqp-info" id="iqpInfo_sop"></p>
+    </div>
+
     <div class="viewtoggle">
       <button id="btnViewSemCorS" class="ativo" onclick="iqsTrocarView('semCor')">Sem Cor (padrão)</button>
       <button id="btnViewComCorS" onclick="iqsTrocarView('comCor')">Comparar por Cor</button>
@@ -1631,7 +1649,7 @@
 
     <div id="viewSemCorS">
 
-    <div class="statscardsS" id="statscardsS"></div>
+    <div class="statscards" id="statscardsS"></div>
 
     <div id="achadosEscalaWrapS"></div>
 
@@ -1678,7 +1696,7 @@
         Mesma base de dados, agora separando por <b>Cor</b> dentro de cada Máquina + Frasco + Volume, pra avaliar se a cor muda algum parâmetro de verdade antes de incluí-la (ou não) num critério oficial. Importante: isso é <b>correlação observada nos dados existentes</b>, não um teste controlado — a cor pode estar misturada com outras coisas que variam junto (época do ano, turno, lote de resina). Trate como um indício pra investigar, não como prova.
       </div>
 
-      <div class="statscardsS" id="statscardsCorS"></div>
+      <div class="statscards" id="statscardsCorS"></div>
 
       <div class="card">
         <div class="sectiontitle" style="margin-top:0;">Como ler essa comparação</div>
@@ -1902,6 +1920,7 @@
       </button>
     </div>
   </div>
+  <div class="card np-card" id="npCard" style="max-width:860px;" hidden></div>
   </div><!-- /#pageConfiguracoes -->
 
 
@@ -2374,7 +2393,7 @@ async function lstAdicionar(tabela, linhas) {
     const c = await lstColunas(tabela);
     return lstIncluirCampos(tabela, linhas.map(function(v) { const o = {}; c.ordem.forEach(function(h, i) { o[h] = v[i]; }); return lstCamposItem(c, o, v[0]); }));
   }
-  const itens = lstLinhasParaItens(t, linhas);
+  const itens = lstLinhasParaItens(t, npLinhas(t, linhas));   // vírgula decimal (numpadrao/np.js)
   let c = await lstColunas(tabela);
   const faltam = {}; itens.forEach(function(it) { it.params.forEach(function(p) { if (!c.interno[p]) faltam[p] = 1; }); });
   t.cols().forEach(function(cp) { if (LST_CAMPOS_PARAM.indexOf(cp) === -1 && !c.interno[cp] && itens.some(function(it) { return it.campos[cp]; })) faltam[cp] = 1; });   // campo fixo novo (ex.: justificativa do Sopro)
@@ -3651,7 +3670,7 @@ function iqrRecalcular(){
   if (!registrosCarregados) return;
   var grupos = {}, ordemGrupos = [];
   var excluidas = 0;
-  registrosCarregados.forEach(function(r){
+  iqpFiltrar(registrosCarregados, 'inj').forEach(function(r){   // só o período escolhido (periodo.js)
     if (r.parametro === PARADA_PARAM) return;   // máquina parada não é medição
     var m = iqrNormMaquinaId(r.maquina), g = iqrNormId(r.gramatura), res = iqrNormId(r.resina);
     if (!m || !g || !res){ excluidas++; return; }
@@ -4215,7 +4234,7 @@ function iqsRecalcular(){
   iqsTols();
   var grupos = {}, ordemGrupos = [];
   var excluidas = 0;
-  IQS_REGS.forEach(function(r){
+  iqpFiltrar(IQS_REGS, 'sop').forEach(function(r){   // só o período escolhido (periodo.js)
     if (r.parametro === PARADA_PARAM) return;   // máquina parada não é medição
     var m = iqsNormMaquinaId(r.maquina), g = iqsNormId(r.gramatura), res = iqsNormId(r.resina);
     if (!m || !g || !res){ excluidas++; return; }
@@ -7857,7 +7876,7 @@ function lmLinhaParam(nome, valor, status, idx, funcaoOnInput){
   var label = status==='ok'?'OK':status==='bad'?'Fora':'—';
   return '<div class="prow prow-param">' +
     '<div><div class="pname">'+escHtml(nome)+'</div></div>' +
-    '<input class="'+(status==='none'?'':status)+'" value="'+escHtml(valor)+'" placeholder="—"'+(funcaoOnInput==='lmAtualizarValorInjecao'?' inputmode="decimal"':'')+' autocomplete="off" oninput="'+(funcaoOnInput==='lmAtualizarValorInjecao'?'numFiltrar(this);':'')+funcaoOnInput+'('+idx+',this.value)">' +
+    '<input class="'+(status==='none'?'':status)+'" value="'+escHtml(valor)+'" placeholder="—"'+' inputmode="decimal"'+' autocomplete="off" oninput="numFiltrar(this);'+funcaoOnInput+'('+idx+',this.value)">' +
     '<div class="statuswrap"><span class="flagpill '+status+'">'+label+'</span></div>' +
   '</div>';
 }
@@ -11108,7 +11127,7 @@ async function regEditar(proc, s) {
       const novo = { data: d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4), hora: h };
       cab.slice(2).forEach(function(c) { novo[c[0]] = mmEl('reg_' + c[0]).value.trim(); });
       novo.justificativa = mmEl('reg_just').value.trim();
-      const vals = {}; f.querySelectorAll('.reg-params input[data-k]').forEach(function(i) { vals[i.getAttribute('data-k')] = i.value.trim(); });
+      const vals = {}; f.querySelectorAll('.reg-params input[data-k]').forEach(function(i) { const a = npAnalisar(i.value); if (a.ambiguo) throw new Error('"' + a.valor + '" parece ponto de milhar — escreva ' + a.milhar + ' ou ' + a.decimal + '.'); vals[i.getAttribute('data-k')] = a.valor; });
       const linhas = R.it.linhas.map(function(l, k) {
         const n = l.slice();
         Object.keys(novo).forEach(function(c) { if (R.ix[c] !== undefined) n[R.ix[c]] = novo[c]; });
@@ -12168,6 +12187,272 @@ function lmTrocarSinal(idx) {
     '.pm-sinal.on{background:#e8f1ff;border-color:#7aa7f5;color:#1d4ed8}.pm-sinal:active{transform:scale(.96)}' +
     '@media (max-width:560px){.prow.prow-neg{grid-template-columns:minmax(0,1fr) 40px 92px 58px}}';
   document.head.appendChild(css);
+})();
+
+
+/* =============================================================================
+   IQR (Injeção e Sopro) — filtro de período (Cleber, 15/12/2026)
+   Barra "Data inicial / Data final" no topo das duas páginas de IQR. A análise (Sem Cor e
+   Comparar por Cor) usa só os lançamentos do período. Sem escolha = tudo o que está carregado
+   (últimos 3 meses). Data inicial antes do que está carregado amplia a leitura.
+   ============================================================================= */
+var IQRP = { inj: { de: '', ate: '', auto: true }, sop: { de: '', ate: '', auto: true } };
+function iqpIso(r) { return paraDataISO(r && r.data); }
+function iqpSessao(r) { return r.id_sessao || (r.data + '|' + r.hora + '|' + r.maquina + '|' + r.criado_em); }
+function iqpDesde(k) { return k === 'inj' ? REG_DESDE : (DSREG && DSREG.regs ? DSREG.desde : REG_DESDE); }
+// chamado dentro de iqrRecalcular / iqsRecalcular: devolve só os registros do período
+function iqpFiltrar(regs, k) {
+  var P = IQRP[k], isos = [];
+  regs.forEach(function(r) { var i = iqpIso(r); if (i) isos.push(i); });
+  isos.sort();
+  var lo = isos[0] || '', hi = isos[isos.length - 1] || '';
+  if (P.auto) { P.de = lo; P.ate = hi; }
+  var tot = {}, sel = {};
+  var out = regs.filter(function(r) {
+    var i = iqpIso(r), s = iqpSessao(r), med = r.parametro !== PARADA_PARAM;   // horário de máquina parada não conta
+    if (med) tot[s] = 1;
+    if (i && ((P.de && i < P.de) || (P.ate && i > P.ate))) return false;
+    if (med) sel[s] = 1; return true;
+  });
+  P.nSel = Object.keys(sel).length; P.nTot = Object.keys(tot).length;
+  iqpRender(k);
+  return out;
+}
+function iqpRender(k) {
+  var P = IQRP[k], de = document.getElementById('iqpDe_' + k), ate = document.getElementById('iqpAte_' + k), info = document.getElementById('iqpInfo_' + k);
+  if (!de) return;
+  if (document.activeElement !== de) de.value = P.de || '';
+  if (document.activeElement !== ate) ate.value = P.ate || '';
+  document.querySelectorAll('#iqpBar_' + k + ' .iqp-at').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-d') === String(P.auto ? 0 : (P.atalho || -1))); });
+  var desde = iqpDesde(k);
+  info.innerHTML = 'Análise de <b>' + (P.de ? regFmtIso(P.de) : '—') + '</b> a <b>' + (P.ate ? regFmtIso(P.ate) : '—') + '</b>' + (P.auto ? ' (tudo o que está carregado)' : '') + (P.nSel === 0 ? ' — <b>nenhum lançamento neste período.</b>' : '.') + '<br>' +
+    (desde ? 'Registros carregados desde ' + regFmtIso(desde) + '. Para analisar período mais antigo, escolha uma data inicial anterior.' : 'Todos os registros estão carregados.');
+}
+function iqpRecalc(k) {
+  if (k === 'inj') { iqrRecalcular(); iqrRenderViewAtual(); } else { iqsRecalcular(); iqsRenderViewAtual(); }
+}
+async function iqpAplicar(k, atalho) {
+  var P = IQRP[k];
+  var de = document.getElementById('iqpDe_' + k).value, ate = document.getElementById('iqpAte_' + k).value;
+  if (de && ate && de > ate) { mostrarToast('A data inicial está depois da data final.', true); return; }
+  P.auto = false; P.de = de; P.ate = ate; P.atalho = atalho || -1;
+  var bt = document.getElementById('iqpAplicar_' + k); if (bt) bt.disabled = true;
+  try {
+    if (k === 'inj') {
+      if (!registrosCarregados) await carregarRegistrosInjecao();
+      if (regPrecisaAmpliar(de)) { mostrarToast('Carregando os registros desde ' + regFmtIso(de) + '…'); await regAmpliar(de); }
+    } else if (de && DSREG.desde && de < DSREG.desde) {
+      mostrarToast('Carregando os registros do Sopro desde ' + regFmtIso(de) + '…');
+      await dsCarregar(de); await iqsCarregar();
+    } else if (!IQS_REGS) await iqsCarregar();
+    iqpRecalc(k);
+  } catch (e) { mostrarToast('Não consegui carregar o período: ' + ((e && e.message) || e), true); }
+  finally { if (bt) bt.disabled = false; }
+}
+function iqpAtalho(k, dias) {
+  if (!dias) { IQRP[k].auto = true; IQRP[k].atalho = 0; iqpRecalc(k); return; }
+  var hoje = new Date(), ini = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - dias + 1);
+  document.getElementById('iqpDe_' + k).value = regIsoHoje(ini);
+  document.getElementById('iqpAte_' + k).value = regIsoHoje(hoje);
+  iqpAplicar(k, dias);
+}
+(function() {
+  var css = document.createElement('style');
+  css.textContent = '.iqp-bar{align-items:flex-end}.iqp-bar .iqp-ats{display:flex;gap:6px;flex-wrap:wrap;align-self:flex-end}' +
+    '.iqp-at{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer}' +
+    '.iqp-at.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}' +
+    '.iqp-info{flex-basis:100%;margin:2px 0 0;font-size:12.5px}.iqp-tit{flex-basis:100%;font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;font-weight:600}';
+  document.head.appendChild(css);
+})();
+
+
+/* =============================================================================
+   Padrão dos números (Cleber, 15/12/2026)
+   - Todo valor que for número é gravado com VÍRGULA decimal e sem ponto de milhar
+     ("0.15" -> "0,15", "90.0" -> "90,0"; as casas digitadas são mantidas).
+   - Ponto que parece milhar ("2.600", "1.000"): o check list pergunta "é 2600 ou 2,6?".
+   - Sopro com teclado numérico e só números (igual à Injeção) e botão "±" onde couber.
+   - Administrador: "Padronizar registros antigos" em Sistema > Configurações.
+   ============================================================================= */
+function npAnalisar(v) {
+  var s = String(v === undefined || v === null ? '' : v).trim();
+  if (/^-?[.,]\d+$/.test(s)) s = s.replace(/^(-?)[.,]/, '$1' + '0,');            // ",5" -> "0,5"
+  if (/^-?\d+[.,]$/.test(s)) s = s.slice(0, -1);                                // "5," -> "5"
+  if (!/^-?\d+([.,]\d+)?$/.test(s)) return { valor: s };                         // vazio/texto: não mexe
+  if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) return { valor: s, ambiguo: true, milhar: s.replace('.', ''), decimal: s.replace('.', ',').replace(/0+$/, '').replace(/,$/, '') };
+  return { valor: s.replace('.', ',') };
+}
+// gravação (lstAdicionar): padroniza valor e limites aplicados de cada linha dos registros
+function npLinhas(t, linhas) {
+  if (!t || !t.largo) return linhas;
+  var cols = t.cols(), ks = ['valor_medido', 'tolerancia_min_aplicada', 'tolerancia_max_aplicada'].map(function(c) { return cols.indexOf(c); }).filter(function(i) { return i > -1; });
+  return linhas.map(function(l) {
+    var n = l.slice();
+    ks.forEach(function(i) { var a = npAnalisar(n[i]); if (!a.ambiguo && n[i] !== undefined && n[i] !== null && String(n[i]).trim() !== '' && a.valor !== String(n[i])) n[i] = a.valor; });
+    return n;
+  });
+}
+
+/* ---- check list (Injeção e Sopro): padroniza ao sair do campo; pergunta no ponto de milhar ---- */
+var NP_CONT = { injecao: 'lmParamsInjecao', sopro: 'lmParamsSopro' };
+function npAtualizar(proc, idx, valor) { if (proc === 'injecao') lmAtualizarValorInjecao(idx, valor); else lmAtualizarValorSopro(idx, valor); }
+function npLinha(proc, idx) { return document.querySelectorAll('#' + NP_CONT[proc] + ' .prow-param')[idx]; }
+function npTirarPergunta(row) { var nx = row && row.nextElementSibling; if (nx && nx.classList.contains('np-amb')) nx.remove(); }
+function npCampo(proc, idx) {
+  var row = npLinha(proc, idx); if (!row) return true;
+  var inp = row.querySelector('input'), a = npAnalisar(inp.value);
+  npTirarPergunta(row);
+  if (a.ambiguo) {
+    row.insertAdjacentHTML('afterend', '<div class="np-amb" role="alert"><span>Você digitou <b>' + escHtml(a.valor) + '</b>. É:</span>' +
+      '<button type="button" onclick="npEscolher(\'' + proc + '\',' + idx + ',\'' + a.milhar + '\')">' + escHtml(a.milhar) + '</button>' +
+      '<button type="button" onclick="npEscolher(\'' + proc + '\',' + idx + ',\'' + a.decimal + '\')">' + escHtml(a.decimal) + '</button></div>');
+    return false;
+  }
+  if (a.valor !== inp.value) { inp.value = a.valor; npAtualizar(proc, idx, a.valor); }
+  return true;
+}
+function npEscolher(proc, idx, valor) {
+  var row = npLinha(proc, idx); if (!row) return;
+  npTirarPergunta(row);
+  row.querySelector('input').value = valor; npAtualizar(proc, idx, valor);
+}
+function npTodos(proc) {   // antes de conferir/salvar
+  var lista = proc === 'injecao' ? LM.valoresInjecao : LM.valoresSopro, pend = [];
+  (lista || []).forEach(function(item, idx) {
+    var a = npAnalisar(item.valor);
+    if (a.ambiguo) { pend.push(item.parametro + ' (' + a.valor + ')'); npCampo(proc, idx); return; }
+    if (a.valor !== String(item.valor == null ? '' : item.valor)) {
+      item.valor = a.valor;
+      var row = npLinha(proc, idx); if (row) { row.querySelector('input').value = a.valor; npAtualizar(proc, idx, a.valor); }
+    }
+  });
+  return pend;
+}
+(function() {
+  ['injecao', 'sopro'].forEach(function(proc) {
+    var el = document.getElementById(NP_CONT[proc]); if (!el) return;
+    el.addEventListener('focusout', function(e) {
+      var inp = e.target; if (!inp || inp.tagName !== 'INPUT') return;
+      var row = inp.closest('.prow-param'); if (!row) return;
+      var idx = Array.prototype.indexOf.call(el.querySelectorAll('.prow-param'), row);
+      if (idx > -1) setTimeout(function() { npCampo(proc, idx); }, 0);
+    });
+    el.addEventListener('input', function(e) { var row = e.target && e.target.closest && e.target.closest('.prow-param'); if (row) npTirarPergunta(row); });
+  });
+  var cf = lmConferir;
+  lmConferir = function(processo) {
+    if (!(typeof paradaAtiva === 'function' && paradaAtiva(processo))) {
+      var pend = npTodos(processo);
+      if (pend.length) {
+        var erroEl = document.getElementById(processo === 'injecao' ? 'lmErroInjecao' : 'lmErroSopro');
+        erroEl.textContent = 'Confirme o valor de: ' + pend.join(', ') + ' — escolha embaixo do campo se é milhar ou decimal.';
+        erroEl.style.display = 'block';
+        var r = npLinha(processo, (processo === 'injecao' ? LM.valoresInjecao : LM.valoresSopro).findIndex(function(i) { return npAnalisar(i.valor).ambiguo; }));
+        if (r) r.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+    }
+    return cf.apply(this, arguments);
+  };
+  // Sopro: botão "±" nos parâmetros que podem ser negativos (mesma regra da Injeção)
+  var rs = lmRenderSopro;
+  lmRenderSopro = function() { var r = rs.apply(this, arguments); try { npSinalSopro(); } catch (e) {} return r; };
+  var css = document.createElement('style');
+  css.textContent = '.np-amb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;padding:9px 12px;border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--surface));border-radius:10px;font-size:13.5px;color:var(--text)}' +
+    '.np-amb button{border:1px solid var(--warn);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;min-width:64px}' +
+    '.np-card .np-res{margin:10px 0 0;font-size:13px}.np-card table{border-collapse:collapse;font-size:12.5px;margin-top:8px}.np-card td,.np-card th{border:1px solid var(--border);padding:4px 8px;text-align:left}';
+  document.head.appendChild(css);
+})();
+function npSinalSopro() {
+  var neg = {}, ehNeg = function(v) { var n = paraNumero(v); return !isNaN(n) && n < 0; };
+  (toleranciasSopro || []).forEach(function(t) { if (t && (ehNeg(t.valor_min) || ehNeg(t.valor_max))) neg[norm(t.parametro)] = 1; });
+  ((DSREG && DSREG.regs) || []).concat((typeof OP !== 'undefined' && OP.dados && OP.dados.sop) || []).forEach(function(r) { if (r && r.parametro && ehNeg(r.valor_medido)) neg[norm(r.parametro)] = 1; });
+  var rows = document.querySelectorAll('#lmParamsSopro .prow-param');
+  (LM.valoresSopro || []).forEach(function(item, idx) {
+    var row = rows[idx]; if (!row || !neg[norm(item.parametro)] || row.querySelector('.pm-sinal')) return;
+    var inp = row.querySelector('input'); if (!inp) return;
+    row.classList.add('prow-neg');
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pm-sinal'; bt.textContent = '±'; bt.title = 'Trocar o sinal (positivo / negativo)';
+    bt.addEventListener('pointerdown', function(e) { e.preventDefault(); }); bt.addEventListener('mousedown', function(e) { e.preventDefault(); });
+    bt.addEventListener('click', function() { var v = inp.value.trim(); v = v.charAt(0) === '-' ? v.slice(1) : '-' + v; inp.value = v; lmAtualizarValorSopro(idx, v); bt.classList.toggle('on', v.charAt(0) === '-'); if (v === '-') inp.focus(); });
+    row.insertBefore(bt, inp);
+    bt.classList.toggle('on', inp.value.trim().charAt(0) === '-');
+  });
+}
+
+/* ---- administrador: padronizar registros antigos (Sistema > Configurações) ---- */
+var NP = { plano: null };
+var NP_TABS = [['TabelaRegistrosInjecao', 'Injeção'], ['TabelaRegistrosSopro', 'Sopro']];
+function npCardRender() {
+  var el = document.getElementById('npCard'); if (!el) return;
+  var adm = typeof regEhAdmin === 'function' && regEhAdmin();
+  el.hidden = !adm; if (!adm) return;
+  if (!el.innerHTML) el.innerHTML = '<div class="sectiontitle">Padronizar números dos registros (administrador)</div>' +
+    '<p class="note" style="margin-top:0;">Troca o ponto decimal por vírgula nos registros já gravados (ex.: 0.15 → 0,15; 90.0 → 90,0), na Injeção e no Sopro. As contas (dentro/fora, Dashboard, IQR) não mudam — só a forma como os valores aparecem nas tabelas e PDFs. Valores que parecem ponto de milhar (ex.: 2.600) não são alterados: aparecem numa lista para você corrigir pelo ✎ do registro.</p>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-outline" id="npVerBt" onclick="npVerificar()">Verificar registros</button>' +
+    '<button type="button" class="btn btn-accent" id="npAplBt" onclick="npAplicar()" hidden>Padronizar</button></div><div class="np-res" id="npRes"></div>';
+}
+async function npVerificar() {
+  var bt = document.getElementById('npVerBt'), res = document.getElementById('npRes');
+  bt.disabled = true; document.getElementById('npAplBt').hidden = true; res.innerHTML = '<div class="loading-row"><div class="spinner"></div> Lendo todos os registros…</div>';
+  try {
+    await lstIniciar();
+    var plano = [], amb = [], resumo = [];
+    for (var k = 0; k < NP_TABS.length; k++) {
+      var tab = NP_TABS[k][0]; if (!LST.listas[tab]) continue;
+      lstInvalidar(tab);
+      var itens = await lstItens(tab, ''), t = lstTabelaPor(tab), cols = t.cols(), ix = {}; cols.forEach(function(c, i) { ix[c] = i; });
+      var nVal = 0, nReg = 0;
+      itens.forEach(function(it) {
+        var mudou = false;
+        var linhas = it.linhas.map(function(l) {
+          var n = l.slice();
+          ['valor_medido', 'tolerancia_min_aplicada', 'tolerancia_max_aplicada'].forEach(function(c) {
+            var i = ix[c]; if (i === undefined) return;
+            var orig = String(n[i] == null ? '' : n[i]); if (!orig.trim()) return;
+            var a = npAnalisar(orig);
+            if (a.ambiguo) { if (c === 'valor_medido') amb.push([NP_TABS[k][1], n[ix.data], n[ix.hora], n[ix.maquina], n[ix.parametro], orig]); return; }
+            if (a.valor !== orig) { n[i] = a.valor; mudou = true; if (c === 'valor_medido') nVal++; }
+          });
+          return n;
+        });
+        if (mudou) { nReg++; plano.push({ tab: tab, t: t, it: it, linhas: linhas }); }
+      });
+      resumo.push('<b>' + NP_TABS[k][1] + ':</b> ' + nVal + ' valor(es) em ' + nReg + ' registro(s) de ' + itens.length);
+    }
+    NP.plano = plano;
+    res.innerHTML = '<p>' + resumo.join(' · ') + '.</p>' + (plano.length ? '' : '<p>Nada para padronizar.</p>') +
+      (amb.length ? '<p><b>' + amb.length + ' valor(es) parecem ponto de milhar</b> e não serão alterados — corrija pelo ✎ em Dados Cadastrados:</p><table><thead><tr><th>Processo</th><th>Data</th><th>Hora</th><th>Máquina</th><th>Parâmetro</th><th>Valor</th></tr></thead><tbody>' +
+        amb.slice(0, 50).map(function(r) { return '<tr>' + r.map(function(x) { return '<td>' + escHtml(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' + (amb.length > 50 ? '<p>… e mais ' + (amb.length - 50) + '.</p>' : '') : '');
+    var ap = document.getElementById('npAplBt'); ap.hidden = !plano.length; ap.textContent = 'Padronizar ' + plano.length + ' registro(s)';
+  } catch (e) { res.innerHTML = '<p class="note" style="color:var(--danger)">Não consegui ler os registros: ' + escHtml((e && e.message) || e) + '</p>'; }
+  finally { bt.disabled = false; }
+}
+async function npAplicar() {
+  var plano = NP.plano || []; if (!plano.length) return;
+  var ap = document.getElementById('npAplBt'), res = document.getElementById('npRes');
+  ap.disabled = true; ap.textContent = 'Padronizando…';
+  try {
+    var porTab = {}; plano.forEach(function(p) { (porTab[p.tab] = porTab[p.tab] || []).push(p); });
+    var feitos = 0, pulados = 0;
+    for (var tab in porTab) {
+      var c = await lstColunas(tab), reqs = [];
+      porTab[tab].forEach(function(p) {
+        var g = lstLinhasParaItens(p.t, p.linhas); if (g.length !== 1) { pulados++; return; }
+        reqs.push({ method: 'PATCH', url: lstSite() + '/lists/' + LST.listas[tab] + '/items/' + p.it.id + '/fields', body: lstCamposItem(c, g[0].campos, g[0].campos.id_sessao || g[0].campos.data) });
+      });
+      try { await lstExecutarLotes(reqs); feitos += reqs.length; } finally { lstInvalidar(tab); }
+    }
+    NP.plano = null; ap.hidden = true;
+    res.insertAdjacentHTML('beforeend', '<p><b>Pronto:</b> ' + feitos + ' registro(s) padronizado(s)' + (pulados ? ' · ' + pulados + ' pulado(s) (registro inconsistente)' : '') + '.</p>');
+    mostrarToast('Registros padronizados: ' + feitos + '.');
+    registrosCarregados = null; if (DSREG) DSREG.ts = 0; IQS_REGS = null;
+  } catch (e) { mostrarToast('Falha ao padronizar: ' + ((e && e.message) || e) + ' — rode de novo para terminar.', true); }
+  finally { ap.disabled = false; if (!ap.hidden) ap.textContent = 'Padronizar'; }
+}
+(function() {
+  var mp = mudarPagina;
+  mudarPagina = function(p) { var r = mp.apply(this, arguments); if (p === 'configuracoes') npCardRender(); return r; };
 })();
 
 </script>
