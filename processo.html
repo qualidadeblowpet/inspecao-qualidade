@@ -1150,7 +1150,7 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 08:11</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 08:36</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1207,7 +1207,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 08:11</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 08:36</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1815,27 +1815,6 @@
   </div><!-- /#pageConfiguracoes -->
 
 
-  <!-- ===== PÁGINA: BANCO DE DADOS (Microsoft Lists) ===== -->
-  <div id="pageListasTeste" hidden>
-    <h1 class="page-title">Banco de dados (Microsoft Lists)</h1>
-    <p class="page-sub">Os dados do app ficam nas listas <b>"CP …"</b> do Microsoft Lists (conta inspetor.qualidade): registros com <b>1 item por registro e os parâmetros em colunas</b>; critérios e listas de apoio, 1 item por linha. A planilha "Controle de Processo - BlowPet.xlsx" fica como cópia de segurança e não recebe mais dados depois da migração.</p>
-    <div class="card">
-      <div class="sectiontitle" style="margin-top:0">Listas</div>
-      <div id="lstStatus"><div class="loading-row"><div class="spinner"></div> Verificando as listas…</div></div>
-    </div>
-    <div class="card">
-      <div class="sectiontitle" style="margin-top:0">Migração e conferência</div>
-      <p class="note" style="margin-top:0"><b>Copiar dados da planilha (migrar)</b> aparece só enquanto a migração não foi feita: cria as listas "CP …" e copia todo o histórico (a planilha só é lida). Faça num intervalo entre os horários do checklist e não feche a página até terminar. <b>Comparar com a planilha</b> confere linha por linha e parâmetro por parâmetro — use logo depois da migração.</p>
-      <div class="lst-acoes">
-        <button class="btn btn-accent" id="lstBtnCopiar" onclick="lstUiCopiar()">Copiar dados da planilha (migrar)</button>
-        <button class="btn" id="lstBtnComparar" onclick="lstUiComparar()">Comparar com a planilha</button>
-        <a class="btn" href="https://blowpet2-my.sharepoint.com/personal/inspetor_qualidade_blowpet_com_br/_layouts/15/Lists.aspx" target="_blank" rel="noopener">Abrir as listas</a>
-      </div>
-      <pre id="lstLog" hidden></pre>
-    </div>
-    <div id="lstRelatorio"></div>
-  </div>
-
   <!-- ===== PÁGINA: MAPA DO MOLDE ===== -->
   <div id="pageMapaMolde" hidden><div id="mmConteudo"></div></div>
   <div id="pageMapaObsoleto" hidden><div id="mmObsConteudo"></div></div>
@@ -2245,7 +2224,8 @@ function lstCamposItem(c, porNome, titulo) {
   const f = {};
   Object.keys(porNome).forEach(function(h) {
     if (!c.interno[h]) return;
-    const v = lstTxt(porNome[h]);   // booleano vira TRUE/FALSE, como o Excel mostra
+    let v = lstTxt(porNome[h]);   // booleano vira TRUE/FALSE, como o Excel mostra
+    if (h === 'valor_min' || h === 'valor_max') v = npCriterio(v, h);   // vírgula decimal (numpadrao/np.js)
     if (LISTS_LONGAS.indexOf(h) === -1 && v.length > 255) { const e = new Error('valor com mais de 255 caracteres na coluna "' + h + '"'); e.status = 400; throw e; }
     f[c.interno[h]] = v;
   });
@@ -2408,240 +2388,8 @@ async function lstWorkbook(url, opt) {
   }
 }
 
-/* ---- leitura da PLANILHA (só leitura: cópia e comparação) ---- */
-function lstNormalizarDaPlanilha(t, nomes, valores) {
-  // Exatamente o que o app enxerga hoje ao ler a planilha (datas/horas normalizadas; o resto como texto).
-  if (t.largo) {
-    const ix = {}; nomes.forEach(function(n, i) { if (!(n in ix)) ix[n] = i; });
-    return t.cols().map(function(campo) { const v = ix[campo] === undefined ? '' : valores[ix[campo]]; return lstTxt(normalizarValorDataHora(campo, v)); });
-  }
-  return valores.map(function(v) { return lstTxt(v); });
-}
-// A planilha antiga só é procurada aqui (copiar/comparar), com o fetch original (não o interceptado).
-let _lstPlanilha = null;
-async function lstPlanilhaWorkbook(token) {
-  if (!_lstPlanilha) _lstPlanilha = (async function() {
-    const sid = 'u!' + btoa(LINK_PLANILHA_PADRAO).replace(/=+$/, '').replace(/\//g, '_').replace(/\+/g, '-');
-    const r = await lstRede('https://graph.microsoft.com/v1.0/shares/' + sid + '/driveItem', { headers: { Authorization: 'Bearer ' + token } });
-    const j = r.ok ? await r.json() : {};
-    if (!j.id) throw new Error('não consegui abrir a planilha antiga (sua conta precisa de acesso a ela para copiar ou comparar)');
-    return 'https://graph.microsoft.com/v1.0/drives/' + j.parentReference.driveId + '/items/' + j.id + '/workbook';
-  })().catch(function(e) { _lstPlanilha = null; throw e; });
-  return _lstPlanilha;
-}
-async function lstLerPlanilha(t) {
-  const token = await getToken(), H = { headers: { Authorization: 'Bearer ' + token } };
-  const wb = await lstPlanilhaWorkbook(token);
-  const ini = Date.now();
-  const rc = await lstRede(wb + '/tables/' + t.tabela + '/columns', H);
-  if (rc.status === 404) return { existe: false, nomes: t.largo ? t.cols().slice() : (t.padrao || []).slice(), linhas: [], ms: Date.now() - ini };
-  if (!rc.ok) throw new Error('não consegui ler as colunas de ' + t.tabela + ' na planilha (erro ' + rc.status + ')');
-  const jc = await rc.json();
-  const nomes = (jc.value || []).slice().sort(function(a, b) { return (a.index || 0) - (b.index || 0); }).map(function(c) { return lstTxt(c.name); });
-  const rr = await lstRede(wb + '/tables/' + t.tabela + '/rows', H);
-  if (!rr.ok) throw new Error('não consegui ler ' + t.tabela + ' da planilha (erro ' + rr.status + ')');
-  const jr = await rr.json();
-  const linhas = (jr.value || []).map(function(r) { return lstNormalizarDaPlanilha(t, nomes, r.values[0]); });
-  return { existe: true, nomes: t.largo ? t.cols().slice() : nomes, linhas: linhas, ms: Date.now() - ini };
-}
-
-/* ---- preparo: cria as listas e copia a planilha ---- */
-async function lstCopiarDaPlanilha(log) {
-  log = log || function() {};
-  await lstPlanilhaWorkbook(await getToken());   // confere já o acesso à planilha antiga
-  await lstIniciar(); await lstMapear();
-  if (!LISTS_CFG.teste && LISTS_TABELAS.every(function(t) { return LST.listas[t.tabela]; })) throw new Error('a migração já foi feita — as listas oficiais nunca são recopiadas');
-  const resumo = [], inicio = Date.now(), copiados = {};
-  const ordem = LISTS_TABELAS.filter(function(t) { return !t.largo; }).concat(LISTS_TABELAS.filter(function(t) { return t.largo; }));
-  LST.migrando = true;
-  try {
-  for (const t of ordem) {
-    log(lstNomeLista(t) + ': lendo a planilha…', true);
-    const pl = await lstLerPlanilha(t);
-    if (LST.listas[t.tabela]) { log(lstNomeLista(t) + ': apagando a cópia anterior…'); await lstG('DELETE', lstSite() + '/lists/' + LST.listas[t.tabela]); delete LST.listas[t.tabela]; }
-    let cab, itens = null;
-    if (t.largo) {
-      itens = lstLinhasParaItens(t, pl.linhas);
-      const extras = {}; itens.forEach(function(it) { it.params.forEach(function(p) { extras[p] = 1; }); });
-      cab = lstCabecalhoLargo(t, Object.keys(extras));
-    } else cab = pl.nomes.length ? pl.nomes : (t.padrao || []);
-    log(lstNomeLista(t) + ': criando a lista (' + cab.length + ' colunas)…');
-    await lstCriarLista(t, cab);
-    const tc = Date.now();
-    let campos;
-    try {
-    const c = await lstColunas(t.tabela, true);
-    campos = t.largo
-      ? itens.map(function(it) { return lstCamposItem(c, it.campos, it.campos.id_sessao || it.campos.data); })
-      : pl.linhas.map(function(v) { const o = {}; c.ordem.forEach(function(h, i) { o[h] = v[i]; }); return lstCamposItem(c, o, v[0]); });
-    for (let i = 0; i < campos.length; i += 200) {
-      await lstIncluirCampos(t.tabela, campos.slice(i, i + 200));
-      log(lstNomeLista(t) + ': copiando ' + Math.min(i + 200, campos.length) + ' de ' + campos.length + (t.largo ? ' registros' : ' itens') + '…');
-    }
-    } catch (e) {
-      // cópia desta lista não terminou: apaga a lista, para nunca ficar uma lista incompleta passando por completa
-      try { await lstG('DELETE', lstSite() + '/lists/' + LST.listas[t.tabela]); } catch (e2) {}
-      delete LST.listas[t.tabela]; throw e;
-    }
-    copiados[t.tabela] = pl.linhas.length;
-    const txt = t.largo ? pl.linhas.length + ' linhas da planilha → ' + campos.length + ' registros' : campos.length + ' itens';
-    log(lstNomeLista(t) + ': ' + txt + ' (' + Math.round((Date.now() - tc) / 1000) + ' s).');
-    resumo.push({ lista: lstNomeLista(t), linhas: pl.linhas.length, itens: campos.length, ms: Date.now() - tc });
-  }
-  // registros feitos na planilha (por outro aparelho) enquanto a cópia rodava: entram no fim
-  for (const t of ordem.filter(function(x) { return x.largo; })) {
-    const pl2 = await lstLerPlanilha(t), novos = pl2.linhas.slice(copiados[t.tabela] || 0);
-    if (novos.length) { await lstAdicionar(t.tabela, novos); log(lstNomeLista(t) + ': + ' + novos.length + ' linha(s) gravadas na planilha durante a cópia também foram copiadas.', true); }
-  }
-  } finally { LST.migrando = false; }
-  LST.colunas = {}; LST.itens = {};
-  return { resumo: resumo, ms: Date.now() - inicio };
-}
-
-/* ---- comparação planilha x listas (tabela por tabela, linha por linha, parâmetro por parâmetro) ---- */
-async function lstComparar(log) {
-  log = log || function() {};
-  await lstIniciar(); await lstMapear(); LST.itens = {}; LST.colunas = {};
-  const out = [];
-  for (const t of LISTS_TABELAS) {
-    log(lstNomeLista(t) + ': lendo planilha e lista…', true);
-    const pl = await lstLerPlanilha(t);
-    const r = { lista: lstNomeLista(t), tabela: t.tabela, largo: !!t.largo, existe: !!LST.listas[t.tabela], planilha: pl.linhas.length, msPlanilha: pl.ms };
-    if (!r.existe) { r.status = 'sem lista'; out.push(r); continue; }
-    const ini = Date.now(), ls = await lstLinhas(t.tabela, '');
-    r.msLista = Date.now() - ini; r.lista_linhas = ls.length; r.itens = (LST.leituras[t.tabela] || {}).itens;
-    const nomes = t.largo ? t.cols() : pl.nomes, n = Math.min(pl.linhas.length, ls.length);
-    r.iguais = 0; r.diferentes = 0; r.diffs = []; r.porParametro = {};
-    const ip = nomes.indexOf('parametro');
-    for (let i = 0; i < n; i++) {
-      const a = pl.linhas[i], b = ls[i]; let igual = true;
-      for (let k = 0; k < Math.max(a.length, b.length); k++) {
-        if ((a[k] || '') !== (b[k] || '')) { igual = false; if (r.diffs.length < 30) r.diffs.push({ linha: i + 2, coluna: nomes[k] || ('col ' + (k + 1)), planilha: a[k] || '', lista: b[k] || '' }); }
-      }
-      if (igual) r.iguais++; else r.diferentes++;
-      if (ip > -1) { const p = a[ip] || '(sem nome)', pp = r.porParametro[p] = r.porParametro[p] || { linhas: 0, iguais: 0 }; pp.linhas++; if (igual) pp.iguais++; }
-    }
-    r.soPlanilha = Math.max(0, pl.linhas.length - n); r.soLista = Math.max(0, ls.length - n);
-    r.status = r.diferentes ? 'diferente' : 'igual';
-    out.push(r);
-  }
-  return out;
-}
-
-/* ---- tela "Base de teste (Lists)": situação das listas, cópia da planilha e comparação ---- */
-function lstEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-function lstSeg(ms) { return ms == null ? '—' : (ms / 1000).toFixed(1).replace('.', ',') + ' s'; }
-function lstNum(n) { return n == null ? '—' : Number(n).toLocaleString('pt-BR'); }
-function lstAvisarFaltando() {
-  if (!LISTS_CFG.teste) {   // migração já feita: lista faltando = conta sem acesso (ou lista com permissão própria)
-    mostrarToast(MSG_SEM_ACESSO_LISTAS, true);
-    return;
-  }
-  const msg = 'A base de teste (listas "' + LISTS_CFG.prefixo + '…") ainda não foi preparada. No computador, use "Copiar dados da planilha".';
-  if (typeof modoOperacao === 'function' && modoOperacao()) { mostrarToast(msg, true); return; }
-  if (typeof mudarPagina === 'function') mudarPagina('listasTeste');
-  mostrarToast(msg, true);
-}
-async function lstRenderStatus() {
-  const el = document.getElementById('lstStatus'); if (!el) return;
-  const bCop = document.getElementById('lstBtnCopiar');
-  try { await lstIniciar(); await lstMapear(); } catch (e) { el.innerHTML = '<p class="note" style="color:var(--danger)">Não consegui acessar o site das listas: ' + lstEsc(e.message) + '</p>'; return; }
-  el.innerHTML = '<div class="widetablewrap" style="max-height:none"><table class="datatable"><thead><tr><th>Lista</th><th>Situação</th><th>Formato</th><th>Itens</th><th>Linhas (como o app vê)</th><th>Última leitura</th></tr></thead><tbody>' +
-    LISTS_TABELAS.map(function(t) {
-      const l = LST.leituras[t.tabela], ok = !!LST.listas[t.tabela];
-      return '<tr><td><b>' + lstEsc(lstNomeLista(t)) + '</b></td><td>' + (ok ? '<span class="critpill sim">criada</span>' : '<span class="critpill nao">não existe</span>') + '</td>' +
-        '<td>' + (t.largo ? '1 item por registro · parâmetros em colunas' : '1 item por linha') + '</td>' +
-        '<td>' + (l ? lstNum(l.itens) : '—') + '</td><td>' + (l ? lstNum(l.linhas) : '—') + '</td><td>' + (l ? lstSeg(l.ms) : '—') + '</td></tr>';
-    }).join('') + '</tbody></table></div>' +
-    (!LISTS_CFG.teste && LISTS_TABELAS.every(function(t) { return LST.listas[t.tabela]; }) ? '<p class="note" style="color:var(--ok);font-weight:600">Migração concluída: o app usa as listas "' + lstEsc(LISTS_CFG.prefixo) + '…". A planilha é só cópia de segurança.</p>' : '') +
-    (!LISTS_CFG.teste && LISTS_TABELAS.some(function(t) { return !LST.listas[t.tabela]; }) ? '<p class="note" style="color:var(--warn);font-weight:600">Migração pendente: enquanto isso, o app continua usando a planilha normalmente.</p>' : '') +
-    (LST.problemas.length ? '<p class="note" style="color:var(--warn)">' + LST.problemas.map(lstEsc).join('<br>') + '</p>' : '');
-  if (bCop && !LISTS_CFG.teste) bCop.hidden = LISTS_TABELAS.every(function(t) { return LST.listas[t.tabela]; });
-}
-function lstLogger() {
-  const el = document.getElementById('lstLog'); el.hidden = false; el.textContent = '';
-  return function(txt, novo) {
-    const l = el.textContent ? el.textContent.split('\n') : [];
-    if (novo || !l.length) l.push(txt); else l[l.length - 1] = txt;
-    el.textContent = l.join('\n'); el.scrollTop = el.scrollHeight;
-  };
-}
-let lstConfirmarCopia = 0;
-async function lstUiCopiar() {
-  const btn = document.getElementById('lstBtnCopiar');
-  if (!LISTS_CFG.teste) {
-    await lstMapear();
-    if (LISTS_TABELAS.every(function(t) { return LST.listas[t.tabela]; })) { mostrarToast('A migração já foi concluída — os dados já estão nas listas.'); lstRenderStatus(); return; }
-    if (Date.now() - lstConfirmarCopia > 8000) {
-      lstConfirmarCopia = Date.now(); btn.textContent = 'Confirmar: migrar agora';
-      setTimeout(function() { if (Date.now() - lstConfirmarCopia >= 8000) btn.textContent = 'Copiar dados da planilha (migrar)'; }, 8100);
-      mostrarToast('Clique de novo em até 8 s para começar. Leva alguns minutos — não feche a página.');
-      return;
-    }
-  }
-  const existem = LISTS_TABELAS.some(function(t) { return LST.listas[t.tabela]; });
-  if (existem && Date.now() - lstConfirmarCopia > 6000) {
-    lstConfirmarCopia = Date.now();
-    btn.textContent = 'Confirmar: apagar o teste e copiar de novo';
-    setTimeout(function() { if (Date.now() - lstConfirmarCopia >= 6000) btn.textContent = 'Copiar dados da planilha'; }, 6100);
-    mostrarToast('As listas de teste já existem. Clique de novo em até 6 s para apagá-las e copiar a planilha outra vez.');
-    return;
-  }
-  lstConfirmarCopia = 0;
-  const log = lstLogger(), bC = document.getElementById('lstBtnComparar');
-  btn.disabled = true; bC.disabled = true; btn.textContent = 'Copiando…';
-  try {
-    const r = await lstCopiarDaPlanilha(log);
-    const seg = Math.round(r.ms / 1000);
-    log('Pronto em ' + (seg >= 60 ? Math.floor(seg / 60) + ' min ' + (seg % 60) + ' s' : seg + ' s') + '. Agora use "Comparar com a planilha" e depois recarregue a página (F5)' + (LISTS_CFG.teste ? ' para usar a base de teste.' : '. A partir de agora o app usa as listas; a planilha fica como cópia de segurança.'), true);
-    mostrarToast(LISTS_CFG.teste ? 'Base de teste pronta.' : 'Migração concluída.');
-  } catch (e) {
-    log('ERRO: ' + e.message + (e.status === 403 || e.status === 401 ? ' (sem permissão para criar listas neste site)' : ''), true);
-    mostrarToast('Erro ao copiar: ' + e.message, true);
-  } finally { btn.disabled = false; bC.disabled = false; btn.textContent = LISTS_CFG.teste ? 'Copiar dados da planilha' : 'Copiar dados da planilha (migrar)'; lstRenderStatus(); }
-}
-async function lstUiComparar() {
-  const log = lstLogger(), btn = document.getElementById('lstBtnComparar'), bC = document.getElementById('lstBtnCopiar');
-  btn.disabled = true; bC.disabled = true;
-  const rel = document.getElementById('lstRelatorio'); rel.innerHTML = '';
-  try {
-    const res = await lstComparar(log);
-    log('Comparação concluída.', true);
-    window.__lstUltimaComparacao = res;
-    rel.innerHTML = lstHtmlRelatorio(res);
-  } catch (e) {
-    log('ERRO: ' + e.message, true); mostrarToast('Erro ao comparar: ' + e.message, true);
-  } finally { btn.disabled = false; bC.disabled = false; lstRenderStatus(); }
-}
-function lstHtmlRelatorio(res) {
-  const totalDif = res.reduce(function(s, r) { return s + (r.diferentes || 0); }, 0);
-  const semLista = res.filter(function(r) { return !r.existe; }).length;
-  let h = '<div class="card"><div class="sectiontitle" style="margin-top:0">Resultado da comparação</div>' +
-    (semLista ? '<p class="note" style="color:var(--danger)">' + semLista + ' lista(s) ainda não existe(m). Use "Copiar dados da planilha".</p>'
-      : totalDif ? '<p style="color:var(--danger);font-weight:600;margin:0 0 10px">' + lstNum(totalDif) + ' linha(s) com diferença — veja os detalhes abaixo.</p>'
-      : '<p style="color:var(--ok);font-weight:600;margin:0 0 10px">Tudo igual: cada linha copiada é idêntica à da planilha, campo por campo.</p>') +
-    '<div class="widetablewrap" style="max-height:none"><table class="datatable"><thead><tr><th>Lista</th><th>Linhas na planilha</th><th>Itens na lista</th><th>Linhas na lista</th><th>Iguais</th><th>Diferentes</th><th>Só na planilha</th><th>' + (LISTS_CFG.teste ? 'Só no teste' : 'Só nas listas') + '</th><th>Leitura planilha</th><th>Leitura lista</th><th>Situação</th></tr></thead><tbody>' +
-    res.map(function(r) {
-      const st = !r.existe ? '<span class="critpill nao">sem lista</span>' : r.diferentes ? '<span class="critpill nao">diferente</span>' : '<span class="critpill sim">igual</span>';
-      return '<tr><td><b>' + lstEsc(r.lista) + '</b></td><td>' + lstNum(r.planilha) + '</td><td>' + lstNum(r.itens) + '</td><td>' + lstNum(r.lista_linhas) + '</td><td>' + lstNum(r.iguais) + '</td><td>' + lstNum(r.diferentes) + '</td><td>' + lstNum(r.soPlanilha) + '</td><td>' + lstNum(r.soLista) + '</td><td>' + lstSeg(r.msPlanilha) + '</td><td>' + lstSeg(r.msLista) + '</td><td>' + st + '</td></tr>';
-    }).join('') + '</tbody></table></div>' +
-    (LISTS_CFG.teste ? '<p class="note">"Só na planilha" = registros feitos no app oficial depois da cópia. "Só no teste" = registros feitos nesta versão de teste. Nenhum dos dois é erro. Se você já editou critérios ou listas de apoio na versão de teste, essas listas vão aparecer como diferentes da planilha — isso também é esperado (para comparar do zero, copie a planilha de novo).</p></div>'
-      : '<p class="note">"Só nas listas" = registros feitos depois da migração (normal: a planilha não recebe mais nada). Critérios e listas de apoio editados depois da migração também aparecem como diferentes da planilha — é esperado. "Só na planilha" logo depois da migração indicaria algum aparelho ainda com a página antiga aberta: recarregue-o (Ctrl+F5).</p></div>');
-  res.forEach(function(r) {
-    if (r.largo && r.existe && Object.keys(r.porParametro || {}).length) {
-      const ps = Object.keys(r.porParametro);
-      h += '<details class="card" style="padding:14px 18px"><summary style="cursor:pointer;font-weight:600">' + lstEsc(r.lista) + ' — parâmetro por parâmetro (' + ps.length + ')</summary>' +
-        '<div class="widetablewrap" style="max-height:420px;margin-top:10px"><table class="datatable"><thead><tr><th>Parâmetro</th><th>Linhas</th><th>Iguais</th><th>Situação</th></tr></thead><tbody>' +
-        ps.map(function(p) { const x = r.porParametro[p]; return '<tr><td>' + lstEsc(p) + '</td><td>' + lstNum(x.linhas) + '</td><td>' + lstNum(x.iguais) + '</td><td>' + (x.linhas === x.iguais ? '<span class="critpill sim">igual</span>' : '<span class="critpill nao">' + lstNum(x.linhas - x.iguais) + ' diferente(s)</span>') + '</td></tr>'; }).join('') +
-        '</tbody></table></div></details>';
-    }
-    if (r.diffs && r.diffs.length) {
-      h += '<div class="card"><div class="sectiontitle" style="margin-top:0;color:var(--danger)">' + lstEsc(r.lista) + ' — primeiras diferenças</div><div class="widetablewrap" style="max-height:360px"><table class="datatable"><thead><tr><th>Linha da planilha</th><th>Coluna</th><th>Planilha</th><th>Lista</th></tr></thead><tbody>' +
-        r.diffs.map(function(d) { return '<tr><td>' + d.linha + '</td><td>' + lstEsc(d.coluna) + '</td><td>' + lstEsc(d.planilha) + '</td><td>' + lstEsc(d.lista) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
-    }
-  });
-  return h;
-}
+/* ---- lista faltando (a migração da planilha foi concluída em 30/11/2026; ferramenta retirada em 15/12/2026) ---- */
+function lstAvisarFaltando() { mostrarToast(MSG_SEM_ACESSO_LISTAS, true); }
 
 </script>
 <script>
@@ -2660,8 +2408,6 @@ const msalConfig = {
   cache: { cacheLocation: "localStorage" }
 };
 const graphScopes = ["Files.ReadWrite", "User.Read", "Sites.Manage.All"];
-// Link de compartilhamento da planilha "Controle de Processo - BlowPet.xlsx" (SharePoint/OneDrive).
-const LINK_PLANILHA_PADRAO = "https://blowpet2-my.sharepoint.com/:x:/g/personal/inspetor_qualidade_blowpet_com_br/IQDmQnijbPcDTY0p9dqG2ESpAd5D74uyEA8w9oWVNHuR9O0?e=F1ABfi";
 
 const COLS_INJ = ['id_sessao','data','hora','maquina','responsavel','gramatura','cor','resina','parametro','valor_medido','tolerancia_min_aplicada','tolerancia_max_aplicada','dentro_criterio','criado_em','justificativa'];
 
@@ -2911,7 +2657,7 @@ var registrosCarregados = null; // array de objetos {id_sessao,data,hora,maquina
 var PAGINAS_IDS = {
   dashboard:'pageDashboard', dadosCadastrados:'pageDadosCadastrados', criterios:'pageCriterios', iqr:'pageIqr', iqrSopro:'pageIqrSopro',
   dashboardSopro:'pageDashboardSopro', dadosCadastradosSopro:'pageDadosCadastradosSopro', criteriosSopro:'pageCriteriosSopro',
-  configuracoes:'pageConfiguracoes', listasTeste:'pageListasTeste', mapaMolde:'pageMapaMolde', mapaObsoleto:'pageMapaObsoleto'
+  configuracoes:'pageConfiguracoes', mapaMolde:'pageMapaMolde', mapaObsoleto:'pageMapaObsoleto'
 };
 
 // =============================================================================
@@ -2951,7 +2697,7 @@ var CRUMB_PAGINAS = {
   dashboard:['Check List - Injeção','Dashboard'], dadosCadastrados:['Check List - Injeção','Dados Cadastrados'], criterios:['Sistema','Critérios - Injetoras'],
   iqr:['Analítico','IQR / Intervalo Interquartil (Injeção)'], iqrSopro:['Analítico','IQR / Intervalo Interquartil (Sopro)'],
   dashboardSopro:['Check List - Sopro','Dashboard'], dadosCadastradosSopro:['Check List - Sopro','Dados Cadastrados'], criteriosSopro:['Sistema','Critérios - Sopro'],
-  configuracoes:['Sistema','Configurações'], listasTeste:['Sistema','Banco de Dados'], mapaMolde:['Molde - Injeção','Mapa do Molde'], mapaObsoleto:['Sistema','Mapa Obsoleto']
+  configuracoes:['Sistema','Configurações'], mapaMolde:['Molde - Injeção','Mapa do Molde'], mapaObsoleto:['Sistema','Mapa Obsoleto']
 };
 // "Sistema" fica recolhido; abre ao clicar ou quando a página aberta é dele.
 function navSistemaAbrir(abrir){
@@ -2993,7 +2739,6 @@ function mudarPagina(pagina){
   if (pagina === 'criteriosSopro') renderCriteriosSopro();
   if (pagina === 'iqr') iqrAbrirPagina();
   if (pagina === 'configuracoes') atualizarBotoesTema();
-  if (pagina === 'listasTeste') lstRenderStatus();
   if (pagina === 'mapaMolde') mmAbrirPagina();
   if (pagina === 'mapaObsoleto') mmObsAbrirPagina();
   atualizarFaixaSuperior(pagina);
@@ -11699,6 +11444,12 @@ function npAnalisar(v) {
   if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) return { valor: s, ambiguo: true, milhar: s.replace('.', ''), decimal: s.replace('.', ',').replace(/0+$/, '').replace(/,$/, '') };
   return { valor: s.replace('.', ',') };
 }
+// gravação dos critérios (lstCamposItem): mín./máx. com vírgula; ponto de milhar é recusado
+function npCriterio(v, campo) {
+  var a = npAnalisar(v);
+  if (a.ambiguo) { var e = new Error('o ' + (campo === 'valor_min' ? 'mínimo' : 'máximo') + ' "' + a.valor + '" parece ponto de milhar — escreva ' + a.milhar + ' ou ' + a.decimal); e.status = 400; throw e; }
+  return String(v === undefined || v === null ? '' : v).trim() === '' ? v : a.valor;
+}
 // gravação (lstAdicionar): padroniza valor e limites aplicados de cada linha dos registros
 function npLinhas(t, linhas) {
   if (!t || !t.largo) return linhas;
@@ -11800,18 +11551,19 @@ function npSinalSopro() {
 /* ---- administrador: padronizar registros antigos (Sistema > Configurações) ---- */
 var NP = { plano: null };
 var NP_TABS = [['TabelaRegistrosInjecao', 'Injeção'], ['TabelaRegistrosSopro', 'Sopro']];
+var NP_CRIT = [['TabelaTolerancias', 'Critérios Injeção'], ['TabelaTolerancias_Sopro', 'Critérios Sopro']];
 function npCardRender() {
   var el = document.getElementById('npCard'); if (!el) return;
   var adm = typeof regEhAdmin === 'function' && regEhAdmin();
   el.hidden = !adm; if (!adm) return;
-  if (!el.innerHTML) el.innerHTML = '<div class="sectiontitle">Padronizar números dos registros (administrador)</div>' +
-    '<p class="note" style="margin-top:0;">Troca o ponto decimal por vírgula nos registros já gravados (ex.: 0.15 → 0,15; 90.0 → 90,0), na Injeção e no Sopro. As contas (dentro/fora, Dashboard, IQR) não mudam — só a forma como os valores aparecem nas tabelas e PDFs. Valores que parecem ponto de milhar (ex.: 2.600) não são alterados: aparecem numa lista para você corrigir pelo ✎ do registro.</p>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-outline" id="npVerBt" onclick="npVerificar()">Verificar registros</button>' +
+  if (!el.innerHTML) el.innerHTML = '<div class="sectiontitle">Padronizar números dos registros e critérios (administrador)</div>' +
+    '<p class="note" style="margin-top:0;">Troca o ponto decimal por vírgula nos registros já gravados e nos limites (mín./máx.) dos critérios (ex.: 0.15 → 0,15; 90.0 → 90,0), na Injeção e no Sopro. As contas (dentro/fora, Dashboard, IQR) não mudam — só a forma como os valores aparecem nas tabelas e PDFs. Valores que parecem ponto de milhar (ex.: 2.600) não são alterados: aparecem numa lista para você corrigir pelo ✎ do registro.</p>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-outline" id="npVerBt" onclick="npVerificar()">Verificar registros e critérios</button>' +
     '<button type="button" class="btn btn-accent" id="npAplBt" onclick="npAplicar()" hidden>Padronizar</button></div><div class="np-res" id="npRes"></div>';
 }
 async function npVerificar() {
   var bt = document.getElementById('npVerBt'), res = document.getElementById('npRes');
-  bt.disabled = true; document.getElementById('npAplBt').hidden = true; res.innerHTML = '<div class="loading-row"><div class="spinner"></div> Lendo todos os registros…</div>';
+  bt.disabled = true; document.getElementById('npAplBt').hidden = true; res.innerHTML = '<div class="loading-row"><div class="spinner"></div> Lendo todos os registros e critérios…</div>';
   try {
     await lstIniciar();
     var plano = [], amb = [], resumo = [];
@@ -11837,11 +11589,28 @@ async function npVerificar() {
       });
       resumo.push('<b>' + NP_TABS[k][1] + ':</b> ' + nVal + ' valor(es) em ' + nReg + ' registro(s) de ' + itens.length);
     }
+    for (var q = 0; q < NP_CRIT.length; q++) {   // critérios: mínimo e máximo
+      var tc = NP_CRIT[q][0]; if (!LST.listas[tc]) continue;
+      lstInvalidar(tc);
+      var its = await lstItens(tc), cc = await lstColunas(tc), ixc = {}; cc.ordem.forEach(function(h, i) { ixc[h] = i; });
+      var nC = 0, nL = 0;
+      its.forEach(function(it) {
+        var v = function(h) { return ixc[h] === undefined ? '' : String(it.valores[ixc[h]] == null ? '' : it.valores[ixc[h]]); }, campos = {};
+        ['valor_min', 'valor_max'].forEach(function(h) {
+          var orig = v(h); if (!orig.trim()) return;
+          var a = npAnalisar(orig);
+          if (a.ambiguo) { amb.push([NP_CRIT[q][1], '—', '—', [v('maquina'), v('gramatura'), v('frasco'), v('volume'), v('cor'), v('resina')].filter(Boolean).join(' · '), v('parametro'), (h === 'valor_min' ? 'mín. ' : 'máx. ') + orig]); return; }
+          if (a.valor !== orig) { campos[h] = a.valor; nC++; }
+        });
+        if (Object.keys(campos).length) { nL++; plano.push({ tab: tc, crit: true, id: it.id, campos: campos }); }
+      });
+      resumo.push('<b>' + NP_CRIT[q][1] + ':</b> ' + nC + ' limite(s) em ' + nL + ' linha(s) de ' + its.length);
+    }
     NP.plano = plano;
     res.innerHTML = '<p>' + resumo.join(' · ') + '.</p>' + (plano.length ? '' : '<p>Nada para padronizar.</p>') +
-      (amb.length ? '<p><b>' + amb.length + ' valor(es) parecem ponto de milhar</b> e não serão alterados — corrija pelo ✎ em Dados Cadastrados:</p><table><thead><tr><th>Processo</th><th>Data</th><th>Hora</th><th>Máquina</th><th>Parâmetro</th><th>Valor</th></tr></thead><tbody>' +
+      (amb.length ? '<p><b>' + amb.length + ' valor(es) parecem ponto de milhar</b> e não serão alterados — corrija pelo ✎ em Dados Cadastrados (registros) ou em Critérios (limites):</p><table><thead><tr><th>Processo</th><th>Data</th><th>Hora</th><th>Máquina</th><th>Parâmetro</th><th>Valor</th></tr></thead><tbody>' +
         amb.slice(0, 50).map(function(r) { return '<tr>' + r.map(function(x) { return '<td>' + escHtml(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' + (amb.length > 50 ? '<p>… e mais ' + (amb.length - 50) + '.</p>' : '') : '');
-    var ap = document.getElementById('npAplBt'); ap.hidden = !plano.length; ap.textContent = 'Padronizar ' + plano.length + ' registro(s)';
+    var ap = document.getElementById('npAplBt'); ap.hidden = !plano.length; ap.textContent = 'Padronizar ' + plano.length + ' item(ns)';
   } catch (e) { res.innerHTML = '<p class="note" style="color:var(--danger)">Não consegui ler os registros: ' + escHtml((e && e.message) || e) + '</p>'; }
   finally { bt.disabled = false; }
 }
@@ -11855,15 +11624,17 @@ async function npAplicar() {
     for (var tab in porTab) {
       var c = await lstColunas(tab), reqs = [];
       porTab[tab].forEach(function(p) {
+        if (p.crit) { var b = lstCamposItem(c, p.campos, ''); delete b.Title; reqs.push({ method: 'PATCH', url: lstSite() + '/lists/' + LST.listas[tab] + '/items/' + p.id + '/fields', body: b }); return; }
         var g = lstLinhasParaItens(p.t, p.linhas); if (g.length !== 1) { pulados++; return; }
         reqs.push({ method: 'PATCH', url: lstSite() + '/lists/' + LST.listas[tab] + '/items/' + p.it.id + '/fields', body: lstCamposItem(c, g[0].campos, g[0].campos.id_sessao || g[0].campos.data) });
       });
       try { await lstExecutarLotes(reqs); feitos += reqs.length; } finally { lstInvalidar(tab); }
     }
     NP.plano = null; ap.hidden = true;
-    res.insertAdjacentHTML('beforeend', '<p><b>Pronto:</b> ' + feitos + ' registro(s) padronizado(s)' + (pulados ? ' · ' + pulados + ' pulado(s) (registro inconsistente)' : '') + '.</p>');
+    res.insertAdjacentHTML('beforeend', '<p><b>Pronto:</b> ' + feitos + ' item(ns) padronizado(s)' + (pulados ? ' · ' + pulados + ' pulado(s) (registro inconsistente)' : '') + '.</p>');
     mostrarToast('Registros padronizados: ' + feitos + '.');
     registrosCarregados = null; if (DSREG) DSREG.ts = 0; IQS_REGS = null;
+    try { var tk = await getToken(); await carregarTolerancias(tk); await carregarToleranciasSopro(tk); } catch (e) {}
   } catch (e) { mostrarToast('Falha ao padronizar: ' + ((e && e.message) || e) + ' — rode de novo para terminar.', true); }
   finally { ap.disabled = false; if (!ap.hidden) ap.textContent = 'Padronizar'; }
 }
