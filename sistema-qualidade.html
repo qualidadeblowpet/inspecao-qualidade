@@ -448,6 +448,18 @@ table.occ tr:hover td{background:var(--surface-2);}
 .photo-card{border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface-2);}
 .photo-card .lbl{display:flex; justify-content:space-between; align-items:center; padding:11px 13px; border-bottom:1px solid var(--border); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.3px;}
 .photo-ph{display:block; width:100%; height:auto;}
+.photo-ph.ampliar{cursor:zoom-in; transition:filter .15s;} .photo-ph.ampliar:hover{filter:brightness(1.06);}
+.visor{position:fixed; inset:0; z-index:400; background:rgba(6,8,12,.94); display:flex; flex-direction:column; color:#f2f4f8;}
+.visor.hidden{display:none;}
+.visor-top{display:flex; align-items:center; gap:10px; padding:max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); border-bottom:1px solid rgba(255,255,255,.1);}
+.visor-tit{flex:1; min-width:0;} .visor-tit b{display:block; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .visor-tit span{font-size:12px; color:#a9b1bf;}
+.visor .vbtn{display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 14px; border-radius:9px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#fff; font:inherit; font-size:13px; font-weight:600; cursor:pointer;}
+.visor .vbtn:hover{background:rgba(255,255,255,.14);} .visor .vbtn.pri{background:#157f99; border-color:#157f99;} .visor .vbtn:disabled{opacity:.5; cursor:default;}
+.visor .vbtn svg{width:16px; height:16px;}
+.visor-area{flex:1; min-height:0; overflow:auto; display:flex; align-items:center; justify-content:center; padding:16px;}
+.visor-area img{max-width:100%; max-height:100%; object-fit:contain; cursor:zoom-in; display:block; box-shadow:0 10px 40px rgba(0,0,0,.5); background:#fff;}
+.visor-area.real{display:block;} .visor-area.real img{max-width:none; max-height:none; cursor:zoom-out; margin:auto;}
+.visor-rod{padding:8px 16px max(10px, env(safe-area-inset-bottom, 0px)); font-size:12px; color:#a9b1bf; text-align:center;}
 .photo-card .meta{padding:10px 13px 13px; font-size:11.5px; color:var(--fg-faint);}
 
 /* ---------- critério L/C/QA ---------- */
@@ -2025,7 +2037,7 @@ const COLS_NUM_QTD = ['Quantidade'];
 const COLS_NUM_MED = ['Viscosidade IV Blowpet (dl/g)','Viscosidade IV Laudo (dl/g)','Cor L (CIELAB)','Cor b (CIELAB)','Teor Acetaldeído AA (ppm)','Cristalinidade (% peso)','Densidade (g/cm³)','Ponto de Fusão (°C)'];
 // Botão de volta ao Portal da Qualidade: só aparece neste navegador se ele já abriu o portal
 try { if (localStorage.getItem('portalQualidadeUsado')) document.getElementById('btnPortal').classList.remove('hidden'); } catch (e) {}
-const VERSAO_SISTEMA = '11/12/2026 15:01';   // data/hora desta versão — atualizada a cada entrega
+const VERSAO_SISTEMA = '17/12/2026 09:20';   // data/hora desta versão — atualizada a cada entrega
 document.getElementById('versaoSistema').textContent = VERSAO_SISTEMA;
 const MAT_LABEL = {resina:'Resina PET', rotulo:'Rótulo', pigmento:'Pigmento', cinta:'Caixa de Preforma (Cinta)', tampa:'Caixa de Preforma (Tampa)'};
 const MAT_LABEL_PLANO = {resina:'Resina PET', rotulo:'Rótulo', pigmento:'Pigmento', cinta:'Caixa de Preforma (Cinta)', tampa:'Caixa de Preforma (Tampa)'};
@@ -4893,13 +4905,58 @@ function renderRotulosHomologados(){
     var emp = String(r['EMP'] || '').trim();
     var ativo = String(r['Status'] || 'Ativo').toLowerCase() !== 'inativo';
     return '<div class="photo-card"><div class="lbl"><span>'+escHtml(r['Nome do Modelo'])+'</span><span class="badge '+(ativo ? 'aprovado' : 'nd')+'">'+(ativo ? 'Ativo' : 'Inativo')+'</span></div>'+
-      (r['Arquivo da Foto'] ? ('<img class="photo-ph" data-foto="'+escHtml(r['Arquivo da Foto'])+'" alt="Foto de referência">') : '<div class="empty-note" style="padding:24px 12px;">Sem foto</div>')+
+      (r['Arquivo da Foto'] ? ('<img class="photo-ph ampliar" data-foto="'+escHtml(r['Arquivo da Foto'])+'" alt="Foto de referência" title="Clique para ampliar" onclick="abrirVisorRotulo(\''+escHtml(r['ID'])+'\')">') : '<div class="empty-note" style="padding:24px 12px;">Sem foto</div>')+
       '<div class="meta"><div><b>' + escHtml(rotuloVolumeTexto(volumeDoRotulo(r)) || '— mL') + '</b> · ' + escHtml(r['Cliente'] || 'cliente não informado') + '</div>' +
         '<div style="margin-top:3px;">' + (emp ? '<span class="ficha-ok"><svg><use href="#i-check"/></svg>' + escHtml(emp) + '</span>' : '<span class="ficha-no">sem EMP — sem critérios</span>') + '</div>' +
         '<div class="card-actions" style="margin-top:9px;"><button type="button" class="icon-btn" onclick="abrirModalRotulo(\''+escHtml(r['ID'])+'\')"><svg><use href="#i-pencil"/></svg> Editar</button>'+
         '<button type="button" class="icon-btn danger" onclick="excluirRotulo(\''+escHtml(r['ID'])+'\')"><svg><use href="#i-trash"/></svg> Excluir</button></div></div></div>';
   }).join('');
   carregarMiniaturas(el);
+}
+/* ---- visor da foto do rótulo: alta definição, zoom (clique) e baixar o arquivo original ---- */
+var visorArq = null;
+function visorEl(){
+  var v = document.getElementById('visorFoto'); if (v) return v;
+  v = document.createElement('div'); v.id = 'visorFoto'; v.className = 'visor hidden'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+  v.innerHTML = '<div class="visor-top"><div class="visor-tit"><b id="visorTit"></b><span id="visorSub"></span></div>' +
+    '<button type="button" class="vbtn" id="visorZoom" title="Alternar entre ajustar à tela e tamanho real">Tamanho real</button>' +
+    '<button type="button" class="vbtn pri" id="visorBaixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Baixar</button>' +
+    '<button type="button" class="vbtn" id="visorFechar" title="Fechar (Esc)">✕</button></div>' +
+    '<div class="visor-area" id="visorArea"><img id="visorImg" alt=""></div><div class="visor-rod" id="visorRod"></div>';
+  document.body.appendChild(v);
+  document.getElementById('visorFechar').onclick = fecharVisor;
+  document.getElementById('visorZoom').onclick = alternarZoomVisor;
+  document.getElementById('visorImg').onclick = alternarZoomVisor;
+  document.getElementById('visorArea').onclick = function(e){ if (e.target === this) fecharVisor(); };
+  document.getElementById('visorBaixar').onclick = baixarVisor;
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !v.classList.contains('hidden')) { e.stopPropagation(); fecharVisor(); } }, true);
+  return v;
+}
+function alternarZoomVisor(){ var a = document.getElementById('visorArea'), real = a.classList.toggle('real'); document.getElementById('visorZoom').textContent = real ? 'Ajustar à tela' : 'Tamanho real'; }
+function fecharVisor(){ var v = document.getElementById('visorFoto'); if (v) v.classList.add('hidden'); document.body.style.overflow = ''; }
+async function abrirVisorRotulo(id){
+  var r = DATA.rotulosHomologados.find(function(x){ return String(x['ID']) === String(id); }); if (!r || !r['Arquivo da Foto']) return;
+  var v = visorEl(), img = document.getElementById('visorImg'), rod = document.getElementById('visorRod'), btn = document.getElementById('visorBaixar'), link = r['Arquivo da Foto'];
+  var vol = rotuloVolumeTexto(volumeDoRotulo(r));
+  visorArq = { link: link, nome: nomeArquivoSeguro('Rotulo ' + (r['Nome do Modelo'] || '') + (vol ? ' ' + vol : '')), blob: null };
+  document.getElementById('visorTit').textContent = r['Nome do Modelo'] || 'Rótulo';
+  document.getElementById('visorSub').textContent = [vol, r['Cliente'], r['EMP']].filter(function(x){ return x; }).join(' · ');
+  document.getElementById('visorArea').classList.remove('real'); document.getElementById('visorZoom').textContent = 'Tamanho real';
+  img.removeAttribute('src'); btn.disabled = true; rod.textContent = 'Carregando a imagem em alta definição…';
+  v.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  urlMiniatura(link).then(function(u){ if (u && visorArq && visorArq.link === link && !img.src) img.src = u; });   // mostra a miniatura enquanto o original baixa
+  try {
+    var arq = await baixarArquivoLink(link); if (!visorArq || visorArq.link !== link) return;
+    visorArq.blob = arq.blob; visorArq.nome += '.' + extensaoDe(arq.blob.type, arq.nome); btn.disabled = false;
+    if (/^image\/(jpeg|png|webp|gif|bmp|svg)/i.test(arq.blob.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(arq.nome)) {
+      var u = URL.createObjectURL(arq.blob); img.onload = function(){ rod.textContent = img.naturalWidth + ' × ' + img.naturalHeight + ' px · ' + (arq.blob.size < 1048576 ? Math.max(1, Math.round(arq.blob.size / 1024)) + ' KB' : (arq.blob.size / 1048576).toFixed(1).replace('.', ',') + ' MB') + ' · clique na imagem para ver no tamanho real'; }; img.src = u;
+    } else rod.textContent = 'Este formato não abre no navegador; use "Baixar" para ver o arquivo original.';
+  } catch (e) { rod.textContent = 'Não consegui baixar o original (' + e.message + '). A imagem mostrada é a miniatura.'; }
+}
+function baixarVisor(){
+  if (!visorArq || !visorArq.blob) return;
+  var a = document.createElement('a'), u = URL.createObjectURL(visorArq.blob); a.href = u; a.download = visorArq.nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);
 }
 var rotuloEditando = null;
 function abrirModalRotulo(id){
