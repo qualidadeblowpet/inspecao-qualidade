@@ -1272,6 +1272,21 @@ body.ed-aberto .ed-drawer { display: flex; animation: ivEntra .18s ease-out; }
 .ed-senhas button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
 .so-dono { display: none; }
 body.e-dono .so-dono { display: block; }
+
+/* ---------- Análise Estatística: filtro pelo Pareto ---------- */
+#aeParetoChart svg .bar-hit { cursor: pointer; transition: opacity .15s; }
+#aeParetoChart svg .bar-hit:hover { opacity: .8; }
+#aeParetoChart svg .bar-off { opacity: .28; }
+#aeParetoChart svg .bar-sel { stroke: var(--text); stroke-width: 1.5; }
+#aeParetoChart svg { cursor: default; }
+.ae-pareto-filtro { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--blue); background: var(--surface); font-size: 13px; }
+.ae-pareto-filtro.hidden { display: none; }
+.ae-pareto-filtro .pf-ic { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+.ae-pareto-filtro b { font-weight: 650; }
+.ae-pareto-filtro button { margin-left: auto; font: inherit; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.ae-pdf-aguarde { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; }
+.ae-pdf-aguarde > div { background: var(--surface); color: var(--text); border-radius: 12px; padding: 18px 22px; font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+body.ae-gerando-pdf #pageAnaliseEstatistica .card-sub { display: none; }
 </style>
 
 <style>
@@ -1540,6 +1555,7 @@ table.occ-table tr:hover td { background: var(--surface-2); }
       <div class="sq-crumb" id="sqCrumb"><b>Dashboard</b></div>
       <span class="sq-conn"><span id="statusDot" class="status-dot"></span><span id="statusText">verificando…</span></span>
       <button class="sq-btn hidden" id="sqLimpar" onclick="limparFiltrosTopo()" title="Limpar os filtros da tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/><path d="M16 15l5 5M21 15l-5 5"/></svg><span class="sq-hide-sm">Limpar filtros</span></button>
+      <button class="sq-btn hidden" id="sqPdfAE" onclick="aeExportarPDF()" title="Gerar um relatório em PDF desta análise, com os filtros aplicados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9 15l3 3 3-3"/></svg><span class="sq-hide-sm">Exportar PDF</span></button>
       <button class="sq-btn sq-btn-acc btn-atualizar-dados" id="sqCarregar" onclick="carregarDados(true)" title="Buscar as inspeções mais recentes (Injeção e Sopro)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="sq-hide-sm">Carregar dados</span></button>
       <button class="sq-btn" id="sqAtualizar" onclick="atualizarTudoTopo()" title="Atualizar tudo: listas de apoio, cavidades, modelos de molde e inspeções"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span class="sq-hide-sm">Atualizar</span></button>
     </header>
@@ -1884,6 +1900,7 @@ table.occ-table tr:hover td { background: var(--surface-2); }
         <button class="filter-clear" onclick="aeLimparFiltros()">Limpar filtros</button>
       </div>
 
+      <div class="ae-pareto-filtro hidden" id="aeParetoFiltro"></div>
       <div class="kpi-row">
         <div class="kpi"><div class="label">Desvios no período</div><div class="num" id="aeKpiTotal">–</div></div>
         <div class="kpi"><div class="label">Desvios graves</div><div class="num danger" id="aeKpiGraves">–</div><div class="sub" id="aeKpiGravesSub"></div></div>
@@ -1909,7 +1926,7 @@ table.occ-table tr:hover td { background: var(--surface-2); }
       <div class="ae-row-2">
         <div class="card">
           <div class="card-head">
-            <div><h3>Diagrama de Pareto — defeitos</h3><p class="card-sub">Barras mostram o % que cada defeito representa do total; a linha mostra o % acumulado. A linha tracejada em 80% ajuda a ver quantos defeitos concentram a maior parte dos desvios.</p></div>
+            <div><h3>Diagrama de Pareto — defeitos</h3><p class="card-sub">Clique numa coluna para ver só aquele defeito em todos os gráficos e no mapa de calor; clique fora das colunas para voltar. Barras mostram o % que cada defeito representa do total; a linha mostra o % acumulado. A linha tracejada em 80% ajuda a ver quantos defeitos concentram a maior parte dos desvios.</p></div>
           </div>
           <div id="aeParetoChart"></div>
           <div class="legend-row">
@@ -2186,7 +2203,7 @@ const LOGO_BLOWPET_BRANCO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAA
 const LOGO_BP_SIMBOLO = 'data:image/png;base64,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';
 const LOGO_PDF_PROP = 300 / 238; // largura/altura do logo
 function aplicarLogos() { const m = { preto: LOGO_BLOWPET_PRETO, branco: LOGO_BLOWPET_BRANCO, simbolo: LOGO_BP_SIMBOLO }; document.querySelectorAll('img[data-logo]').forEach(function(i) { if (!i.getAttribute('src')) i.src = m[i.dataset.logo]; }); }
-const ULTIMA_ATUALIZACAO_SISTEMA = '21/12/2026 09:44';
+const ULTIMA_ATUALIZACAO_SISTEMA = '21/12/2026 10:05';
 
 const CABECALHO_INJECAO = ['id_sessao','data','hora_inicio','hora_fim','equipamento','responsavel','operador_principal','cor','gramatura','resina','defeito','cavidade','criticidade','operador_ciente','status_correcao','observacao','foto_url','criado_em','organizacao_linha_produtiva','tonalidade_preforma','alinhamento_etiqueta_caixa','temperatura_gate_min','temperatura_gate_max','temperatura_corpo_min','temperatura_corpo_max','op','numero_caixa','cavidade_todas','face_injetora','vibrador_preforma','foto_vibrador_url','editado_em','editado_por','historico_edicao'];
 const CABECALHO_SOPRO = ['id_sessao','data','hora_inicio','hora_fim','equipamento','responsavel','cor','ml','tipo_frasco','defeito','criticidade','status_correcao','observacao','foto_url','criado_em','condicao_fechamento_saco','alinhamento_paletes','organizacao_linha_produtiva','produto_rotulado','condicao_rotulo','teste_producao','num_postos_molde','peso_1','peso_2','peso_3','peso_4','altura_1','altura_2','altura_3','altura_4','gramatura_preforma','fornecedor_preforma','lote_caixa','numero_caixa','caixa_vermelha','motivo_caixa_vermelha','operador','editado_em','editado_por','historico_edicao'];
@@ -2318,6 +2335,7 @@ async function atualizarTudoTopo() {
 function limparFiltrosTopo() { if (paginaAtual === 'ocorrenciaInjecao') limparFiltrosOcorrenciaInjecao(); else if (paginaAtual === 'ocorrenciaSopro') limparFiltrosOcorrenciaSopro(); }
 function atualizarCrumb(p) { const bc = document.getElementById('sqCarregar'); if (bc) bc.classList.toggle('hidden', SQ_COM_DADOS.indexOf(p) < 0);
   const bl = document.getElementById('sqLimpar'); if (bl) bl.classList.toggle('hidden', p !== 'ocorrenciaInjecao' && p !== 'ocorrenciaSopro');
+  const bpdf = document.getElementById('sqPdfAE'); if (bpdf) bpdf.classList.toggle('hidden', p !== 'analiseEstatistica');
  const c = SQ_CRUMB[p], el = document.getElementById('sqCrumb'); if (!c || !el) return; el.innerHTML = (c[0] ? c[0] + ' / ' : '') + '<b>' + c[1] + '</b>'; }
 function setPage(p) {
   paginaAtual = p;
@@ -8717,7 +8735,10 @@ function aeLinhasBase() {
   if (proc.length === 1 && proc[0] === 'sopro') return dadosCache.sopro.slice();
   return dadosCache.injecao.concat(dadosCache.sopro);
 }
-function aeAplicarFiltrosComuns(linhas) {
+// Defeito escolhido no Pareto: { nome: 'Rebarba na Rosca', defeitos: ['Rebarba na Rosca'] } — para a coluna
+// "Outros", defeitos traz todos os defeitos agrupados nela. null = sem filtro do Pareto.
+let aeParetoSel = null, aeParetoUltimo = [];
+function aeAplicarFiltrosComuns(linhas, semPareto) {
   linhas = linhas.filter(function(l){ return l.defeito; });
   const dataIni = document.getElementById('aeDataInicio').value;
   const dataFim = document.getElementById('aeDataFim').value;
@@ -8739,6 +8760,8 @@ function aeAplicarFiltrosComuns(linhas) {
   if (cor.length) linhas = linhas.filter(function(l){ return cor.indexOf(l.cor) > -1; });
   const resina = msValores('aeResina');
   if (resina.length) linhas = linhas.filter(function(l){ return resina.indexOf(l.resina) > -1; });
+  // defeito escolhido clicando numa coluna do Pareto (vale para todos os gráficos e o mapa de calor)
+  if (aeParetoSel && !semPareto) linhas = linhas.filter(function(l){ return aeParetoSel.defeitos.indexOf(l.defeito) > -1; });
   return linhas;
 }
 function aeLinhasFiltradas() { return aeAplicarFiltrosComuns(aeLinhasBase()); }
@@ -8786,9 +8809,22 @@ function aeParetoDados(linhas) {
   const entradas = Object.entries(contagem).sort(function(a,b){ return b[1]-a[1]; });
   const top = entradas.slice(0, 8);
   const outros = entradas.slice(8).reduce(function(s,e){ return s + e[1]; }, 0);
-  const dados = top.map(function(e){ return { nome: e[0], qtd: e[1] }; });
-  if (outros > 0) dados.push({ nome: 'Outros', qtd: outros });
+  const dados = top.map(function(e){ return { nome: e[0], qtd: e[1], defeitos: [e[0]] }; });
+  if (outros > 0) dados.push({ nome: 'Outros', qtd: outros, defeitos: entradas.slice(8).map(function(e){ return e[0]; }) });
   return dados;
+}
+function aeParetoClicar(i) {
+  const d = aeParetoUltimo[i]; if (!d) return;
+  aeParetoSel = (aeParetoSel && aeParetoSel.nome === d.nome) ? null : { nome: d.nome, defeitos: d.defeitos.slice() };
+  aeAtualizar();
+}
+function aeParetoLimpar() { if (!aeParetoSel) return; aeParetoSel = null; aeAtualizar(); }
+function aeParetoAviso() {
+  const el = document.getElementById('aeParetoFiltro'); if (!el) return;
+  if (!aeParetoSel) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+  const extra = aeParetoSel.nome === 'Outros' ? ' (' + aeParetoSel.defeitos.length + ' defeitos)' : '';
+  el.innerHTML = '<span class="pf-ic"></span><span>Mostrando só o defeito <b>' + escaparHtmlFoto(aeParetoSel.nome) + '</b>' + extra + ' em todos os gráficos e no mapa de calor (escolhido no Pareto).</span><button type="button" onclick="aeParetoLimpar()">Mostrar todos os defeitos ✕</button>';
+  el.classList.remove('hidden');
 }
 function aeCriticidadeTotal(linhas) {
   const out = { leve: 0, medio: 0, grave: 0 };
@@ -8918,8 +8954,11 @@ function aeRenderPareto(dados) {
     const bx = cx - barW / 2;
     const by = y(d.pct);
     const bh = (M.top + plotH) - by;
-    svg += '<rect class="bar-hit" x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="3" fill="var(--blue)">' +
-      '<title>' + d.nome + ' — ' + d.qtd + ' ocorrências (' + d.pct.toFixed(1) + '% do total)</title></rect>';
+    const sel = aeParetoSel ? (aeParetoSel.nome === d.nome ? ' bar-sel' : ' bar-off') : '';
+    svg += '<rect class="bar-hit' + sel + '" data-i="' + i + '" x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="3" fill="var(--blue)">' +
+      '<title>' + d.nome + ' — ' + d.qtd + ' ocorrências (' + d.pct.toFixed(1) + '% do total) · clique para filtrar</title></rect>';
+    // área de clique mais fácil (coluna inteira, invisível) sobre a barra
+    svg += '<rect class="bar-hit bar-zona" data-i="' + i + '" x="' + bx + '" y="' + M.top + '" width="' + barW + '" height="' + plotH + '" fill="transparent"><title>' + d.nome + ' · clique para filtrar</title></rect>';
     svg += '<text class="axis-label-x" x="' + cx + '" y="' + (M.top + plotH + 14) + '" text-anchor="end" transform="rotate(-32 ' + cx + ' ' + (M.top + plotH + 14) + ')">' + d.nome + '</text>';
   });
   const pts = linhas.map(function(d, i) { return [M.left + bandW * i + bandW / 2, y(d.acumulado)]; });
@@ -8930,6 +8969,12 @@ function aeRenderPareto(dados) {
   svg += '<line class="axis-line" x1="' + M.left + '" y1="' + (M.top + plotH) + '" x2="' + (W - M.right) + '" y2="' + (M.top + plotH) + '"/>';
   svg += '</svg>';
   container.innerHTML = svg;
+  aeParetoUltimo = linhas.map(function(d, i) { return { nome: d.nome, defeitos: dados[i].defeitos || [d.nome] }; });
+  container.onclick = function(e) {
+    const alvo = e.target.closest ? e.target.closest('.bar-hit') : null;
+    if (alvo) aeParetoClicar(parseInt(alvo.getAttribute('data-i'), 10));
+    else aeParetoLimpar();   // clique fora das colunas, dentro do gráfico: volta ao normal
+  };
 }
 
 function aeRenderDonut(crit) {
@@ -9188,7 +9233,7 @@ function aeRenderMold(molde, linhasInjecaoPreCalculadas) {
   });
 
   const defeitosSel = msValores('aeFiltroDefeito');
-  const descDefeito = defeitosSel.length ? defeitosSel.join(', ') : 'todos os defeitos (conforme filtro acima)';
+  const descDefeito = aeParetoSel ? (aeParetoSel.nome === 'Outros' ? 'Outros (' + aeParetoSel.defeitos.join(', ') + ')' : aeParetoSel.nome) + ' (escolhido no Pareto)' : defeitosSel.length ? defeitosSel.join(', ') : 'todos os defeitos (conforme filtro acima)';
   document.getElementById('aeMoldCaption').textContent = molde.nome + ' — ' + descDefeito + '. Passe o mouse sobre uma cavidade pra ver o número exato.';
   document.getElementById('aeHeatMaxLabel').textContent = 'alto (' + max + '+)';
   document.getElementById('aeMoldStatsText').textContent = cavidadesAtivas + ' ativas / ' + cavidadesIsoladas + ' isoladas (de ' + molde.total + ' no total)';
@@ -9348,12 +9393,16 @@ function aeLimparFiltros() {
     document.querySelectorAll('#' + id + 'Panel input').forEach(function(i){ i.checked = false; });
     msAtualizarResumo(id);
   });
+  aeParetoSel = null;
   aeAtualizar();
 }
 function aeAtualizar() {
   if (!dadosCache.injecao.length && !dadosCache.sopro.length) return;
   aePopularFiltrosEquipResp();
 
+  const linhasPareto = aeAplicarFiltrosComuns(aeLinhasBase(), true);
+  if (aeParetoSel && !linhasPareto.some(function(l){ return aeParetoSel.defeitos.indexOf(l.defeito) > -1; })) aeParetoSel = null;
+  aeParetoAviso();
   const linhas = aeLinhasFiltradas();
   const linhasInjecao = aeLinhasInjecaoFiltradas();
   const intervalo = aeIntervaloPeriodo(aeLinhasBase());
@@ -9378,7 +9427,7 @@ function aeAtualizar() {
   document.getElementById('aeTrendBadge').textContent = aeFormatarDataCurta(intervalo.ini) + ' – ' + aeFormatarDataCurta(intervalo.fim);
   aeRenderTrend(serie);
 
-  aeRenderPareto(aeParetoDados(linhas));
+  aeRenderPareto(aeParetoDados(linhasPareto));
   aeRenderDonut(crit);
   aeRenderMaquinaChart(maquinas);
 
@@ -9387,6 +9436,171 @@ function aeAtualizar() {
   aeRenderPerfil('aePerfilResina', aePerfilCampo(linhasInjecao, 'resina'));
 
   aeAtualizarMolde(linhasInjecao);
+}
+
+/* ---------------- Exportar PDF da Análise Estatística ----------------
+   Relatório A4 em pé: cabeçalho (logo, título, data e quem gerou), quadro com os filtros aplicados escritos
+   por extenso (não os campos da tela), indicadores e os gráficos da tela (capturados em tema claro).
+   O que estiver filtrado na tela, inclusive o defeito escolhido no Pareto, é o que vai para o PDF. */
+function aeRotulosFiltro(id, todos) {
+  const marc = Array.prototype.map.call(document.querySelectorAll('#' + id + 'Panel .ms-opt input:checked'), function(i) { return i.parentElement.textContent.trim(); });
+  return marc.length ? marc.join(', ') : todos;
+}
+function aeResumoFiltros(linhasBase) {
+  const iv = aeIntervaloPeriodo(linhasBase);
+  const hi = document.getElementById('aeHoraInicio').value, hf = document.getElementById('aeHoraFim').value;
+  const periodo = formatarDataBR(iv.ini) + (hi ? ' ' + hi : '') + ' a ' + formatarDataBR(iv.fim) + (hf ? ' ' + hf : '');
+  const f = [
+    ['Período', periodo],
+    ['Processo', aeRotulosFiltro('aeProcesso', 'Injeção e Sopro')],
+    ['Máquina', aeRotulosFiltro('aeEquipamento', 'Todas')],
+    ['Defeito', aeParetoSel ? aeParetoSel.nome + (aeParetoSel.nome === 'Outros' ? ' (' + aeParetoSel.defeitos.join(', ') + ')' : '') + ' — escolhido no Pareto' : aeRotulosFiltro('aeFiltroDefeito', 'Todos')],
+    ['Criticidade', aeRotulosFiltro('aeCriticidade', 'Todas')],
+    ['Gramatura', aeRotulosFiltro('aeGramatura', 'Todas')],
+    ['Cor', aeRotulosFiltro('aeCor', 'Todas')],
+    ['Resina', aeRotulosFiltro('aeResina', 'Todas')]
+  ];
+  return f;
+}
+// Copia as cores/fontes calculadas de cada elemento SVG para o próprio elemento (o html2canvas desenha o
+// SVG como imagem e não enxerga as classes nem as variáveis de cor da página).
+function aeFixarEstilosSvg(origem, copia) {
+  const o = origem.querySelectorAll('svg, svg *'), c = copia.querySelectorAll('svg, svg *');
+  const props = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity', 'fill-opacity', 'stroke-opacity', 'font-size', 'font-family', 'font-weight', 'letter-spacing'];
+  for (let i = 0; i < o.length && i < c.length; i++) {
+    const cs = getComputedStyle(o[i]);
+    props.forEach(function(p) { const v = cs.getPropertyValue(p); if (v && v !== 'normal') c[i].style.setProperty(p, v); });
+    if (o[i].tagName.toLowerCase() === 'svg') { const r = o[i].getBoundingClientRect(); c[i].setAttribute('width', r.width); c[i].setAttribute('height', r.height); }
+  }
+}
+async function aeCapturar(el) {
+  const id = 'aeCap' + Math.random().toString(36).slice(2);
+  el.setAttribute('data-cap', id);
+  try {
+    return await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true,
+      onclone: function(doc) { const c = doc.querySelector('[data-cap="' + id + '"]'); if (c) aeFixarEstilosSvg(el, c); } });
+  } finally { el.removeAttribute('data-cap'); }
+}
+async function aeExportarPDF() {
+  if (!dadosCache || (!dadosCache.injecao.length && !dadosCache.sopro.length)) { mostrarToast('Carregue os dados antes de exportar.', true); return; }
+  const aguarde = document.createElement('div'); aguarde.className = 'ae-pdf-aguarde'; aguarde.innerHTML = '<div>Gerando o PDF…</div>';
+  document.body.appendChild(aguarde);
+  const temaEscuro = !document.body.classList.contains('tema-claro');
+  try {
+    await garantirLibsPDF();
+    if (!window.jspdf || !window.html2canvas) throw new Error('a biblioteca de PDF não carregou (verifique a internet)');
+    // gráficos sempre no tema claro no papel
+    if (temaEscuro) alternarTema('claro', true);
+    document.body.classList.add('ae-gerando-pdf');
+    aeAtualizar();
+    await new Promise(function(r) { setTimeout(r, 250); });
+    const pag = document.getElementById('pageAnaliseEstatistica');
+    const blocos = [];
+    const add = function(el, titulo) { if (el && el.offsetParent !== null && el.getBoundingClientRect().height > 10) blocos.push({ el: el, titulo: titulo }); };
+    const cards = pag.querySelectorAll('#analiseEstatisticaConteudo > .card, #analiseEstatisticaConteudo > .ae-row-2');
+    cards.forEach(function(c) {
+      if (c.querySelector('#aeMoldBody') && document.getElementById('aeMoldBody').classList.contains('hidden')) return;   // sem mapa (mais de uma gramatura)
+      add(c);
+    });
+    const imgs = [];
+    for (const b of blocos) imgs.push(await aeCapturar(b.el));
+
+    // ---------- monta o PDF ----------
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    const W = 210, H = 297, M = 12, CW = W - 2 * M;
+    const AZUL = [21, 127, 153], CINZA = [91, 99, 114], ESCURO = [21, 24, 29], LINHA = [215, 219, 226], FUNDO = [242, 243, 245];
+    const agora = new Date(), p2 = function(n) { return String(n).padStart(2, '0'); };
+    const quando = p2(agora.getDate()) + '/' + p2(agora.getMonth() + 1) + '/' + agora.getFullYear() + ' ' + p2(agora.getHours()) + ':' + p2(agora.getMinutes());
+    const quem = (contaAtual && (contaAtual.name || contaAtual.username)) || '';
+    // cabeçalho da 1ª página
+    doc.setFillColor(184, 0, 0); doc.rect(0, 0, W, 3, 'F');
+    try { doc.addImage(LOGO_BP_SIMBOLO, 'PNG', M, 9, 20, 20 * 66 / 120); } catch (e) {}
+    doc.setTextColor.apply(doc, ESCURO); doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
+    doc.text('Relatório de Análise Estatística', M + 25, 15);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor.apply(doc, CINZA);
+    doc.text('Inspeção da Qualidade · Linhas de Injeção e Sopro · BlowPet', M + 25, 20.5);
+    doc.setFontSize(8.5); doc.text('Gerado em ' + quando, W - M, 13, { align: 'right' }); if (quem) doc.text('por ' + quem, W - M, 17.5, { align: 'right' });
+    doc.setDrawColor.apply(doc, LINHA); doc.setLineWidth(0.3); doc.line(M, 25, W - M, 25);
+    // filtros aplicados (em quadro, por extenso)
+    const filtros = aeResumoFiltros(aeLinhasBase());
+    let y = 30;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor.apply(doc, AZUL);
+    doc.text('FILTROS APLICADOS', M, y); y += 2.5;
+    const colW = CW / 2, linhasF = [];
+    filtros.forEach(function(f, k) {
+      const txt = doc.setFontSize(9) && doc.splitTextToSize(f[1], colW - 30);
+      linhasF.push({ rot: f[0], txt: txt, col: k % 2, h: Math.max(1, txt.length) * 4 + 2.2 });
+    });
+    const alturaLinhas = []; for (let k = 0; k < linhasF.length; k += 2) alturaLinhas.push(Math.max(linhasF[k].h, linhasF[k + 1] ? linhasF[k + 1].h : 0));
+    const altQuadro = alturaLinhas.reduce(function(s, a) { return s + a; }, 0) + 4;
+    doc.setFillColor.apply(doc, FUNDO); doc.roundedRect(M, y, CW, altQuadro, 2, 2, 'F');
+    let yy = y + 5;
+    alturaLinhas.forEach(function(ah, r) {
+      [0, 1].forEach(function(cIdx) {
+        const it = linhasF[r * 2 + cIdx]; if (!it) return;
+        const x = M + 4 + cIdx * colW;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor.apply(doc, CINZA); doc.text(it.rot.toUpperCase(), x, yy);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor.apply(doc, ESCURO); doc.text(it.txt, x + 24, yy);
+      });
+      yy += ah;
+    });
+    y += altQuadro + 5;
+    // indicadores
+    const kpis = [
+      ['Desvios no período', document.getElementById('aeKpiTotal').textContent, ''],
+      ['Desvios graves', document.getElementById('aeKpiGraves').textContent, document.getElementById('aeKpiGravesSub').textContent],
+      ['Defeito mais frequente', document.getElementById('aeKpiDefeito').textContent, document.getElementById('aeKpiDefeitoSub').textContent],
+      ['Máquina mais crítica', document.getElementById('aeKpiMaquina').textContent, document.getElementById('aeKpiMaquinaSub').textContent]
+    ];
+    const kw = (CW - 3 * 4) / 4;
+    kpis.forEach(function(k, j) {
+      const x = M + j * (kw + 4);
+      doc.setDrawColor.apply(doc, LINHA); doc.setFillColor(255, 255, 255); doc.roundedRect(x, y, kw, 20, 2, 2, 'FD');
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, CINZA); doc.text(k[0].toUpperCase(), x + 3, y + 5);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(j < 2 ? 15 : 10.5);
+      if (j === 1) doc.setTextColor(226, 88, 94); else doc.setTextColor.apply(doc, ESCURO);
+      doc.text(doc.splitTextToSize(String(k[1] || '–'), kw - 6)[0], x + 3, y + (j < 2 ? 12.5 : 11.5));
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, CINZA); if (k[2]) doc.text(String(k[2]), x + 3, y + 17);
+    });
+    y += 26;
+    // gráficos
+    let pagina = 1;
+    const novaPagina = function() {
+      doc.addPage(); pagina++;
+      doc.setFillColor(184, 0, 0); doc.rect(0, 0, W, 2, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor.apply(doc, ESCURO); doc.text('Relatório de Análise Estatística', M, 9);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor.apply(doc, CINZA); doc.text('Inspeção da Qualidade · BlowPet', W - M, 9, { align: 'right' });
+      doc.setDrawColor.apply(doc, LINHA); doc.line(M, 11.5, W - M, 11.5);
+      return 16;
+    };
+    imgs.forEach(function(cv) {
+      let w = CW, h = cv.height * w / cv.width;
+      const maxH = H - 2 * M - 10;
+      if (h > maxH) { h = maxH; w = cv.width * h / cv.height; }
+      if (y + h > H - M - 6) y = novaPagina();
+      doc.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', M + (CW - w) / 2, y, w, h);
+      y += h + 5;
+    });
+    // rodapé com página
+    const total = doc.getNumberOfPages();
+    for (let n = 1; n <= total; n++) {
+      doc.setPage(n); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, CINZA);
+      doc.text('Gerado pelo app Inspeção da Qualidade em ' + quando, M, H - 6);
+      doc.text('Página ' + n + ' de ' + total, W - M, H - 6, { align: 'right' });
+    }
+    const nomeArq = 'Analise_Estatistica_' + p2(agora.getDate()) + '-' + p2(agora.getMonth() + 1) + '-' + agora.getFullYear() + (aeParetoSel ? '_' + aeParetoSel.nome.replace(/[^A-Za-z0-9À-ú]+/g, '_') : '') + '.pdf';
+    window._aeUltimoPdf = doc;
+    doc.save(nomeArq);
+    mostrarToast('PDF gerado: ' + nomeArq);
+  } catch (e) {
+    console.error('PDF da Análise Estatística:', e);
+    mostrarToast('Não foi possível gerar o PDF: ' + ((e && e.message) || e), true);
+  } finally {
+    document.body.classList.remove('ae-gerando-pdf');
+    if (temaEscuro) alternarTema('escuro', true);
+    aeAtualizar();
+    aguarde.remove();
+  }
 }
 (function aeInit() {
   const filtrosMultiplos = document.querySelectorAll('#pageAnaliseEstatistica .ms-filter');
