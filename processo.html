@@ -1150,7 +1150,8 @@
       <button type="button" class="op-big inj" onclick="opAbrirProcesso('inj')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h10"/><path d="M12 7h6l4 5-4 5h-6z"/><path d="M5 9v6"/></svg></span><span class="op-bt"><b>Injetora</b><span>Registro do check list e últimos registros das injetoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 15/12/2026 09:55</span></div>
+      <button type="button" class="op-big ldr" onclick="ldrOpAbrir()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></svg></span><span class="op-bt"><b>Cadastro LDR</b><span>Nova medição do LDR do consumo de pigmento</span></span><span class="op-chev">›</span></button>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 22/12/2026 15:09</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1162,6 +1163,10 @@
         <p class="note" style="margin:0">Toque numa bolinha para ver o que foi registrado naquele horário.</p>
       </div>
       <div class="op-sheetwrap" id="opSheetWrap" hidden><div class="op-sheet" id="opSheet"></div></div>
+    </section>
+    <section id="opLdr" hidden>
+      <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl">Cadastro LDR</div><div class="op-sub">Nova medição · LDR do consumo de pigmento</div></div></div>
+      <div class="op-body" id="opLdrBody"></div>
     </section>
     <section id="opMoldes" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl">Moldes</div><div class="op-sub">Mapa do molde por máquina</div></div><button type="button" class="op-refresh" onclick="mmoAbrirLista(true)" aria-label="Atualizar">↻</button></div>
@@ -1187,6 +1192,8 @@
       <nav class="a-nav">
         <div class="nav-section-label">Molde - Injeção</div>
         <button class="nav-item" data-page="mapaMolde" onclick="mudarPagina('mapaMolde')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg><span>Mapa do Molde</span></button>
+        <div class="nav-section-label">LDR - Consumo Pigmento</div>
+        <button class="nav-item" data-page="ldr" onclick="mudarPagina('ldr')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></svg><span>Cadastro LDR</span></button>
         <div class="nav-section-label">Check List - Injeção</div>
         <button class="nav-item active" data-page="dashboard" onclick="mudarPagina('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></button>
         <button class="nav-item novo" onclick="pedirConfirmacaoLancamento('injecao')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Registro do Check List</span></button>
@@ -1207,7 +1214,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>15/12/2026 09:55</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>22/12/2026 15:09</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -1812,11 +1819,14 @@
     </div>
   </div>
   <div class="card np-card" id="npCard" style="max-width:860px;" hidden></div>
+  <div class="card ldr-fx-card" id="ldrFaixaCard" style="max-width:860px;" hidden></div>
   </div><!-- /#pageConfiguracoes -->
 
 
   <!-- ===== PÁGINA: MAPA DO MOLDE ===== -->
   <div id="pageMapaMolde" hidden><div id="mmConteudo"></div></div>
+  <!-- ===== PÁGINA: CADASTRO LDR (LDR do consumo de pigmento) ===== -->
+  <div id="pageLdr" hidden><div id="ldrConteudo"></div></div>
   <div id="pageMapaObsoleto" hidden><div id="mmObsConteudo"></div></div>
   </div><!-- /.main -->
   </div><!-- /.a-main -->
@@ -2517,7 +2527,7 @@ var registrosCarregados = null; // array de objetos {id_sessao,data,hora,maquina
 var PAGINAS_IDS = {
   dashboard:'pageDashboard', dadosCadastrados:'pageDadosCadastrados', criterios:'pageCriterios', iqr:'pageIqr', iqrSopro:'pageIqrSopro',
   dashboardSopro:'pageDashboardSopro', dadosCadastradosSopro:'pageDadosCadastradosSopro', criteriosSopro:'pageCriteriosSopro',
-  configuracoes:'pageConfiguracoes', mapaMolde:'pageMapaMolde', mapaObsoleto:'pageMapaObsoleto'
+  configuracoes:'pageConfiguracoes', mapaMolde:'pageMapaMolde', mapaObsoleto:'pageMapaObsoleto', ldr:'pageLdr'
 };
 
 // =============================================================================
@@ -2557,7 +2567,7 @@ var CRUMB_PAGINAS = {
   dashboard:['Check List - Injeção','Dashboard'], dadosCadastrados:['Check List - Injeção','Dados Cadastrados'], criterios:['Sistema','Critérios - Injetoras'],
   iqr:['Analítico','IQR / Intervalo Interquartil (Injeção)'], iqrSopro:['Analítico','IQR / Intervalo Interquartil (Sopro)'],
   dashboardSopro:['Check List - Sopro','Dashboard'], dadosCadastradosSopro:['Check List - Sopro','Dados Cadastrados'], criteriosSopro:['Sistema','Critérios - Sopro'],
-  configuracoes:['Sistema','Configurações'], mapaMolde:['Molde - Injeção','Mapa do Molde'], mapaObsoleto:['Sistema','Mapa Obsoleto']
+  configuracoes:['Sistema','Configurações'], mapaMolde:['Molde - Injeção','Mapa do Molde'], mapaObsoleto:['Sistema','Mapa Obsoleto'], ldr:['LDR - Consumo Pigmento','Cadastro LDR']
 };
 // "Sistema" fica recolhido; abre ao clicar ou quando a página aberta é dele.
 function navSistemaAbrir(abrir){
@@ -11218,6 +11228,646 @@ async function npAplicar() {
 (function() {
   var mp = mudarPagina;
   mudarPagina = function(p) { var r = mp.apply(this, arguments); if (p === 'configuracoes') npCardRender(); return r; };
+})();
+
+
+/* =============================================================================
+   LDR DO PIGMENTO — "LDR - Consumo Pigmento › Cadastro LDR" (Cleber, 22/12/2026)
+   - Nova medição (sólido ou líquido) e Histórico e gráfico (filtros, resumo, gráfico, últimos 20).
+   - Dados na lista "CP LDR Pigmento" (criada pelo app na 1ª gravação): 1 item por medição, com a
+     identificação, as leituras, os resultados calculados e a faixa que valia no dia (o passado não muda).
+   - Faixa de LDR em Sistema › Configurações (administrador): por cor, ou por código do pigmento (vale no
+     lugar da faixa da cor). Gravada na "CP Listas Injeção", tipo "faixaLDR", valor JSON {c, k, mn, mx}.
+   - Celular/tablet: botão "Cadastro LDR" no início, que abre direto a Nova medição.
+   Fórmulas (planilha "Dosagem de pigmento" e CALCULO.xlsx):
+     Sólido: cada análise = soma de 5 coletas; peso por ciclo = (1ª + 2ª) / 10; shot = cavidades × gramatura;
+       LDR (%) = peso / shot × 100; pig/cav = peso / cavidades; 1 kg de resina = peso × 1000 / shot;
+       1 caixa = unidades × pig/cav; ciclos = unidades / cavidades; resina (kg) = unidades × caixas × gramatura / 1000.
+     Líquido: LDR = leitura do visor; pig/cav = gramatura × LDR / 100; pig/ciclo = pig/cav × cavidades.
+   ============================================================================= */
+const LDR_LISTA = 'LDR Pigmento';
+const LDR_FAIXA_TIPO = 'faixaLDR';
+const LDR_COLS = [
+  ['ldrTipo', 'Tipo'], ['ldrMaquina', 'Máquina'], ['ldrResp', 'Responsável'], ['ldrTurno', 'Turno'], ['ldrGramatura', 'Gramatura'],
+  ['ldrCavidades', 'Cavidades ativas'], ['ldrCor', 'Cor'], ['ldrCodigo', 'Código do pigmento'], ['ldrLote', 'Lote do pigmento'],
+  ['ldrFornecedor', 'Fornecedor do pigmento'], ['ldrOP', 'OP'], ['ldrResina', 'Resina'], ['ldrUnidades', 'Unidades por caixa'],
+  ['ldrCaixas', 'Caixas'], ['ldrAnalise1', '1ª análise (5 coletas, g)'], ['ldrAnalise2', '2ª análise (5 coletas, g)'],
+  ['ldrTempo', 'Tempo pigmentador'], ['ldrRPM', 'RPM pigmentador'], ['ldrVisor', 'LDR do visor (%)'],
+  ['ldrLDR', 'LDR (%)'], ['ldrPigCav', 'Pig por cavidade (g)'], ['ldrPeso', 'Pig por ciclo (g)'], ['ldrGKg', 'g por kg de resina'],
+  ['ldrCaixaG', 'g por caixa'], ['ldrShot', 'Shot (g)'], ['ldrCiclos', 'Ciclos'], ['ldrResinaKg', 'Resina (kg)'],
+  ['ldrFaixaMin', 'Faixa mínima'], ['ldrFaixaMax', 'Faixa máxima'], ['ldrFaixaPor', 'Faixa por'], ['ldrSituacao', 'Situação'],
+  ['ldrData', 'Data'], ['ldrHora', 'Hora'], ['ldrDataIso', 'Data ISO'], ['ldrCriadoEm', 'Criado em'], ['ldrEditado', 'Editado']
+];
+const LDR_TURNOS = ['Turno 1', 'Turno 2', 'Turno 3', 'Turno 4'];
+var LDR = { listaId: null, iniciado: null, colunas: null, regs: [], carregado: false, carregando: null, faixas: [], faixasOk: false,
+  tipo: 'S', atual: null, edit: null, aba: 'N', fxEd: null };
+
+/* ---- números ---- */
+function ldrNum(v) { const a = npAnalisar(v); if (a.ambiguo) return NaN; const s = String(a.valor || '').trim(); return /^-?\d+(,\d+)?$/.test(s) ? parseFloat(s.replace(',', '.')) : NaN; }
+function ldrFmt(n, c) { return (n === null || n === undefined || !isFinite(n)) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }); }
+function ldrGrava(n, c) { return isFinite(n) ? n.toFixed(c).replace('.', ',') : ''; }
+function ldrP2(n) { return String(n).padStart(2, '0'); }
+function ldrEl(id) { return document.getElementById(id); }
+
+/* ---- lista "CP LDR Pigmento" ---- */
+function ldrNomeLista() { return LISTS_CFG.prefixo + LDR_LISTA; }
+async function ldrIniciar() {
+  if (!LDR.iniciado) {
+    LDR.iniciado = (async function() {
+      await lstIniciar();
+      const ls = await lstTodos(lstSite() + '/lists?$select=id,displayName');
+      const l = ls.find(function(x) { return x.displayName === ldrNomeLista(); });
+      LDR.listaId = l ? l.id : null;
+    })().catch(function(e) { LDR.iniciado = null; throw e; });
+  }
+  return LDR.iniciado;
+}
+function ldrDefCol(c) { return { name: c[0], displayName: c[1], text: { allowMultipleLines: false, maxLength: 255 } }; }
+async function ldrGarantirLista() {
+  await ldrIniciar();
+  if (!LDR.listaId) {
+    try { LDR.listaId = (await lstG('POST', lstSite() + '/lists', { displayName: ldrNomeLista(), list: { template: 'genericList' }, columns: LDR_COLS.map(ldrDefCol) })).id; }
+    catch (e) {   // outra pessoa criou ao mesmo tempo
+      const ls = await lstTodos(lstSite() + '/lists?$select=id,displayName');
+      const l = ls.find(function(x) { return x.displayName === ldrNomeLista(); });
+      if (!l) throw new Error('não foi possível criar a lista "' + ldrNomeLista() + '" (' + e.message + ')');
+      LDR.listaId = l.id;
+    }
+    LDR.colunas = null;
+  }
+  await ldrGarantirColunas();
+}
+async function ldrGarantirColunas() {
+  if (!LDR.listaId || LDR.colunas) return LDR.colunas;
+  const cols = await lstTodos(lstSite() + '/lists/' + LDR.listaId + '/columns?$select=name');
+  const tem = {}; cols.forEach(function(c) { tem[c.name] = 1; });
+  for (const c of LDR_COLS) {
+    if (tem[c[0]]) continue;
+    try { await lstG('POST', lstSite() + '/lists/' + LDR.listaId + '/columns', ldrDefCol(c)); tem[c[0]] = 1; }
+    catch (e) { console.warn('[LDR] coluna ' + c[0] + ' não criada: ' + e.message); }
+  }
+  LDR.colunas = tem;
+  return tem;
+}
+function ldrRegDeItem(f) {
+  const r = { id: f._id, f: f, tipo: f.ldrTipo || '', maq: f.ldrMaquina || '', resp: f.ldrResp || '', turno: f.ldrTurno || '', gram: f.ldrGramatura || '',
+    cav: f.ldrCavidades || '', cor: f.ldrCor || '', cod: f.ldrCodigo || '', lote: f.ldrLote || '', forn: f.ldrFornecedor || '',
+    ldr: ldrNum(f.ldrLDR), pigCav: ldrNum(f.ldrPigCav), data: f.ldrData || '', hora: f.ldrHora || '', iso: f.ldrDataIso || '' };
+  const m = String(r.data).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/), h = String(r.hora).match(/^(\d{1,2}):(\d{2})/);
+  r.quando = m ? new Date(+m[3], +m[2] - 1, +m[1], h ? +h[1] : 0, h ? +h[2] : 0) : (f.ldrCriadoEm ? new Date(f.ldrCriadoEm) : new Date(0));
+  const mn = ldrNum(f.ldrFaixaMin), mx = ldrNum(f.ldrFaixaMax);
+  r.fx = isFinite(mn) && isFinite(mx) ? { min: mn, max: mx, por: f.ldrFaixaPor || '' } : null;
+  return r;
+}
+async function ldrCarregar(forcar) {
+  if (LDR.carregando) return LDR.carregando;
+  if (LDR.carregado && !forcar) return;
+  LDR.carregando = (async function() {
+    try {
+      if (forcar) LDR.iniciado = null;
+      await ldrIniciar();
+      await ldrCarregarFaixas();
+      if (!LDR.listaId) { LDR.regs = []; LDR.carregado = true; return; }
+      const tem = await ldrGarantirColunas();
+      const sel = ['Title'].concat(LDR_COLS.map(function(c) { return c[0]; }).filter(function(n) { return tem[n]; })).join(',');
+      const brutos = await lstTodos(lstSite() + '/lists/' + LDR.listaId + '/items?$expand=fields($select=' + sel + ')&$top=999');
+      LDR.regs = brutos.map(function(it) { const f = it.fields || {}; f._id = Number(it.id); return ldrRegDeItem(f); })
+        .filter(function(r) { return isFinite(r.ldr); }).sort(function(a, b) { return a.quando - b.quando; });
+      LDR.carregado = true;
+    } finally { LDR.carregando = null; }
+  })();
+  return LDR.carregando;
+}
+
+/* ---- faixas de LDR (na "CP Listas Injeção") ---- */
+async function ldrCarregarFaixas() {
+  await lstIniciar();
+  if (!LST.listas.TabelaListas) { LDR.faixas = []; LDR.faixasOk = true; return; }
+  lstInvalidar('TabelaListas');
+  const c = await lstColunas('TabelaListas'), itens = await lstItens('TabelaListas');
+  const it = c.ordem.indexOf('tipo'), iv = c.ordem.indexOf('valor'), out = [];
+  itens.forEach(function(x) {
+    if (String(x.valores[it] || '').trim() !== LDR_FAIXA_TIPO) return;
+    let v = null; try { v = JSON.parse(x.valores[iv]); } catch (e) { v = null; }
+    if (v) out.push({ _id: x.id, cor: String(v.c || ''), cod: String(v.k || ''), min: String(v.mn || ''), max: String(v.mx || '') });
+  });
+  LDR.faixas = out; LDR.faixasOk = true;
+}
+function ldrFaixaDe(cor, cod) {
+  const k = String(cod || '').trim().toUpperCase();
+  const f = (k && LDR.faixas.filter(function(x) { return x.cod && x.cod.trim().toUpperCase() === k; })[0]) ||
+    LDR.faixas.filter(function(x) { return !x.cod.trim() && norm(x.cor) === norm(cor); })[0];
+  if (!f || !isFinite(ldrNum(f.min)) || !isFinite(ldrNum(f.max))) return null;
+  return { min: ldrNum(f.min), max: ldrNum(f.max), por: f.cod.trim() ? 'código ' + f.cod.trim() : 'cor ' + f.cor };
+}
+function ldrSit(ldr, fx) { if (!fx) return 'sem'; return ldr < fx.min - 1e-12 || ldr > fx.max + 1e-12 ? 'bad' : 'ok'; }
+function ldrPill(st) { return st === 'ok' ? '<span class="ldr-pill ok">✓ Dentro</span>' : st === 'bad' ? '<span class="ldr-pill bad">✕ Fora</span>' : '<span class="ldr-pill sem">sem faixa</span>'; }
+
+/* ---- formulário "Nova medição" (computador e celular usam o mesmo) ---- */
+const LDR_ID = ['ldr_maq', 'ldr_resp', 'ldr_turno', 'ldr_gram', 'ldr_cav', 'ldr_cor', 'ldr_cod', 'ldr_lote', 'ldr_forn'];
+const LDR_CAMPOS = { S: ['ldr_op', 'ldr_resina', 'ldr_uni', 'ldr_cx', 'ldr_a1', 'ldr_a2', 'ldr_tempo', 'ldr_rpm'], L: ['ldr_visor'] };
+const LDR_NUM = ['ldr_cav', 'ldr_op', 'ldr_uni', 'ldr_cx', 'ldr_a1', 'ldr_a2', 'ldr_tempo', 'ldr_rpm', 'ldr_visor'];
+function ldrCampo(id, rot, tipo, extra) {
+  if (tipo === 'select') return '<div class="ldr-f"><label for="' + id + '">' + rot + '</label><select id="' + id + '"></select></div>';
+  const num = LDR_NUM.indexOf(id) > -1;
+  return '<div class="ldr-f"><label for="' + id + '">' + rot + '</label><input id="' + id + '" autocomplete="off"' + (num ? ' inputmode="decimal"' : '') + (extra || '') + '></div>';
+}
+function ldrFormHtml() {
+  return '<div class="ldr-edit" id="ldrEditBanner" hidden></div>' +
+    '<div class="ldr-card"><div class="ldr-h">Identificação</div><div class="ldr-g">' +
+    '<div class="ldr-f ldr-tipo"><label>Tipo de pigmento</label><div class="ldr-tg" role="group" aria-label="Tipo de pigmento"><button type="button" id="ldrTbS" class="on" onclick="ldrTipo(\'S\')">Sólido</button><button type="button" id="ldrTbL" onclick="ldrTipo(\'L\')">Líquido</button></div></div>' +
+    ldrCampo('ldr_maq', 'Máquina', 'select') + ldrCampo('ldr_resp', 'Responsável pelo cadastro', 'text', ' list="ldrDlResp" placeholder="Digite o nome"') +
+    ldrCampo('ldr_turno', 'Turno', 'select') + ldrCampo('ldr_gram', 'Gramatura (g)', 'select') + ldrCampo('ldr_cav', 'Cavidades ativas') +
+    ldrCampo('ldr_cor', 'Cor', 'select') + ldrCampo('ldr_cod', 'Código do pigmento', 'text', ' list="ldrDlCod"') +
+    ldrCampo('ldr_lote', 'Lote do pigmento') + ldrCampo('ldr_forn', 'Fornecedor do pigmento', 'text', ' list="ldrDlForn"') +
+    '</div><datalist id="ldrDlResp"></datalist><datalist id="ldrDlCod"></datalist><datalist id="ldrDlForn"></datalist><datalist id="ldrDlResina"></datalist></div>' +
+    '<div class="ldr-card" id="ldrCardS"><div class="ldr-h">Análise do pigmentador (sólido)</div><div class="ldr-g">' +
+    ldrCampo('ldr_op', 'OP') + ldrCampo('ldr_resina', 'Resina', 'text', ' list="ldrDlResina"') + ldrCampo('ldr_uni', 'Unidades (por caixa)') + ldrCampo('ldr_cx', 'Caixas') +
+    ldrCampo('ldr_a1', '1ª análise — soma de 5 coletas (g)') + ldrCampo('ldr_a2', '2ª análise — soma de 5 coletas (g)') +
+    ldrCampo('ldr_tempo', 'Tempo (pigmentador)') + ldrCampo('ldr_rpm', 'RPM (pigmentador)') + '</div>' +
+    '<p class="ldr-nota">Em cada análise, faça <b>5 coletas</b> e lance o <b>total</b> (soma das 5) em gramas. As duas análises somam 10 coletas — por isso o peso do pigmento por ciclo é dividido por 10.</p>' +
+    '<div class="ldr-h" style="margin-top:14px">Resultado</div><div class="ldr-res" id="ldrResS"></div></div>' +
+    '<div class="ldr-card" id="ldrCardL" hidden><div class="ldr-h">Leitura do dosador (líquido)</div><div class="ldr-g">' + ldrCampo('ldr_visor', 'LDR do visor (%)') + '</div>' +
+    '<div class="ldr-h" style="margin-top:14px">Resultado</div><div class="ldr-res" id="ldrResL"></div></div>' +
+    '<p class="ldr-erro" id="ldrErro" hidden></p><div class="ldr-acoes"><button type="button" class="ldr-bt ac" id="ldrBtSalvar" onclick="ldrSalvar()" disabled>Salvar medição ✓</button></div>' +
+    '<div class="ldr-ok" id="ldrOk" hidden></div>';
+}
+function ldrOpcoes(id, lista, ph, sel) {
+  const el = ldrEl(id); if (!el) return;
+  const atual = sel !== undefined ? sel : el.value;
+  const tem = lista.indexOf(atual) > -1;
+  el.innerHTML = '<option value=""' + (atual ? '' : ' selected') + ' disabled>' + ph + '</option>' + lista.map(function(v) { return '<option value="' + escHtml(v) + '"' + (v === atual ? ' selected' : '') + '>' + escHtml(v) + '</option>'; }).join('') +
+    (atual && !tem ? '<option value="' + escHtml(atual) + '" selected>' + escHtml(atual) + '</option>' : '');
+}
+function ldrDatalist(id, lista) { const el = ldrEl(id); if (el) el.innerHTML = lista.map(function(v) { return '<option value="' + escHtml(v) + '">'; }).join(''); }
+function ldrUnicos(campo) { const o = {}; LDR.regs.forEach(function(r) { if (r[campo]) o[r[campo]] = 1; }); return Object.keys(o).sort(function(a, b) { return a.localeCompare(b, 'pt-BR', { numeric: true }); }); }
+function ldrPreencherListas() {
+  if (!ldrEl('ldr_maq')) return;
+  ldrOpcoes('ldr_maq', lmOpcoesLista('maquinas'), 'Selecione a máquina');
+  ldrOpcoes('ldr_gram', lmOpcoesLista('gramaturas'), 'Selecione a gramatura');
+  ldrOpcoes('ldr_cor', lmOpcoesLista('cores'), 'Selecione a cor');
+  if (!ldrEl('ldr_turno').options.length) ldrOpcoes('ldr_turno', LDR_TURNOS, 'Selecione o turno', '');
+  ldrDatalist('ldrDlResp', lmOpcoesLista('operadores'));
+  ldrDatalist('ldrDlResina', lmOpcoesLista('resinas'));
+  ldrDatalist('ldrDlCod', ldrUnicos('cod'));
+  ldrDatalist('ldrDlForn', ldrUnicos('forn'));
+}
+// Monta o formulário no lugar indicado (o outro lugar é esvaziado: os ids são os mesmos)
+function ldrMontarForm(alvoId) {
+  ['ldrNovaWrap', 'opLdrBody'].forEach(function(id) { const e = ldrEl(id); if (e && id !== alvoId) e.innerHTML = ''; });
+  const alvo = ldrEl(alvoId); if (!alvo) return;
+  if (!ldrEl('ldr_maq') || !alvo.contains(ldrEl('ldr_maq'))) {
+    alvo.innerHTML = ldrFormHtml();
+    LDR.tipo = 'S'; LDR.edit = null;
+    ldrOpcoes('ldr_turno', LDR_TURNOS, 'Selecione o turno', '');
+    alvo.querySelectorAll('input,select').forEach(function(i) {
+      i.addEventListener('input', function() { if (LDR_NUM.indexOf(i.id) > -1) { numFiltrar(i); ldrTirarPergunta(i); } ldrCalc(); });
+      i.addEventListener('change', ldrCalc);
+      if (LDR_NUM.indexOf(i.id) > -1) i.addEventListener('blur', function() { ldrCampoNumero(i); });
+    });
+    ldrEl('ldr_maq').addEventListener('change', ldrSugerirCavidades);
+  }
+  ldrPreencherListas();
+  ldrCalc();
+}
+// Cavidades: sugere as ativas do molde em produção na máquina (Mapa do Molde), se o mapa já foi aberto
+function ldrSugerirCavidades() {
+  try {
+    const cav = ldrEl('ldr_cav'); if (!cav || cav.value.trim() || typeof MM === 'undefined' || !MM.carregado) return;
+    const q = mmMaquinaPadrao(ldrEl('ldr_maq').value), m = q && mmProducaoDa(q);
+    if (m) { cav.value = String(mmContagem(m).at); ldrCalc(); }
+  } catch (e) {}
+}
+function ldrTirarPergunta(i) { const nx = i.parentNode.querySelector('.np-amb'); if (nx) nx.remove(); }
+function ldrCampoNumero(i) {
+  ldrTirarPergunta(i);
+  const a = npAnalisar(i.value);
+  if (a.ambiguo) {
+    i.parentNode.insertAdjacentHTML('beforeend', '<div class="np-amb" role="alert"><span>Você digitou <b>' + escHtml(a.valor) + '</b>. É:</span>' +
+      '<button type="button" data-v="' + escHtml(a.milhar) + '">' + escHtml(a.milhar) + '</button><button type="button" data-v="' + escHtml(a.decimal) + '">' + escHtml(a.decimal) + '</button></div>');
+    i.parentNode.querySelectorAll('.np-amb button').forEach(function(b) { b.onclick = function() { i.value = b.getAttribute('data-v'); ldrTirarPergunta(i); ldrCalc(); }; });
+    return;
+  }
+  if (a.valor !== i.value) { i.value = a.valor; ldrCalc(); }
+}
+function ldrTipo(k) {
+  LDR.tipo = k;
+  ldrEl('ldrCardS').hidden = k !== 'S'; ldrEl('ldrCardL').hidden = k !== 'L';
+  ldrEl('ldrTbS').classList.toggle('on', k === 'S'); ldrEl('ldrTbL').classList.toggle('on', k === 'L');
+  ldrCalc();
+}
+function ldrV(id) { const e = ldrEl(id); return e ? e.value.trim() : ''; }
+function ldrN(id) { return ldrNum(ldrV(id)); }
+function ldrFaltando() {
+  return LDR_ID.concat(LDR_CAMPOS[LDR.tipo]).filter(function(id) { const v = ldrV(id); return !v || (LDR_NUM.indexOf(id) > -1 && !isFinite(ldrN(id))); });
+}
+function ldrKpi(rot, v, sub, cls) { return '<div class="ldr-k ' + (cls || '') + '"><small>' + rot + '</small><b>' + v + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>'; }
+function ldrBlocoLdr(ldr, fx) {
+  const st = ldrSit(ldr, fx);
+  return ldrKpi('LDR', ldrFmt(ldr, 7) + ' %', fx ? ldrPill(st) + ' faixa ' + ldrFmt(fx.min, 3) + ' – ' + ldrFmt(fx.max, 3) + ' % (' + escHtml(fx.por) + ')' : ldrPill('sem'), st === 'bad' ? 'fora' : st === 'ok' ? 'dentro' : 'p');
+}
+function ldrCalc() {
+  if (!ldrEl('ldrBtSalvar')) return;
+  LDR_NUM.forEach(function(id) { const e = ldrEl(id); if (e) e.classList.toggle('erro', e.value.trim() !== '' && !isFinite(ldrN(id))); });
+  const gram = ldrNum(ldrV('ldr_gram')), cav = ldrN('ldr_cav'), falta = ldrFaltando();
+  const fx = ldrFaixaDe(ldrV('ldr_cor'), ldrV('ldr_cod'));
+  const aviso = '<p class="ldr-nota">O resultado aparece depois que todos os campos estiverem preenchidos (falta' + (falta.length > 1 ? 'm ' + falta.length + ' campos' : ' 1 campo') + ').</p>';
+  LDR.atual = null;
+  if (!falta.length && !(gram > 0 && cav > 0)) falta.push('ldr_gram');
+  if (LDR.tipo === 'S') {
+    if (falta.length) ldrEl('ldrResS').innerHTML = aviso;
+    else {
+      const uni = ldrN('ldr_uni'), cx = ldrN('ldr_cx'), shot = cav * gram, peso = (ldrN('ldr_a1') + ldrN('ldr_a2')) / 10, pigCav = peso / cav, ldr = peso / shot * 100, resinaKg = uni * cx * gram / 1000;
+      const gKg = peso * 1000 / shot, caixa = uni * pigCav, ciclos = uni / cav;
+      ldrEl('ldrResS').innerHTML = ldrKpi('Pig/cavidade', ldrFmt(pigCav, 5) + ' g', '', 'p') + ldrBlocoLdr(ldr, fx) + ldrKpi('Peso do pigmento por ciclo', ldrFmt(peso, 3) + ' g', 'média das 10 coletas') +
+        ldrKpi('1 kg de resina', ldrFmt(gKg, 3) + ' g de pigmento') + ldrKpi('1 caixa', ldrFmt(caixa, 2) + ' g de pigmento') + ldrKpi('Shot · Ciclos', ldrFmt(shot, 2) + ' g · ' + ldrFmt(ciclos, 2)) +
+        ldrKpi('Resina', ldrFmt(resinaKg, 2) + ' kg', ldrFmt(resinaKg / gram * 1000, 0) + ' preformas');
+      LDR.atual = { ldr: ldr, pigCav: pigCav, peso: peso, gKg: gKg, caixa: caixa, shot: shot, ciclos: ciclos, resinaKg: resinaKg, fx: fx };
+    }
+  } else {
+    if (falta.length) ldrEl('ldrResL').innerHTML = aviso;
+    else {
+      const l = ldrN('ldr_visor'), pl = gram * l / 100;
+      ldrEl('ldrResL').innerHTML = ldrKpi('Pig/cavidade', ldrFmt(pl, 5) + ' g', '', 'p') + ldrBlocoLdr(l, fx) + ldrKpi('Pig/ciclo', ldrFmt(pl * cav, 3) + ' g');
+      LDR.atual = { ldr: l, pigCav: pl, peso: pl * cav, fx: fx };
+    }
+  }
+  ldrEl('ldrBtSalvar').disabled = !LDR.atual;
+}
+function ldrLimparMedicao() {
+  LDR_CAMPOS.S.concat(LDR_CAMPOS.L).forEach(function(id) { const e = ldrEl(id); if (e) { e.value = ''; ldrTirarPergunta(e); } });
+  ldrCalc();
+}
+function ldrMsgErro(t) { const e = ldrEl('ldrErro'); if (e) { e.textContent = t || ''; e.hidden = !t; } }
+async function ldrEsperarConexao() {
+  for (let k = 0; k < 40 && !itemId; k++) await new Promise(function(r) { setTimeout(r, 750); });
+  if (!itemId) throw new Error('ainda conectando com as listas — tente de novo em instantes');
+}
+async function ldrSalvar() {
+  ldrCalc();
+  const A = LDR.atual; if (!A) return;
+  const bt = ldrEl('ldrBtSalvar');
+  bt.disabled = true; bt.textContent = 'Salvando…'; ldrMsgErro(''); ldrEl('ldrOk').hidden = true;
+  try {
+    await ldrEsperarConexao();
+    await ldrGarantirLista();
+    const S = LDR.tipo === 'S', d = new Date(), nv = function(id) { return npAnalisar(ldrV(id)).valor; };
+    const o = {
+      ldrTipo: S ? 'Sólido' : 'Líquido', ldrMaquina: ldrV('ldr_maq'), ldrResp: ldrV('ldr_resp'), ldrTurno: ldrV('ldr_turno'), ldrGramatura: ldrV('ldr_gram'),
+      ldrCavidades: nv('ldr_cav'), ldrCor: ldrV('ldr_cor'), ldrCodigo: ldrV('ldr_cod'), ldrLote: ldrV('ldr_lote'), ldrFornecedor: ldrV('ldr_forn'),
+      ldrOP: S ? nv('ldr_op') : '', ldrResina: S ? ldrV('ldr_resina') : '', ldrUnidades: S ? nv('ldr_uni') : '', ldrCaixas: S ? nv('ldr_cx') : '',
+      ldrAnalise1: S ? nv('ldr_a1') : '', ldrAnalise2: S ? nv('ldr_a2') : '', ldrTempo: S ? nv('ldr_tempo') : '', ldrRPM: S ? nv('ldr_rpm') : '', ldrVisor: S ? '' : nv('ldr_visor'),
+      ldrLDR: ldrGrava(A.ldr, 7), ldrPigCav: ldrGrava(A.pigCav, 5), ldrPeso: ldrGrava(A.peso, 3), ldrGKg: S ? ldrGrava(A.gKg, 3) : '', ldrCaixaG: S ? ldrGrava(A.caixa, 2) : '',
+      ldrShot: S ? ldrGrava(A.shot, 2) : '', ldrCiclos: S ? ldrGrava(A.ciclos, 2) : '', ldrResinaKg: S ? ldrGrava(A.resinaKg, 2) : '',
+      ldrFaixaMin: A.fx ? ldrGrava(A.fx.min, 3) : '', ldrFaixaMax: A.fx ? ldrGrava(A.fx.max, 3) : '', ldrFaixaPor: A.fx ? A.fx.por : '',
+      ldrSituacao: { ok: 'Dentro', bad: 'Fora', sem: 'Sem faixa' }[ldrSit(A.ldr, A.fx)]
+    };
+    const tem = LDR.colunas || {}, f = {};
+    Object.keys(o).forEach(function(k) { if (tem[k]) f[k] = String(o[k] == null ? '' : o[k]).slice(0, 255); });
+    f.Title = (o.ldrMaquina + ' ' + o.ldrCor).slice(0, 255);
+    let msg;
+    if (LDR.edit) {
+      if (tem.ldrEditado) f.ldrEditado = ldrP2(d.getDate()) + '/' + ldrP2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + ldrP2(d.getHours()) + ':' + ldrP2(d.getMinutes()) + ' · ' + String((contaAtual && contaAtual.username) || '').slice(0, 80);
+      await lstG('PATCH', lstSite() + '/lists/' + LDR.listaId + '/items/' + LDR.edit.id + '/fields', f);
+      msg = 'Medição alterada';
+    } else {
+      const set = function(k, v) { if (tem[k]) f[k] = v; };
+      set('ldrData', ldrP2(d.getDate()) + '/' + ldrP2(d.getMonth() + 1) + '/' + d.getFullYear()); set('ldrHora', ldrP2(d.getHours()) + ':' + ldrP2(d.getMinutes()));
+      set('ldrDataIso', d.getFullYear() + '-' + ldrP2(d.getMonth() + 1) + '-' + ldrP2(d.getDate())); set('ldrCriadoEm', d.toISOString());
+      await lstG('POST', lstSite() + '/lists/' + LDR.listaId + '/items', { fields: f });
+      msg = 'Medição salva';
+    }
+    const st = ldrSit(A.ldr, A.fx), ok = ldrEl('ldrOk');
+    ok.innerHTML = msg + ' — ' + escHtml(o.ldrMaquina) + ' · ' + escHtml(o.ldrCor) + ' · LDR ' + ldrFmt(A.ldr, 4) + ' % ' + ldrPill(st) + (ldrEl('ldrNovaWrap') && ldrEl('ldrNovaWrap').firstChild ? ' — veja em "Histórico e gráfico".' : '');
+    ok.hidden = false;
+    mostrarToast(msg + ' ✓');
+    LDR.carregado = false;
+    const eraEdit = !!LDR.edit;
+    ldrSairEdicao(true);
+    ldrLimparMedicao();
+    if (eraEdit) { ok.hidden = true; ldrLimparTudo(); ldrAba('H'); return; }
+    ldrCarregar(true).then(ldrPreencherListas).catch(function() {});
+  } catch (e) {
+    ldrMsgErro('Não foi possível salvar: ' + ((e && e.message) || e) + '. Os valores continuam na tela — tente de novo.');
+  } finally { bt.textContent = LDR.edit ? 'Salvar alterações ✓' : 'Salvar medição ✓'; ldrCalc(); }
+}
+
+/* ---- edição (administrador) ---- */
+function ldrEditar(id) {
+  if (!regEhAdmin()) return;
+  const r = LDR.regs.find(function(x) { return x.id === id; }); if (!r) return;
+  ldrAba('N');
+  const f = r.f;
+  ldrTipo(r.tipo === 'Líquido' ? 'L' : 'S');
+  const put = function(id, v) { const e = ldrEl(id); if (e) e.value = v || ''; };
+  ldrOpcoes('ldr_maq', lmOpcoesLista('maquinas'), 'Selecione a máquina', r.maq);
+  ldrOpcoes('ldr_gram', lmOpcoesLista('gramaturas'), 'Selecione a gramatura', r.gram);
+  ldrOpcoes('ldr_cor', lmOpcoesLista('cores'), 'Selecione a cor', r.cor);
+  ldrOpcoes('ldr_turno', LDR_TURNOS, 'Selecione o turno', r.turno);
+  put('ldr_resp', r.resp); put('ldr_cav', r.cav); put('ldr_cod', r.cod); put('ldr_lote', r.lote); put('ldr_forn', r.forn);
+  put('ldr_op', f.ldrOP); put('ldr_resina', f.ldrResina); put('ldr_uni', f.ldrUnidades); put('ldr_cx', f.ldrCaixas); put('ldr_a1', f.ldrAnalise1);
+  put('ldr_a2', f.ldrAnalise2); put('ldr_tempo', f.ldrTempo); put('ldr_rpm', f.ldrRPM); put('ldr_visor', f.ldrVisor);
+  LDR.edit = r;
+  const b = ldrEl('ldrEditBanner');
+  b.innerHTML = '<span><b>Editando a medição de ' + escHtml(r.data + ' ' + r.hora) + '</b> (' + escHtml(r.maq + ' · ' + r.cor) + '). A data e a hora originais não mudam; a faixa é conferida de novo com a faixa cadastrada hoje.</span><button type="button" class="ldr-bt" onclick="ldrSairEdicao()">Cancelar edição</button>';
+  b.hidden = false;
+  ldrEl('ldrBtSalvar').textContent = 'Salvar alterações ✓';
+  ldrEl('ldrOk').hidden = true;
+  ldrCalc();
+  window.scrollTo(0, 0);
+}
+function ldrSairEdicao(manter) {
+  const eraEdit = !!LDR.edit;
+  LDR.edit = null;
+  const b = ldrEl('ldrEditBanner'); if (b) b.hidden = true;
+  const bt = ldrEl('ldrBtSalvar'); if (bt) bt.textContent = 'Salvar medição ✓';
+  if (eraEdit && !manter) ldrLimparTudo();
+}
+function ldrLimparTudo() {
+  ldrLimparMedicao();
+  ['ldr_resp', 'ldr_cav', 'ldr_cod', 'ldr_lote', 'ldr_forn'].forEach(function(id) { const e = ldrEl(id); if (e) e.value = ''; });
+  ['ldr_maq', 'ldr_gram', 'ldr_cor', 'ldr_turno'].forEach(function(id) { const e = ldrEl(id); if (e) e.value = ''; });
+  ldrTipo('S');
+}
+function ldrExcluir(id) {
+  if (!regEhAdmin()) return;
+  const r = LDR.regs.find(function(x) { return x.id === id; }); if (!r) return;
+  const f = mmModal('<h3>Excluir medição de LDR?</h3><p class="sub" style="margin:0;font-size:13.5px"><b>' + escHtml(r.maq + ' · ' + r.cor) + '</b> · ' + escHtml(r.data + ' ' + r.hora) + ' · ' + escHtml(r.resp || '—') + ' · LDR ' + ldrFmt(r.ldr, 4) + ' %</p>' +
+    '<p class="mm-aviso" style="margin:0">Não dá para desfazer.</p><div class="mm-erro" id="mmFErro" hidden></div>' +
+    '<div class="mm-rodape"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn mm-red" id="mmFSalvar">Excluir</button></div>');
+  f.onsubmit = function(ev) {
+    ev.preventDefault();
+    mmSalvando(f, async function() {
+      try { await lstG('DELETE', lstSite() + '/lists/' + LDR.listaId + '/items/' + r.id); } catch (e) { if (e.status !== 404) throw e; }
+      f._fechar(); mostrarToast('Medição excluída.');
+      await ldrCarregar(true); ldrHist();
+    });
+  };
+}
+
+/* ---- página (computador) ---- */
+function ldrAbrirPagina() {
+  const c = ldrEl('ldrConteudo'); if (!c) return;
+  if (!ldrEl('ldrNovaWrap')) {
+    c.innerHTML = '<h1 class="page-title">Cadastro LDR</h1><p class="page-sub">LDR do consumo de pigmento (sólido ou líquido): cadastre a medição e acompanhe o histórico por máquina, cor, fornecedor, gramatura, turno e período. A faixa (mínimo e máximo) fica em Sistema › Configurações.</p>' +
+      '<div class="ldr-abas" role="tablist"><button type="button" role="tab" id="ldrAbN" class="on" onclick="ldrAba(\'N\')">Nova medição</button><button type="button" role="tab" id="ldrAbH" onclick="ldrAba(\'H\')">Histórico e gráfico</button></div>' +
+      '<div id="ldrNovaWrap"></div><div id="ldrHistWrap" hidden></div>';
+  }
+  ldrAba(LDR.aba || 'N');
+  ldrPrepararDados();
+}
+async function ldrPrepararDados() {
+  try { await ldrEsperarConexao(); await ldrCarregar(); } catch (e) { console.warn('[LDR] ' + ((e && e.message) || e)); }
+  ldrPreencherListas(); ldrCalc();
+  if (LDR.aba === 'H' && ldrEl('ldrHistWrap') && !ldrEl('ldrHistWrap').hidden) ldrHist();
+}
+function ldrAba(k) {
+  LDR.aba = k;
+  const n = ldrEl('ldrNovaWrap'), h = ldrEl('ldrHistWrap'); if (!n) return;
+  n.hidden = k !== 'N'; h.hidden = k !== 'H';
+  ldrEl('ldrAbN').classList.toggle('on', k === 'N'); ldrEl('ldrAbH').classList.toggle('on', k === 'H');
+  if (k === 'N') ldrMontarForm('ldrNovaWrap');
+  if (k === 'H') { ldrHistMontar(); ldrHistCarregar(); }
+}
+function ldrHistMontar() {
+  const h = ldrEl('ldrHistWrap'); if (ldrEl('ldrFMaq')) return;
+  const sel = function(id, rot) { return '<div class="ldr-f"><label for="' + id + '">' + rot + '</label><select id="' + id + '"></select></div>'; };
+  h.innerHTML = '<div class="ldr-card"><div class="ldr-h">Filtros <button type="button" class="ldr-bt" onclick="ldrHistCarregar(true)">↻ Atualizar</button></div><div class="ldr-filtros">' +
+    sel('ldrFMaq', 'Máquina') + sel('ldrFCor', 'Cor') + sel('ldrFForn', 'Fornecedor') + sel('ldrFGram', 'Gramatura') + sel('ldrFTurno', 'Turno') +
+    '<div class="ldr-f"><label for="ldrFDe">Data inicial</label><input type="date" id="ldrFDe"></div><div class="ldr-f"><label for="ldrFAte">Data final</label><input type="date" id="ldrFAte"></div></div></div>' +
+    '<div class="ldr-card"><div class="ldr-h">LDR ao longo do tempo</div><div class="ldr-resumo" id="ldrResumo"></div><div class="ldr-chart" id="ldrChart"></div><div class="ldr-leg" id="ldrLeg"></div></div>' +
+    '<div class="ldr-card"><div class="ldr-h">Últimos LDR cadastrados <span id="ldrTInfo" class="ldr-hinfo"></span></div><div class="ldr-tw"><table class="ldr-tab"><thead><tr id="ldrTHead"></tr></thead><tbody id="ldrTab"></tbody></table></div></div>';
+  h.querySelectorAll('select,input').forEach(function(e) { e.addEventListener('change', ldrHist); });
+}
+async function ldrHistCarregar(forcar) {
+  const c = ldrEl('ldrChart'); if (!c) return;
+  if (forcar || !LDR.carregado) c.innerHTML = '<div class="loading-row"><div class="spinner"></div> Carregando as medições…</div>';
+  try { await ldrEsperarConexao(); await ldrCarregar(!!forcar); }
+  catch (e) { c.innerHTML = '<p class="ldr-nota" style="color:var(--danger)">Não foi possível ler as medições: ' + escHtml((e && e.message) || e) + '</p>'; return; }
+  ldrHist();
+}
+function ldrIso(d) { return d.getFullYear() + '-' + ldrP2(d.getMonth() + 1) + '-' + ldrP2(d.getDate()); }
+function ldrDataHora(d) { return ldrP2(d.getDate()) + '/' + ldrP2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + ldrP2(d.getHours()) + ':' + ldrP2(d.getMinutes()); }
+function ldrFiltrosOpcoes() {
+  [['ldrFMaq', 'maq', 'Todas'], ['ldrFCor', 'cor', 'Todas'], ['ldrFForn', 'forn', 'Todos'], ['ldrFGram', 'gram', 'Todas']].forEach(function(x) {
+    const el = ldrEl(x[0]), atual = el.value, lista = ldrUnicos(x[1]);
+    el.innerHTML = '<option value="">' + x[2] + '</option>' + lista.map(function(v) { return '<option value="' + escHtml(v) + '"' + (v === atual ? ' selected' : '') + '>' + escHtml(v) + '</option>'; }).join('');
+  });
+  const t = ldrEl('ldrFTurno'); if (!t.options.length) t.innerHTML = '<option value="">Todos</option>' + LDR_TURNOS.map(function(v) { return '<option>' + v + '</option>'; }).join('');
+}
+function ldrFiltrados() {
+  const F = function(id) { return ldrEl(id).value; }, de = F('ldrFDe'), ate = F('ldrFAte');
+  return LDR.regs.filter(function(d) {
+    const i = ldrIso(d.quando);
+    return (!F('ldrFMaq') || d.maq === F('ldrFMaq')) && (!F('ldrFCor') || d.cor === F('ldrFCor')) && (!F('ldrFForn') || d.forn === F('ldrFForn')) &&
+      (!F('ldrFGram') || d.gram === F('ldrFGram')) && (!F('ldrFTurno') || d.turno === F('ldrFTurno')) && (!de || i >= de) && (!ate || i <= ate);
+  });
+}
+function ldrHist() {
+  if (!ldrEl('ldrFMaq')) return;
+  ldrFiltrosOpcoes();
+  const ds = ldrFiltrados(), adm = regEhAdmin();
+  const fxs = {}; ds.forEach(function(d) { fxs[d.fx ? d.fx.min + '|' + d.fx.max : 'x'] = d.fx; });
+  const ch = Object.keys(fxs), unica = ch.length === 1 && fxs[ch[0]] ? fxs[ch[0]] : null;
+  const nFora = ds.filter(function(d) { return ldrSit(d.ldr, d.fx) === 'bad'; }).length, vals = ds.map(function(d) { return d.ldr; });
+  ldrEl('ldrResumo').innerHTML = ds.length ?
+    ldrKpi('Medições', ds.length) + ldrKpi('Fora da faixa', nFora, ldrFmt(nFora / ds.length * 100, 0) + '% das medições', nFora ? 'fora' : '') +
+    ldrKpi('LDR mínimo · máximo', ldrFmt(Math.min.apply(null, vals), 4) + ' · ' + ldrFmt(Math.max.apply(null, vals), 4) + ' %') +
+    ldrKpi('LDR médio', ldrFmt(vals.reduce(function(a, b) { return a + b; }, 0) / vals.length, 4) + ' %', 'média simples das medições filtradas') : '';
+  ldrDesenhar(ds, unica, ch.length > 1);
+  const ult = ds.slice().reverse().slice(0, 20);
+  ldrEl('ldrTInfo').textContent = ds.length ? '· mostrando ' + ult.length + ' de ' + ds.length : '';
+  ldrEl('ldrTHead').innerHTML = (adm ? '<th>Admin</th>' : '') + '<th>Data/hora</th><th>Turno</th><th>Máquina</th><th>Tipo</th><th>Cor</th><th>Gram.</th><th>Fornecedor</th><th>Cód. · Lote</th><th>Responsável</th><th class="n">LDR (%)</th><th class="n">Pig/cav. (g)</th><th>Faixa</th>';
+  ldrEl('ldrTab').innerHTML = ult.length ? ult.map(function(d) {
+    return '<tr>' + (adm ? '<td class="ldr-adm"><button type="button" class="wt-admbt" title="Editar medição" aria-label="Editar medição" onclick="ldrEditar(' + d.id + ')">✎</button><button type="button" class="wt-admbt ex" title="Excluir medição" aria-label="Excluir medição" onclick="ldrExcluir(' + d.id + ')">🗑</button></td>' : '') +
+      '<td>' + ldrDataHora(d.quando) + '</td><td>' + escHtml(d.turno) + '</td><td>' + escHtml(d.maq) + '</td><td>' + escHtml(d.tipo) + '</td><td>' + escHtml(d.cor) + '</td><td>' + escHtml(d.gram) + '</td><td>' + escHtml(d.forn) + '</td>' +
+      '<td>' + escHtml(d.cod) + ' · ' + escHtml(d.lote) + '</td><td>' + escHtml(d.resp) + '</td><td class="n"><b>' + ldrFmt(d.ldr, 4) + '</b></td><td class="n">' + ldrFmt(d.pigCav, 5) + '</td>' +
+      '<td>' + ldrPill(ldrSit(d.ldr, d.fx)) + (d.fx ? ' <span class="ldr-fxtxt">' + ldrFmt(d.fx.min, 3) + '–' + ldrFmt(d.fx.max, 3) + '</span>' : '') + '</td></tr>';
+  }).join('') : '<tr><td colspan="' + (adm ? 13 : 12) + '" class="ldr-vazio">' + (LDR.regs.length ? 'Nenhuma medição com esses filtros.' : 'Nenhuma medição cadastrada ainda.') + '</td></tr>';
+}
+function ldrDesenhar(ds, fx, misturadas) {
+  const el = ldrEl('ldrChart'), leg = ldrEl('ldrLeg');
+  if (!ds.length) { el.innerHTML = '<p class="ldr-nota">' + (LDR.regs.length ? 'Nenhuma medição com esses filtros.' : 'Nenhuma medição cadastrada ainda.') + '</p>'; leg.innerHTML = ''; return; }
+  const W = Math.max(320, el.clientWidth || 900), H = 300, ml = 62, mr = 16, mt = 14, mb = 34;
+  let t0 = ds[0].quando.getTime(), t1 = ds[ds.length - 1].quando.getTime(); if (t1 === t0) { t0 -= 864e5; t1 += 864e5; }
+  let vs = ds.map(function(d) { return d.ldr; }); if (fx) vs = vs.concat([fx.min, fx.max]);
+  let lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs); const pad = (hi - lo) * 0.12 || hi * 0.1 || 0.01; lo = Math.max(0, lo - pad); hi += pad;
+  const X = function(t) { return ml + (t - t0) / (t1 - t0) * (W - ml - mr); }, Y = function(v) { return mt + (hi - v) / (hi - lo) * (H - mt - mb); };
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="LDR ao longo do tempo">';
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y + '" y2="' + y + '" class="ldr-gl"/><text x="' + (ml - 8) + '" y="' + (y + 4) + '" text-anchor="end" class="ldr-tx">' + ldrFmt(v, 3) + '</text>'; }
+  s += '<text x="12" y="' + (mt + (H - mt - mb) / 2) + '" class="ldr-tx" transform="rotate(-90 12 ' + (mt + (H - mt - mb) / 2) + ')" text-anchor="middle">LDR (%)</text>';
+  const nd = Math.min(6, Math.max(2, Math.round((W - ml - mr) / 130)));
+  for (let k = 0; k <= nd; k++) { const t = t0 + (t1 - t0) * k / nd, d = new Date(t); s += '<text x="' + X(t) + '" y="' + (H - 12) + '" text-anchor="middle" class="ldr-tx">' + ldrP2(d.getDate()) + '/' + ldrP2(d.getMonth() + 1) + '</text>'; }
+  if (fx) s += '<rect x="' + ml + '" y="' + Y(fx.max) + '" width="' + (W - ml - mr) + '" height="' + Math.max(1, Y(fx.min) - Y(fx.max)) + '" class="ldr-band"/>' +
+    '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(fx.max) + '" y2="' + Y(fx.max) + '" class="ldr-bl"/><line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(fx.min) + '" y2="' + Y(fx.min) + '" class="ldr-bl"/>';
+  if (!misturadas) s += '<path d="' + ds.map(function(d, i) { return (i ? 'L' : 'M') + X(d.quando.getTime()).toFixed(1) + ' ' + Y(d.ldr).toFixed(1); }).join(' ') + '" class="ldr-ln"/>';
+  ds.forEach(function(d, i) {
+    const st = ldrSit(d.ldr, d.fx), cx = X(d.quando.getTime()), cy = Y(d.ldr);
+    s += st === 'bad'
+      ? '<g class="ldr-pt" data-i="' + i + '" tabindex="0"><circle cx="' + cx + '" cy="' + cy + '" r="6" class="ldr-dot bad"/><path d="M' + (cx - 2.5) + ' ' + (cy - 2.5) + 'l5 5M' + (cx + 2.5) + ' ' + (cy - 2.5) + 'l-5 5" stroke="#fff" stroke-width="1.6"/><circle cx="' + cx + '" cy="' + cy + '" r="14" fill="transparent"/></g>'
+      : '<g class="ldr-pt" data-i="' + i + '" tabindex="0"><circle cx="' + cx + '" cy="' + cy + '" r="5" class="ldr-dot"/><circle cx="' + cx + '" cy="' + cy + '" r="14" fill="transparent"/></g>';
+  });
+  s += '</svg><div class="ldr-tip" id="ldrTip"></div>';
+  el.innerHTML = s;
+  leg.innerHTML = (fx ? '<span><i class="ldr-sw band"></i>Faixa ' + ldrFmt(fx.min, 3) + ' – ' + ldrFmt(fx.max, 3) + ' %</span>' : (misturadas ? '<span>Filtre uma cor (ou um código) para ver a faixa no gráfico — cada ponto já usa a sua própria faixa.</span>' : '<span>Sem faixa cadastrada.</span>')) +
+    '<span><i class="ldr-sw dot"></i>Dentro / sem faixa</span><span><i class="ldr-sw dot bad"></i>✕ Fora da faixa</span>';
+  const tip = ldrEl('ldrTip');
+  const mostrar = function(g) {
+    const d = ds[+g.getAttribute('data-i')], st = ldrSit(d.ldr, d.fx), r = g.getBoundingClientRect(), b = el.getBoundingClientRect();
+    tip.innerHTML = '<b>' + ldrFmt(d.ldr, 4) + ' %</b> · ' + (st === 'bad' ? '✕ Fora' : st === 'ok' ? '✓ Dentro' : 'sem faixa') + '<br>' + ldrDataHora(d.quando) + ' · ' + escHtml(d.turno) + '<br>' + escHtml(d.maq) + ' · ' + escHtml(d.cor) + ' · ' + escHtml(d.gram) + ' g<br>' + escHtml(d.forn) + ' · ' + escHtml(d.cod) + '<br>Pig/cav. ' + ldrFmt(d.pigCav, 5) + ' g';
+    tip.style.display = 'block';
+    let x = r.left - b.left + r.width / 2 + 12; const y = r.top - b.top - 10;
+    if (x + tip.offsetWidth > b.width) x = r.left - b.left - tip.offsetWidth - 4;
+    tip.style.left = Math.max(0, x) + 'px'; tip.style.top = Math.max(0, y) + 'px';
+  };
+  el.querySelectorAll('.ldr-pt').forEach(function(g) {
+    g.addEventListener('mouseenter', function() { mostrar(g); }); g.addEventListener('focus', function() { mostrar(g); }); g.addEventListener('click', function() { mostrar(g); });
+    g.addEventListener('mouseleave', function() { tip.style.display = 'none'; }); g.addEventListener('blur', function() { tip.style.display = 'none'; });
+  });
+}
+
+/* ---- Configurações › Faixa de LDR (administrador) ---- */
+async function ldrFaixaRender(recarregar) {
+  const el = ldrEl('ldrFaixaCard'); if (!el) return;
+  const adm = regEhAdmin(); el.hidden = !adm; if (!adm) return;
+  if (recarregar || !LDR.fxEd) {
+    el.innerHTML = '<div class="sectiontitle">Faixa de LDR (mínimo e máximo)</div><div class="loading-row"><div class="spinner"></div> Carregando as faixas…</div>';
+    try { await ldrEsperarConexao(); await ldrCarregarFaixas(); }
+    catch (e) { el.innerHTML = '<div class="sectiontitle">Faixa de LDR</div><p class="note" style="color:var(--danger)">Não foi possível ler as faixas: ' + escHtml((e && e.message) || e) + '</p>'; return; }
+    LDR.fxEd = LDR.faixas.map(function(f) { return Object.assign({}, f); });
+  }
+  const cores = lmOpcoesLista('cores');
+  el.innerHTML = '<div class="sectiontitle">Faixa de LDR (mínimo e máximo)</div>' +
+    '<p class="note" style="margin-top:0;">Faixa por <b>cor</b>. Se precisar, cadastre uma faixa só para um <b>código de pigmento</b> — ela vale no lugar da faixa da cor. Sem faixa cadastrada, o LDR aparece como "sem faixa". Cada medição guarda a faixa que valia no dia em que foi salva.</p>' +
+    '<div class="ldr-tw"><table class="ldr-tab ldr-fx"><thead><tr><th>Cor</th><th>Código do pigmento <span class="ldr-opc">(opcional)</span></th><th>LDR mínimo (%)</th><th>LDR máximo (%)</th><th></th></tr></thead><tbody>' +
+    (LDR.fxEd.length ? LDR.fxEd.map(function(f, i) {
+      const ops = cores.indexOf(f.cor) > -1 || !f.cor ? cores : [f.cor].concat(cores);
+      return '<tr><td><select data-i="' + i + '" data-k="cor"><option value="">Selecione…</option>' + ops.map(function(c) { return '<option value="' + escHtml(c) + '"' + (c === f.cor ? ' selected' : '') + '>' + escHtml(c) + '</option>'; }).join('') + '</select></td>' +
+        '<td><input data-i="' + i + '" data-k="cod" value="' + escHtml(f.cod) + '" placeholder="todos os códigos"></td>' +
+        '<td><input data-i="' + i + '" data-k="min" value="' + escHtml(f.min) + '" inputmode="decimal" placeholder="ex.: 0,040"></td>' +
+        '<td><input data-i="' + i + '" data-k="max" value="' + escHtml(f.max) + '" inputmode="decimal" placeholder="ex.: 0,055"></td>' +
+        '<td><button type="button" class="crit-btn-mini excluir" onclick="ldrFaixaTirar(' + i + ')">Excluir</button></td></tr>';
+    }).join('') : '<tr><td colspan="5" class="ldr-vazio">Nenhuma faixa cadastrada.</td></tr>') + '</tbody></table></div>' +
+    '<p class="ldr-erro" id="ldrFxErro" hidden></p><div class="ldr-acoes" style="justify-content:flex-start"><button type="button" class="btn btn-outline" onclick="ldrFaixaNova()">+ Incluir faixa</button><button type="button" class="btn btn-accent" id="ldrFxSalvar" onclick="ldrFaixaSalvar()">Salvar faixas</button></div>';
+  el.querySelectorAll('[data-k]').forEach(function(e) {
+    e.addEventListener(e.tagName === 'SELECT' ? 'change' : 'input', function() { if (e.getAttribute('data-k') === 'min' || e.getAttribute('data-k') === 'max') numFiltrar(e); LDR.fxEd[+e.getAttribute('data-i')][e.getAttribute('data-k')] = e.value; });
+  });
+}
+function ldrFaixaNova() { LDR.fxEd.push({ cor: '', cod: '', min: '', max: '' }); ldrFaixaRender(); }
+function ldrFaixaTirar(i) { LDR.fxEd.splice(i, 1); ldrFaixaRender(); }
+async function ldrFaixaSalvar() {
+  const err = ldrEl('ldrFxErro'), bt = ldrEl('ldrFxSalvar'), erro = function(t) { err.textContent = t; err.hidden = false; };
+  err.hidden = true;
+  const vistos = {};
+  for (const f of LDR.fxEd) {
+    f.cor = String(f.cor || '').trim(); f.cod = String(f.cod || '').trim();
+    const a = npAnalisar(f.min), b = npAnalisar(f.max);
+    if (a.ambiguo || b.ambiguo) return erro('Use vírgula para os decimais (ex.: 0,045). "' + (a.ambiguo ? a.valor : b.valor) + '" parece ponto de milhar.');
+    f.min = a.valor; f.max = b.valor;
+    if (!f.cor && !f.cod) return erro('Cada faixa precisa de uma cor ou de um código do pigmento.');
+    if (!isFinite(ldrNum(f.min)) || !isFinite(ldrNum(f.max))) return erro('Preencha o mínimo e o máximo (números) de ' + (f.cod || f.cor) + '.');
+    if (ldrNum(f.min) > ldrNum(f.max)) return erro('Em ' + (f.cod || f.cor) + ', o mínimo não pode ser maior que o máximo.');
+    const k = f.cod ? 'k:' + f.cod.toUpperCase() : 'c:' + norm(f.cor);
+    if (vistos[k]) return erro('Faixa repetida para ' + (f.cod ? 'o código ' + f.cod : 'a cor ' + f.cor) + '.');
+    vistos[k] = 1;
+  }
+  bt.disabled = true; bt.textContent = 'Salvando…';
+  try {
+    await lstIniciar();
+    if (!LST.listas.TabelaListas) throw new Error(MSG_SEM_ACESSO_LISTAS);
+    const c = await lstColunas('TabelaListas'), lid = LST.listas.TabelaListas;
+    const campos = function(f) { return lstCamposItem(c, { tipo: LDR_FAIXA_TIPO, valor: JSON.stringify({ c: f.cor, k: f.cod, mn: f.min, mx: f.max }) }, LDR_FAIXA_TIPO); };
+    const orig = {}; LDR.faixas.forEach(function(f) { orig[f._id] = f; });
+    const ficam = {}, novos = [], reqs = [];
+    LDR.fxEd.forEach(function(f) {
+      if (f._id && orig[f._id]) {
+        ficam[f._id] = 1; const o = orig[f._id];
+        if (o.cor !== f.cor || o.cod !== f.cod || o.min !== f.min || o.max !== f.max) reqs.push({ method: 'PATCH', url: lstSite() + '/lists/' + lid + '/items/' + f._id + '/fields', body: campos(f) });
+      } else novos.push(campos(f));
+    });
+    const apagar = LDR.faixas.filter(function(f) { return !ficam[f._id]; }).map(function(f) { return f._id; });
+    if (reqs.length) await lstExecutarLotes(reqs);
+    if (novos.length) await lstIncluirCampos('TabelaListas', novos);
+    if (apagar.length) await lstExcluirIds('TabelaListas', apagar);
+    lstInvalidar('TabelaListas');
+    LDR.fxEd = null; await ldrFaixaRender(true);
+    mostrarToast('Faixas de LDR salvas.');
+    ldrCalc();
+  } catch (e) { erro('Não foi possível salvar: ' + ((e && e.message) || e)); }
+  finally { const b2 = ldrEl('ldrFxSalvar'); if (b2) { b2.disabled = false; b2.textContent = 'Salvar faixas'; } }
+}
+
+/* ---- celular/tablet: "Cadastro LDR" abre direto a Nova medição ---- */
+async function ldrOpAbrir() {
+  opIr('ldr');
+  ldrMontarForm('opLdrBody');
+  try { await ldrEsperarConexao(); await ldrCarregarFaixas(); if (!LDR.carregado) ldrCarregar().then(ldrPreencherListas).catch(function() {}); }
+  catch (e) { console.warn('[LDR] ' + ((e && e.message) || e)); }
+  ldrPreencherListas(); ldrCalc();
+}
+
+/* ---- ganchos ---- */
+(function() {
+  const mp = mudarPagina;
+  mudarPagina = function(p) {
+    const r = mp.apply(this, arguments);
+    if (p === 'ldr') ldrAbrirPagina();
+    if (p === 'configuracoes') ldrFaixaRender(true);
+    return r;
+  };
+  const oi = opIr;
+  opIr = function(tela) {
+    const r = oi.apply(this, arguments);
+    const s = ldrEl('opLdr'); if (s) s.hidden = tela !== 'ldr';
+    return r;
+  };
+  const cl = carregarListas;
+  carregarListas = async function() { const r = await cl.apply(this, arguments); try { ldrPreencherListas(); ldrCalc(); } catch (e) {} return r; };
+  window.addEventListener('resize', function() { const h = ldrEl('ldrHistWrap'); if (h && !h.hidden && document.getElementById('pageLdr') && !document.getElementById('pageLdr').hidden) ldrHist(); });
+  const css = document.createElement('style');
+  css.textContent = '#pageLdr{max-width:1150px}' +
+    '.ldr-abas{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:14px;flex-wrap:wrap}' +
+    '.ldr-abas button{border:0;background:none;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:650;color:var(--fg-dim);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}' +
+    '.ldr-abas button.on{color:var(--accent);border-bottom-color:var(--accent)}' +
+    '.ldr-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}' +
+    '.ldr-h{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--fg-dim);margin:2px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}' +
+    '.ldr-hinfo{text-transform:none;letter-spacing:0;font-weight:500}' +
+    '.ldr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}' +
+    '.ldr-f label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--fg-dim);margin-bottom:4px}' +
+    '.ldr-f input,.ldr-f select{width:100%;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:8px 10px;font:inherit;font-size:14.5px;color:var(--fg);min-height:38px}' +
+    '.ldr-f input:focus,.ldr-f select:focus{outline:2px solid var(--accent);outline-offset:-1px;background:var(--surface)}' +
+    '.ldr-f input.erro{border-color:var(--danger);background:var(--danger-bg)}' +
+    '.ldr-f.ldr-tipo{grid-column:1/-1}.ldr-tg{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:4px}' +
+    '.ldr-tg button{border:0;background:none;padding:8px 18px;border-radius:7px;font:inherit;font-weight:650;color:var(--fg-dim);cursor:pointer}.ldr-tg button.on{background:var(--accent);color:var(--accent-ink)}' +
+    '.ldr-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}' +
+    '.ldr-k{border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0}.ldr-k small{display:block;font-size:10.5px;color:var(--fg-dim);text-transform:uppercase;letter-spacing:.4px}' +
+    '.ldr-k b{display:block;font-size:19px;margin-top:2px;font-weight:650;overflow-wrap:anywhere}.ldr-k i{display:block;font-style:normal;font-size:11.5px;color:var(--fg-dim);margin-top:3px}' +
+    '.ldr-k.p{border-color:var(--accent-border);background:var(--accent-soft)}.ldr-k.fora{border-color:var(--danger);background:var(--danger-bg)}.ldr-k.dentro{border-color:var(--ok);background:var(--ok-bg)}' +
+    '.ldr-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}' +
+    '.ldr-pill.ok{background:var(--ok-bg);color:var(--ok)}.ldr-pill.bad{background:var(--danger-bg);color:var(--danger)}.ldr-pill.sem{background:var(--surface-2);color:var(--fg-dim)}' +
+    '.ldr-nota{font-size:12px;color:var(--fg-dim);margin:8px 0 0}.ldr-res .ldr-nota{grid-column:1/-1;margin:0}.ldr-opc{text-transform:none;letter-spacing:0;font-weight:400}' +
+    '.ldr-bt{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--fg);text-transform:none;letter-spacing:0}' +
+    '.ldr-bt.ac{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:11px 20px;font-size:14.5px}.ldr-bt:disabled{opacity:.45;cursor:not-allowed}' +
+    '.ldr-acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}' +
+    '.ldr-ok{background:var(--ok-bg);border:1px solid var(--ok);color:var(--ok);border-radius:10px;padding:9px 12px;margin-top:12px;font-weight:600}' +
+    '.ldr-erro{color:var(--danger);font-size:13px;font-weight:600;margin:10px 0 0}' +
+    '.ldr-edit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:13px}' +
+    '.ldr-filtros{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 10px;align-items:end}.ldr-filtros .ldr-f select,.ldr-filtros .ldr-f input{font-size:13px;padding:6px 8px;min-height:34px}' +
+    '.ldr-resumo{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ldr-resumo .ldr-k{min-width:150px;flex:1}' +
+    '.ldr-chart{position:relative}.ldr-chart svg{display:block;width:100%;height:auto}' +
+    '.ldr-gl{stroke:var(--border)}.ldr-tx{font-size:11px;fill:var(--fg-dim)}.ldr-band{fill:var(--accent-soft)}.ldr-bl{stroke:var(--accent);stroke-dasharray:5 4;stroke-width:1}' +
+    '.ldr-ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}.ldr-dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}.ldr-dot.bad{fill:var(--danger)}.ldr-pt{cursor:pointer;outline:none}' +
+    '.ldr-tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--surface);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.4;box-shadow:0 4px 14px var(--shadow-dropdown);white-space:nowrap;display:none;z-index:2}' +
+    '.ldr-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--fg-dim);margin:6px 0 0}.ldr-leg span{display:inline-flex;align-items:center;gap:6px}' +
+    '.ldr-sw{display:inline-block;width:14px;height:10px;border-radius:3px}.ldr-sw.band{background:var(--accent-soft);border:1px dashed var(--accent)}.ldr-sw.dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}.ldr-sw.dot.bad{background:var(--danger)}' +
+    '.ldr-tw{overflow-x:auto}.ldr-tab{width:100%;border-collapse:collapse;font-size:12.5px;min-width:860px}.ldr-tab.ldr-fx{min-width:620px}' +
+    '.ldr-tab th,.ldr-tab td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;white-space:nowrap}.ldr-tab th{font-size:10px;text-transform:uppercase;color:var(--fg-faint);font-weight:650;letter-spacing:.4px;background:var(--surface-2)}' +
+    '.ldr-tab td.n,.ldr-tab th.n{text-align:right;font-variant-numeric:tabular-nums}.ldr-fxtxt{color:var(--fg-dim);font-size:11.5px}.ldr-vazio{color:var(--fg-dim)}.ldr-adm{white-space:nowrap}' +
+    '.ldr-fx td input,.ldr-fx td select{width:100%;min-width:110px;border:1px solid var(--border);background:var(--surface-2);border-radius:6px;padding:6px 8px;font:inherit;color:var(--fg)}' +
+    '.op-big.ldr{border-color:var(--border)!important}#opLdr .op-body{max-width:760px}#opLdr .ldr-f input,#opLdr .ldr-f select{font-size:16px}' +
+    '@media (max-width:900px){.ldr-g{grid-template-columns:1fr 1fr}.ldr-res{grid-template-columns:1fr 1fr}.ldr-filtros{grid-template-columns:1fr 1fr}.ldr-k b{font-size:16.5px}}' +
+    '@media (max-width:460px){.ldr-g{grid-template-columns:1fr}.ldr-f.ldr-tipo .ldr-tg{display:flex}.ldr-tg button{flex:1}.ldr-bt.ac{width:100%}}';
+  document.head.appendChild(css);
 })();
 
 </script>
