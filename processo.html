@@ -1153,7 +1153,7 @@
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big ldr" onclick="ldrOpAbrir()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></svg></span><span class="op-bt"><b>Cadastro LDR</b><span>Nova medição do LDR do consumo de pigmento</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 28/12/2026 15:15</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 28/12/2026 15:30</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1216,7 +1216,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>28/12/2026 15:15</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>28/12/2026 15:30</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -8785,7 +8785,7 @@ function mmHtmlHistorico(evs, m) {
       '<div class="mm-hcorpo"><div class="mm-htxt"><div class="mm-hquando">' + mmEsc((e.data || 'sem data') + (e.hora ? ' ' + e.hora : '')) + ' · ' + mmEsc(e.resp || '—') + '</div>' +
       (e.mudanca ? '<div style="font-weight:600">' + mmEsc(e.mudanca) + '</div>' : '') + '<div>' + mmEsc(e.desc) + '</div>' +
       (e.origem === 'planilha' ? '<div class="mm-himp">Importado da planilha (registros antigos não têm foto)</div>' : '') +
-      (adm ? '<div class="mm-hadm"><button type="button" data-adm="data" data-ids="' + g.map(function(x) { return x.id; }).join(',') + '">' + MM_SVG.relogio + 'Data e hora</button><button type="button" data-adm="excluir" data-ids="' + g.map(function(x) { return x.id; }).join(',') + '">' + MM_SVG.lixo + 'Excluir</button></div>' : '') +
+      (adm ? '<div class="mm-hadm"><button type="button" data-adm="data" data-ids="' + g.map(function(x) { return x.id; }).join(',') + '">' + MM_SVG.edit + 'Editar</button><button type="button" data-adm="excluir" data-ids="' + g.map(function(x) { return x.id; }).join(',') + '">' + MM_SVG.lixo + 'Excluir</button></div>' : '') +
       '</div>' + foto + '</div></div>';
   }).join('');
 }
@@ -9166,19 +9166,41 @@ function mmAdmData(ids) {
   if (!mmEhAdmin()) return;
   const evs = mmEvsPorIds(ids); if (!evs.length) return;
   const e = evs[0], iso = mmIsoDe(e.data);
-  const f = mmModal('<h3>Mudar data e hora</h3><p class="sub">' + mmEsc(mmDescEvs(evs)) + (evs.length > 1 ? ' — vale para as ' + evs.length + ' cavidades do grupo' : '') + '</p>' +
+  const rot = e.tipo === 'isolada' ? 'Motivo do isolamento' : e.tipo === 'liberada' ? 'O que foi feito para liberar' : 'Descrição';
+  const f = mmModal('<h3>Editar registro do histórico</h3><p class="sub">' + mmEsc(mmDescEvs(evs)) + (evs.length > 1 ? ' — vale para as ' + evs.length + ' cavidades do grupo' : '') + '</p>' +
+    '<div class="mm-fld"><label for="mmAResp">Responsável</label><input type="text" id="mmAResp" maxlength="80" value="' + mmEsc(e.resp) + '"></div>' +
+    '<div class="mm-fld"><label for="mmADesc">' + rot + '</label><textarea id="mmADesc" maxlength="2000">' + mmEsc(e.desc) + '</textarea></div>' +
     '<div class="mm-grid2"><div class="mm-fld"><label for="mmAData">Data</label><input type="date" id="mmAData" value="' + mmEsc(iso) + '"></div><div class="mm-fld"><label for="mmAHora">Hora</label><input type="time" id="mmAHora" value="' + mmEsc(e.hora || '') + '"></div></div>' +
-    '<p class="mm-opc" style="margin:0">Somente o administrador vê esta opção. A ordem do histórico e a situação das cavidades são recalculadas pela nova data.</p>' +
-    '<div class="mm-erro" id="mmFErro" hidden></div><div class="mm-rodape"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn btn-accent" id="mmFSalvar">Salvar data e hora</button></div>');
+    '<p class="mm-opc" style="margin:0">Somente o administrador vê esta opção. O registro vai para a posição da nova data e hora no histórico e no PDF; a situação das cavidades segue o registro mais recente.</p>' +
+    '<div class="mm-aviso" id="mmAAviso" hidden></div><div class="mm-erro" id="mmFErro" hidden></div><div class="mm-rodape"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn btn-accent" id="mmFSalvar">Salvar</button></div>');
+  let confirmado = false;
+  f.addEventListener('input', function() { if (confirmado) { confirmado = false; mmEl('mmAAviso').hidden = true; mmEl('mmFSalvar').textContent = 'Salvar'; } });
   f.onsubmit = function(ev) {
     ev.preventDefault();
-    const d = mmEl('mmAData').value, h = mmEl('mmAHora').value;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { mmErroForm('Informe a data.'); return; }
+    const resp = mmEl('mmAResp').value.trim(), desc = mmEl('mmADesc').value.trim(), d = mmEl('mmAData').value, h = mmEl('mmAHora').value, falta = [];
+    if (!resp) falta.push('o responsável');
+    if (!desc) falta.push(rot.toLowerCase());
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) falta.push('a data');
+    if (falta.length) { mmErroForm('Preencha ' + falta.join(', ') + '.'); return; }
+    if (d + ' ' + (h || '00:00') > mmAgora().iso + ' ' + mmAgora().hora) { mmErroForm('A data e a hora não podem ser no futuro.'); return; }
     const data = d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4);
+    // a nova data muda a situação de alguma cavidade? (ex.: isolamento levado para antes de uma liberação)
+    if (!confirmado && evs.some(function(x) { return x.tipo === 'isolada' || x.tipo === 'liberada'; })) {
+      const m = MM.atual, antes = mmSituacao(m), ids = {}; evs.forEach(function(x) { ids[x.id] = 1; });
+      const salvo = MM.hist;
+      MM.hist = salvo.map(function(x) { return ids[x.id] ? Object.assign({}, x, { data: data, hora: h || '', iso: d }) : x; }).sort(function(a, b) { return mmChaveEv(a) < mmChaveEv(b) ? -1 : 1; });
+      const depois = mmSituacao(m); MM.hist = salvo;
+      const muda = mmLugares(m.desenho).filter(function(L) { const a = antes[L.id], b = depois[L.id]; return (a && a.tipo === 'isolada') !== (b && b.tipo === 'isolada'); });
+      if (muda.length) {
+        const av = mmEl('mmAAviso');
+        av.textContent = 'Atenção: com essa data, ' + muda.map(function(L) { const b = depois[L.id], iso2 = !!(b && b.tipo === 'isolada'); return L.cav + '(' + L.cast + ') passa a aparecer como ' + (iso2 ? 'isolada' : 'ativa'); }).join('; ') + ', porque a situação segue o registro mais recente. Clique em "Salvar mesmo assim" para confirmar.';
+        av.hidden = false; mmEl('mmFSalvar').textContent = 'Salvar mesmo assim'; confirmado = true; return;
+      }
+    }
     mmSalvando(f, async function() {
-      for (const x of evs) await mmAtualizar('hist', x.id, { mmData: data, mmHora: h || '', mmDataIso: d });
+      for (const x of evs) await mmAtualizar('hist', x.id, { mmResp: resp, mmDesc: desc, mmData: data, mmHora: h || '', mmDataIso: d });
       await mmCarregar(true);
-      f._fechar(); mmRerender(); mostrarToast('Data e hora alteradas.');
+      f._fechar(); mmRerender(); mostrarToast(evs.length > 1 ? evs.length + ' registros alterados.' : 'Registro alterado.');
     });
   };
 }
