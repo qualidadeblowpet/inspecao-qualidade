@@ -900,6 +900,8 @@
   .mm-drop .mm-acoes{justify-content:center}
   .mm-prev img{max-width:180px;max-height:140px;border-radius:8px;border:1px solid var(--border);display:block}
   .mm-quando{font-size:12px;color:var(--fg-dim);background:var(--surface-2);border-radius:8px;padding:8px 10px}
+  .mm-admdata{display:flex;flex-direction:column;gap:6px;border:1px dashed var(--border);border-radius:10px;padding:8px 10px}.mm-admtag{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--fg-faint)}
+  .mm-fld input[type=time]{border:1px solid var(--border);background:var(--surface-2);color:var(--fg);border-radius:9px;padding:7px 11px;width:100%;font:inherit;font-size:13.5px;min-height:38px}
   .mm-erro{color:var(--danger);font-size:12.5px;font-weight:600}
   .mm-aviso{color:var(--warn);font-size:12.5px;font-weight:600}
   .mm-rodape{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
@@ -1151,7 +1153,7 @@
       <button type="button" class="op-big sop" onclick="opAbrirProcesso('sop')"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 4v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 13h8"/></svg></span><span class="op-bt"><b>Sopro</b><span>Registro do check list e últimos registros das sopradoras</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big mol" onclick="mmoAbrirLista()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><circle cx="8.5" cy="15.5" r="2"/><path d="m13.8 13.8 3.4 3.4M17.2 13.8l-3.4 3.4"/></svg></span><span class="op-bt"><b>Moldes</b><span>Mapa do molde por máquina e cavidades isoladas</span></span><span class="op-chev">›</span></button>
       <button type="button" class="op-big ldr" onclick="ldrOpAbrir()"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></svg></span><span class="op-bt"><b>Cadastro LDR</b><span>Nova medição do LDR do consumo de pigmento</span></span><span class="op-chev">›</span></button>
-      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 22/12/2026 15:09</span></div>
+      <div class="op-foot"><a class="portal-volta hidden" id="opPortal" href="https://qualidadeblowpet.github.io/inspecao-qualidade/portal.html" title="Voltar ao Portal da Qualidade"><span class="pv-seta">‹</span><span class="pv-ic"><i></i><i></i></span><span>Portal da Qualidade<small>Inspeção · Sistema da Qualidade</small></span></a><span id="opEmail"></span><div class="op-footbtns"><button type="button" onclick="logout()">Sair</button><button type="button" onclick="usarVersaoCompleta()">Abrir versão completa</button></div><span class="op-ver">Versão do sistema: 28/12/2026 15:15</span></div>
     </section>
     <section id="opDash" hidden>
       <div class="op-top"><button type="button" class="op-back" onclick="opIr('home')" aria-label="Voltar">‹</button><div><div class="op-ttl" id="opDashTitulo">Injetora</div><div class="op-sub">Registros do turno de cada máquina</div></div><button type="button" class="op-refresh" onclick="opCarregar(OP.proc)" aria-label="Atualizar">↻</button></div>
@@ -1214,7 +1216,7 @@
         </div>
       </nav>
       <button type="button" class="a-opbtn" id="btnVersaoOperacao" onclick="usarVersaoOperacao()" hidden>Voltar à versão da operação</button>
-      <div class="a-versao"><span>Versão do sistema: <b>22/12/2026 15:09</b></span></div>
+      <div class="a-versao"><span>Versão do sistema: <b>28/12/2026 15:15</b></span></div>
       <div class="a-user"><span class="av" id="userAv">·</span><div class="who"><b id="userNome">—</b><small id="userEmail"></small></div><button type="button" class="a-ic-btn" title="Sair" aria-label="Sair" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
     </aside>
 
@@ -8839,9 +8841,13 @@ function mmLigarFoto(f) {
   mmEl('mmFotoCam').onchange = function() { ler(this); };
   mmEl('mmFotoArq').onchange = function() { ler(this); };
 }
-function mmRodapeForm(txt, cls) {
+function mmRodapeForm(txt, cls, comData) {
   const a = mmAgora();
-  return '<div class="mm-quando">Data e hora são gravadas sozinhas ao salvar (agora: ' + a.data + ' ' + a.hora + ').</div><div class="mm-erro" id="mmFErro" hidden></div>' +
+  const quando = comData && mmEhAdmin()
+    ? '<div class="mm-admdata"><span class="mm-admtag">Administrador</span><div class="mm-grid2"><div class="mm-fld"><label for="mmFData">Data</label><input type="date" id="mmFData" value="' + a.iso + '"></div>' +
+      '<div class="mm-fld"><label for="mmFHora">Hora</label><input type="time" id="mmFHora" value="' + a.hora + '"></div></div><span class="mm-opc">Já vem com agora. Mude só para lançar um isolamento ou uma liberação que aconteceu antes.</span></div>'
+    : '<div class="mm-quando">Data e hora são gravadas sozinhas ao salvar (agora: ' + a.data + ' ' + a.hora + ').</div>';
+  return quando + '<div class="mm-erro" id="mmFErro" hidden></div>' +
     '<div class="mm-rodape"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn ' + cls + '" id="mmFSalvar">' + txt + '</button></div>';
 }
 function mmErroForm(msgs) { const e = mmEl('mmFErro'); e.textContent = msgs; e.hidden = !msgs; }
@@ -8869,7 +8875,7 @@ function mmAbrirForm(tipo, Ls) {
       '<p class="mm-opc" style="margin:0">O mesmo nome, motivo e foto valem para todas. Cada cavidade fica com o seu registro, e o histórico mostra o grupo junto.</p>' : '') +
     '<div class="mm-fld"><label for="mmFNome">Seu nome</label><input type="text" id="mmFNome" autocomplete="name" maxlength="80"></div>' +
     '<div class="mm-fld"><label for="mmFDesc">' + (iso ? 'Motivo do isolamento' : 'O que foi feito para liberar') + '</label><textarea id="mmFDesc" maxlength="2000"></textarea></div>' +
-    mmCampoFoto(true) + mmRodapeForm(iso ? (varias ? 'Isolar ' + Ls.length + ' cavidades' : 'Isolar cavidade') : (varias ? 'Liberar ' + Ls.length + ' cavidades' : 'Liberar cavidade'), iso ? 'mm-red' : 'mm-grn'));
+    mmCampoFoto(true) + mmRodapeForm(iso ? (varias ? 'Isolar ' + Ls.length + ' cavidades' : 'Isolar cavidade') : (varias ? 'Liberar ' + Ls.length + ' cavidades' : 'Liberar cavidade'), iso ? 'mm-red' : 'mm-grn', true));
   mmLigarFoto(f);
   f.onsubmit = function(ev) {
     ev.preventDefault();
@@ -8877,6 +8883,13 @@ function mmAbrirForm(tipo, Ls) {
     if (!resp) falta.push('digite o seu nome');
     if (!desc) falta.push(iso ? 'descreva o motivo' : 'descreva o que foi feito');
     if (!f._foto) falta.push('anexe uma foto');
+    let qd = null;   // data e hora escolhidas pelo administrador
+    if (mmEl('mmFData')) {
+      const di = mmEl('mmFData').value, hi = mmEl('mmFHora').value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(di) || !/^\d{2}:\d{2}$/.test(hi)) falta.push('informe a data e a hora');
+      else if (di + ' ' + hi > mmAgora().iso + ' ' + mmAgora().hora) falta.push('a data e a hora não podem ser no futuro');
+      else qd = { data: di.slice(8, 10) + '/' + di.slice(5, 7) + '/' + di.slice(0, 4), hora: hi, iso: di };
+    }
     if (falta.length) { mmErroForm('Para salvar: ' + falta.join(', ') + '.'); return; }
     mmSalvando(f, async function() {
       await mmCarregar(true);                         // confere se ninguém mudou antes
@@ -8889,9 +8902,13 @@ function mmAbrirForm(tipo, Ls) {
         return true;
       });
       if (!alvo.length) { f._fechar(); MM.atual = m2; MM.selVarias = {}; mmRenderMolde(); mostrarToast((varias ? 'Essas cavidades já estão ' : 'Esta cavidade já está ') + (iso ? 'isoladas' : 'ativas') + ' (outra pessoa registrou antes).', true); return; }
+      if (qd) {   // a situação segue o registro mais recente: a data escolhida tem de ser depois do último isolar/liberar da cavidade
+        const novo = qd.iso + ' ' + qd.hora, depois = alvo.filter(function(L2) { const e = st[L2.id]; return e && ((e.iso || '0000-00-00') + ' ' + (e.hora || '00:00')) > novo; });
+        if (depois.length) throw new Error(depois.map(function(L2) { const e = st[L2.id]; return L2.cav + '(' + L2.cast + ') tem registro mais recente (' + (e.tipo === 'isolada' ? 'isolada' : 'liberada') + ' em ' + e.data + (e.hora ? ' ' + e.hora : '') + ')'; }).join('; ') + ' — escolha uma data e hora depois dele');
+      }
       const foto = await mmEnviarFoto(f._foto.blob, m2, (iso ? 'isolada_' : 'liberada_') + (alvo.length > 1 ? alvo.length + '_cavidades' : alvo[0].cav + '(' + alvo[0].cast + ')'));
       const lote = alvo.length > 1 ? 'G' + Date.now().toString(36) : '';
-      await mmIncluir('hist', alvo.map(function(L2) { const o = mmComFoto(mmEventoBase(m2, L2, tipo, resp, desc), foto); if (lote) o.mmLote = lote; return mmCampos('hist', o); }));
+      await mmIncluir('hist', alvo.map(function(L2) { const o = mmComFoto(mmEventoBase(m2, L2, tipo, resp, desc), foto); if (lote) o.mmLote = lote; if (qd) { o.mmData = qd.data; o.mmHora = qd.hora; o.mmDataIso = qd.iso; } return mmCampos('hist', o); }));
       await mmCarregar(true);
       f._fechar(); MM.atual = MM.moldes.find(function(x) { return x.id === m.id; }) || m2; MM.multi = false; MM.selVarias = {}; mmRenderMolde();
       mostrarToast((alvo.length > 1 ? alvo.length + ' cavidades ' + (iso ? 'isoladas' : 'liberadas') : mmNomeLugar(alvo[0]) + (iso ? ' isolada' : ' liberada')) + '.' + (pular.length ? ' ' + pular.join(', ') + ' já estava' + (pular.length > 1 ? 'm' : '') + ' assim.' : ''));
@@ -9627,21 +9644,32 @@ function mmDesenharPdf(doc, m, fontes) {
   doc.setFont(FT, 'bold'); cor('tinta'); doc.text('29(29)', RX + 36, ry); const w29 = doc.getTextWidth('29(29)'); doc.setFont(FT, 'normal'); cor('dim'); doc.text(' = cavidade(castanha)', RX + 36 + w29, ry);
   ry += 4;
   // tabela de isoladas
-  const linhas = lug.filter(isoDe).map(function(L) { const e = st[L.id]; return { L: L, e: e, k: mmChaveEv(e) }; }).sort(function(p, q) { return p.k < q.k ? 1 : -1; })
-    .map(function(p) { return [p.L.cav + '(' + p.L.cast + ')', p.e.data ? p.e.data + (p.e.hora ? ' ' + p.e.hora : '') : '—', p.e.desc || '—', p.e.resp || '—']; });
+  // Agrupa (28/12/2026): mesmo motivo + mesmo responsável + mesmo dia de isolamento = 1 linha, cavidades em ordem
+  const gruposIso = {}, ordemIso = [];
+  lug.filter(isoDe).forEach(function(L) {
+    const e = st[L.id], k = mmChaveEv(e), g = norm(e.desc) + '|' + norm(e.resp) + '|' + (e.iso || e.data || '');
+    if (!gruposIso[g]) { gruposIso[g] = { itens: [], k: k, e: e }; ordemIso.push(g); }
+    const G = gruposIso[g]; G.itens.push(L); if (k > G.k) { G.k = k; G.e = e; }
+  });
+  const numCavPdf = function(L) { const n = parseInt(String(L.cav).replace(/\D/g, ''), 10); return isNaN(n) ? 1e9 : n; };
+  const linhas = ordemIso.map(function(g) { return gruposIso[g]; }).sort(function(p, q) { return p.k < q.k ? 1 : -1; }).map(function(G) {
+    G.itens.sort(function(a, b) { return numCavPdf(a) - numCavPdf(b) || String(a.cav).localeCompare(String(b.cav)); });
+    const e = G.e, r = [G.itens.map(function(L) { return L.cav + '(' + L.cast + ')'; }).join(', '), String(G.itens.length), e.data ? e.data + (e.hora ? ' ' + e.hora : '') : '—', e.desc || '—', e.resp || '—'];
+    r.nCav = G.itens.length; return r;
+  });
   cor('escuro', 'f'); doc.roundedRect(RX, ry, RW, 6, 1, 1, 'F'); doc.setFont(FT, 'bold'); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255); doc.text('CAVIDADES ISOLADAS', RX + 2.5, ry + 4.2); ry += 7;
   if (!linhas.length) { doc.setFont(FT, 'normal'); doc.setFontSize(8.5); cor('dim'); doc.text('Nenhuma cavidade isolada.', RX + 1.5, ry + 5); }
   else {
     // Só 1 folha: entram as isoladas mais recentes que couberem; as demais viram uma linha de aviso.
     const LIM = H - MG - 13;
     const opcoes = function(corpo) { return {
-      startY: ry, head: [['CAV.(CAST.)', 'ISOLADA EM', 'MOTIVO', 'RESPONSÁVEL']], body: corpo, margin: { left: RX, right: MG, top: MG, bottom: H - LIM }, tableWidth: RW, theme: 'plain',
+      startY: ry, head: [['CAVIDADES · CAV.(CAST.)', 'QTD', 'ISOLADA EM', 'MOTIVO', 'RESPONSÁVEL']], body: corpo, margin: { left: RX, right: MG, top: MG, bottom: H - LIM }, tableWidth: RW, theme: 'plain',
       styles: { font: FT, fontSize: 7.8, cellPadding: { top: 1.3, bottom: 1.3, left: 1.4, right: 1.4 }, textColor: COR.tinta, lineColor: COR.linha, lineWidth: { bottom: 0.25 }, valign: 'top', overflow: 'linebreak' },
       headStyles: { fontStyle: 'bold', fontSize: 6.5, textColor: COR.dim, lineColor: COR.borda, lineWidth: { bottom: 0.3 } },
-      columnStyles: { 0: { fontStyle: 'bold', cellWidth: 19 }, 1: { cellWidth: 25 }, 3: { cellWidth: 22 } } }; };
+      columnStyles: { 0: { fontStyle: 'bold', cellWidth: Math.max(30, RW * 0.34) }, 1: { cellWidth: 9, halign: 'center' }, 2: { cellWidth: 20 }, 4: { cellWidth: 22 } } }; };
     const corpoCom = function(n) {
       const c = linhas.slice(0, n);
-      if (n < linhas.length) { const f = linhas.length - n; c.push([{ content: '+ ' + f + ' cavidade' + (f > 1 ? 's isoladas não cabem' : ' isolada não cabe') + ' nesta folha — veja no sistema (Mapa do Molde).', colSpan: 4, styles: { fontStyle: 'normal', textColor: COR.dim } }]); }
+      if (n < linhas.length) { const f = linhas.slice(n).reduce(function(s, r) { return s + r.nCav; }, 0); c.push([{ content: '+ ' + f + ' cavidade' + (f > 1 ? 's isoladas não cabem' : ' isolada não cabe') + ' nesta folha — veja no sistema (Mapa do Molde).', colSpan: 5, styles: { fontStyle: 'normal', textColor: COR.dim } }]); }
       return c;
     };
     const J = (window.jspdf && window.jspdf.jsPDF) || doc.constructor;
